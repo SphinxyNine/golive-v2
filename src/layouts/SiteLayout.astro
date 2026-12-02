@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BrandLogo from '../components/BrandLogo.astro';
+import Notifications from '../components/Notifications.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  headerVariant?: 'main' | 'legal';
+}
+
+const {
+  title = 'GoLive Digital Solutions | Branding, Websites & Digital Systems',
+  description = 'GoLive helps businesses build their brand, create websites, and set up digital systems.',
+  headerVariant = 'main',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class:list={{ 'has-site-header': headerVariant === 'main' }}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{title}</title>
+    <link rel="preload" href="/assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/assets/figma/654f5.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {headerVariant === 'legal' ? (
+      <header class="legal-site-header">
+        <a class="legal-site-header__brand" href="/" aria-label="GoLive Digital Solutions home"><BrandLogo /></a>
+        <a class="legal-site-header__home" href="/">Back to home</a>
+      </header>
+    ) : <SiteHeader />}
+    <slot />
+    <SiteFooter />
+    <Notifications />
+  </body>
+</html>

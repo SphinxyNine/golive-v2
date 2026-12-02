@@ -1,0 +1,54 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import ExpandingLink from './ExpandingLink.astro';
+import { contact } from '../data/contact';
+import '../styles/footer.css';
+
+const year = new Date().getUTCFullYear();
+const explore = [
+  { label: 'Services', href: '/#services' },
+  { label: 'Our work', href: '/#work' },
+  { label: 'About us', href: '/#about' },
+  { label: 'GoForward packages', href: '/#packages' },
+  { label: 'FAQs', href: '/#faqs' },
+];
+const services = [
+  { label: 'Brand identity', href: '/#services' },
+  { label: 'Websites & funnels', href: '/#services' },
+  { label: 'Social & creative', href: '/#services' },
+  { label: 'CRM & automation', href: '/#services' },
+  { label: 'Packages & pricing', href: '/#packages' },
+];
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__grid">
+      <div class="site-footer__company">
+        <a class="site-footer__brand" href="/" aria-label="GoLive Digital Solutions home">
+          <BrandLogo /><span aria-hidden="true">Digital Solutions</span>
+        </a>
+        <p>Branding, websites, funnels, creative, and practical digital systems—brought together by one small team.</p>
+      </div>
+      <nav class="site-footer__nav" aria-labelledby="footer-explore-title">
+        <h2 id="footer-explore-title">Explore</h2>
+        <ul>{explore.map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+      </nav>
+      <nav class="site-footer__nav" aria-labelledby="footer-services-title">
+        <h2 id="footer-services-title">What we do</h2>
+        <ul>{services.map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+      </nav>
+      <div class="site-footer__project">
+        <h2>Contact</h2>
+        <ExpandingLink class="site-footer__email" href={`mailto:${contact.email}`} label={contact.email} aria-label={`Email ${contact.email}`} />
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© {year} GoLive Digital Solutions. All rights reserved.</p>
+      <nav class="site-footer__legal" aria-label="Legal information">
+        <a href={contact.privacyPolicyUrl}>Privacy Policy</a>
+        <a href="/terms/">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </div>
+</footer>

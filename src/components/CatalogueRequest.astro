@@ -1,0 +1,20 @@
+---
+import { assets } from '../data/assetManifest';
+import ActionButton from './ActionButton.astro';
+---
+
+<aside class="catalogue-callout" aria-labelledby="catalogue-title">
+  <div class="catalogue-callout__copy">
+    <h3 id="catalogue-title">Want to review the full details?</h3>
+    <p>Request the GoForward catalogue to compare what’s included in each package, review estimated timelines, and find the right starting point for your project.</p>
+    <ActionButton label="Request the catalogue" href="#start-project" inquiryType="portfolio-request" />
+  </div>
+  <div class="catalogue-artwork" aria-hidden="true">
+    <div class="catalogue-callout__geometry">
+      <img class="catalogue-callout__graphic" src={assets.packageGraphic3} alt="" width="578" height="552.118" loading="lazy" />
+    </div>
+    <img class="catalogue-artwork__inside" src={assets.serviceCatalogue02} alt="" width="2380" height="3368" loading="lazy" />
+    <img class="catalogue-artwork__cover" src={assets.serviceCatalogue01} alt="" width="2380" height="3368" loading="lazy" />
+  </div>
+</aside>
+

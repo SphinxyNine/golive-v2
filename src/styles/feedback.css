@@ -1,0 +1,67 @@
+/* Shared feedback stays within the existing light theme and Gabarito roles. */
+.feedback-announcer {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.notifications {
+  position: fixed; z-index: 30; right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, calc(env(safe-area-inset-bottom) + 16px));
+  width: min(392px, calc(100vw - 48px)); max-height: min(65dvh, 520px);
+  padding: 4px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  pointer-events: none;
+}
+.notifications[hidden] { display: none; }
+.notification-list { display: flex; flex-direction: column; gap: var(--space-12); padding: 0; margin: 0; list-style: none; }
+.notification {
+  --notification-accent: var(--blue-700); --notification-icon-bg: var(--blue-100);
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) 32px; align-items: start; gap: var(--space-12);
+  padding: var(--space-16); border: 1px solid var(--blue-100); border-radius: var(--radius-16);
+  background: var(--white); color: var(--ink); box-shadow: var(--shadow-1);
+  pointer-events: auto; overflow-wrap: anywhere;
+  animation: notification-enter var(--duration-notification) ease-out both;
+}
+.notification[data-type='error'] { --notification-accent: var(--color-error-text); --notification-icon-bg: var(--color-feedback-error-surface); border-color: var(--color-error-border); }
+.notification[data-type='warning'] { --notification-accent: var(--neutral-800); --notification-icon-bg: var(--muted-100); border-color: var(--muted-300); }
+.notification[data-state='leaving'] { pointer-events: none; animation: notification-exit var(--duration-notification) ease-in both; }
+.notification__icon { display: grid; place-items: center; width: 28px; height: 28px; margin-top: 2px; border-radius: var(--radius-circle); background: var(--notification-icon-bg); color: var(--notification-accent); }
+.notification__copy { min-width: 0; padding-block: 4px; }
+.notification__title { margin: 0; font: var(--font-body-2-emphasis); font-size: 14px; line-height: 20px; }
+.notification__message { margin: 4px 0 0; font: var(--font-helper); color: var(--muted-700); }
+.notification__message[hidden] { display: none; }
+.notification__dismiss {
+  display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--radius-8);
+  background: transparent; color: var(--muted-700); cursor: pointer;
+  transition: background-color var(--duration-state) var(--ease-state), color var(--duration-state) var(--ease-state);
+}
+.notification__dismiss:is(:hover, :focus-visible) { background: var(--blue-100); color: var(--blue-800); }
+.notification[data-type='loading'] .notification__icon svg, .submit-indicator__spinner { animation: feedback-spin 1s linear infinite; }
+.form-field-error {
+  display: flex; align-items: flex-start; gap: 6px; min-block-size: 20px;
+  margin: 0; padding: 0; color: var(--color-error-text); font: var(--font-helper);
+}
+/* Reserve one line before interaction so ordinary validation does not move fields. */
+.form-field-error[hidden] { display: flex; visibility: hidden; }
+.form-field-error svg { flex: 0 0 16px; margin-top: 2px; }
+.form-field-error > span { min-width: 0; overflow-wrap: anywhere; }
+.form-submit { position: relative; }
+.action-button.form-submit[data-loading='true'] { opacity: 1; cursor: progress; }
+.submit-label { display: grid; min-width: 0; }
+.submit-label__measure, .submit-label__current { grid-area: 1 / 1; align-self: center; }
+.submit-label__measure { visibility: hidden; pointer-events: none; }
+.submit-indicator { position: relative; display: grid; place-items: center; flex: 0 0 20px; width: 20px; height: 24px; }
+.submit-indicator--arrow { flex-basis: 32px; width: 32px; height: 32px; }
+.submit-indicator__rest { display: grid; place-items: center; }
+.submit-indicator__spinner { position: absolute; inset: 0; margin: auto; visibility: hidden; }
+.form-submit[data-loading='true'] .submit-indicator__rest { visibility: hidden; }
+.form-submit[data-loading='true'] .submit-indicator__spinner { visibility: visible; }
+@keyframes feedback-spin { to { transform: rotate(360deg); } }
+@keyframes notification-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes notification-exit { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 768px) {
+  .notifications { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px)); width: min(392px, calc(100% - max(12px, env(safe-area-inset-left)) - max(12px, env(safe-area-inset-right)))); }
+  .notification { grid-template-columns: 28px minmax(0, 1fr) 44px; gap: 8px; padding: var(--space-12); }
+  .notification__dismiss { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notification, .notification[data-state='leaving'], .notification__icon svg, .submit-indicator__spinner { animation: none !important; }
+}

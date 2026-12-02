@@ -1,0 +1,13 @@
+---
+import FeedbackIcon from './FeedbackIcon.astro';
+interface Props { label: string; arrowAsset?: string; }
+const { label, arrowAsset } = Astro.props;
+---
+<span class="submit-label">
+  <span class="submit-label__measure" aria-hidden="true">{label}</span>
+  <span class="submit-label__current" data-submit-label>{label}</span>
+</span>
+<span class:list={['submit-indicator', { 'submit-indicator--arrow': Boolean(arrowAsset) }]} aria-hidden="true">
+  <span class="submit-indicator__rest">{arrowAsset ? <img src={arrowAsset} width="32" height="32" alt="" /> : <FeedbackIcon name="mail" />}</span>
+  <FeedbackIcon name="loading" class="submit-indicator__spinner" />
+</span>

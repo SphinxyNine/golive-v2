@@ -1,0 +1,144 @@
+---
+import WorkControls from './WorkControls.astro';
+import type { WorkProject } from '../data/workProjects';
+
+interface Props {
+  project: WorkProject;
+}
+
+const { project } = Astro.props;
+const titleId = `work-${project.id}-title`;
+const visualId = `work-${project.id}-visual`;
+const layerStyle = ([x, y, width, height]: WorkProject['slides'][number]['layers'][number]['rect']) => ({
+  left: `${x / 582 * 100}%`,
+  top: `${y / 409.28 * 100}%`,
+  width: `${width / 582 * 100}%`,
+  height: `${height / 409.28 * 100}%`,
+});
+---
+
+<article class="work-card" aria-labelledby={titleId} data-work-gallery>
+  <div class="work-card__visual" role="group" aria-roledescription="carousel" aria-labelledby={titleId}>
+    <div class="work-card__slides" id={visualId}>
+      {project.slides.map((slide, index) => (
+        <div class="work-slide" role="img" aria-label={slide.alt} aria-hidden={index === 0 ? undefined : 'true'}
+          style={{ backgroundColor: slide.background }} data-work-slide data-active={String(index === 0)}>
+          {slide.layers.map((layer) => (
+            <div class:list={['work-slide__layer', layer.frame && `work-slide__layer--${layer.frame}`]} style={layerStyle(layer.rect)}>
+              <div class="work-slide__images">
+                {layer.images.map((asset) => (
+                  <img src={`/assets/figma/${asset}.webp`} alt="" loading="lazy" decoding="async" />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+    <span class="work-card__counter" data-work-counter aria-hidden="true">01 / {String(project.slides.length).padStart(2, '0')}</span>
+    <WorkControls project={project.title} visualId={visualId} />
+    <span class="work-card__announcement" data-work-announcement role="status"></span>
+  </div>
+  <div class="work-card__info">
+    <div class="work-card__title">
+      <h3 id={titleId}>{project.title}</h3>
+      <p>{project.category}</p>
+    </div>
+    <p class="work-card__description">{project.description}</p>
+  </div>
+</article>
+
+<script>
+  import { initWorkGallery } from '../scripts/work-gallery';
+  document.querySelectorAll<HTMLElement>('[data-work-gallery]').forEach(initWorkGallery);
+</script>
+
+<style>
+  .work-card {
+    --work-media-inset: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-40);
+    min-width: 0;
+    padding: var(--space-40);
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: 0 20.87px 55.652px rgb(0 0 0 / 10%);
+  }
+  .work-card__visual {
+    position: relative;
+    aspect-ratio: 582 / 409.28;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--radius-22);
+    box-shadow: 0 23.027px 61.405px rgb(0 0 0 / 10%);
+    background: #b25e38;
+  }
+  .work-card__slides, .work-slide, .work-slide__images, .work-slide__images img {
+    position: absolute;
+    inset: 0;
+  }
+  .work-card__slides { container-type: inline-size; }
+  .work-slide {
+    visibility: hidden;
+    background: #b25e38;
+    opacity: 0;
+    transition: opacity var(--duration-disclosure) var(--ease-state), visibility 0s var(--duration-disclosure);
+  }
+  .work-slide[data-active='true'] { z-index: 1; visibility: visible; opacity: 1; transition-delay: 0s; }
+  .work-slide__layer { position: absolute; }
+  .work-slide__layer--screen {
+    border-radius: 1.718cqw;
+    box-shadow: 0 1.718cqw 3.436cqw rgb(0 0 0 / 30%);
+  }
+  .work-slide__layer--inset-screen {
+    border-radius: 2.225cqw;
+    box-shadow: 0 1.236cqw 2.472cqw rgb(0 0 0 / 30%);
+  }
+  .work-slide__images { overflow: hidden; border-radius: inherit; }
+  .work-slide__images img { width: 100%; height: 100%; object-fit: cover; }
+  .work-slide__layer--inset-screen img { inset: -5.14% auto auto -2.02%; width: 103.87%; height: 109.09%; }
+  .work-card__counter {
+    position: absolute;
+    z-index: 2;
+    inset: var(--work-media-inset) var(--work-media-inset) auto auto;
+    padding: var(--space-16) var(--space-24);
+    border-radius: var(--radius-pill);
+    background: var(--dark);
+    box-shadow: 0 5px 10px rgb(0 0 0 / 30%);
+    color: var(--white);
+    font-size: 10px;
+    line-height: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .work-card__announcement {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .work-card__info { display: grid; grid-template-columns: minmax(0, 298fr) minmax(0, 284fr); min-height: 132px; }
+  .work-card__title { padding-inline-end: var(--space-12); }
+  .work-card__title h3 { margin: 0; color: var(--neutral-black); font-size: 30.894px; font-weight: var(--weight-medium); line-height: 1.1; letter-spacing: var(--tracking-heading); }
+  .work-card__info p { color: var(--text); font-size: 16px; line-height: 1.2; }
+  .work-card__title p { margin: var(--space-8) 0 0; }
+  .work-card__description { margin: 0; }
+
+  @media (max-width: 1100px) {
+    .work-card { padding: var(--space-24); gap: var(--space-26); }
+    .work-card__title h3 { font: var(--font-subtitle-1); }
+  }
+  @media (max-width: 768px) {
+    .work-card__info { grid-template-columns: 1fr; gap: var(--space-12); min-height: 0; }
+    .work-card__info p { line-height: 1.5; }
+  }
+  @media (max-width: 480px) {
+    .work-card { --work-media-inset: 12px; padding: var(--space-18); }
+    .work-card__counter { padding: var(--space-8) var(--space-12); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .work-slide { transition: none; }
+  }
+</style>

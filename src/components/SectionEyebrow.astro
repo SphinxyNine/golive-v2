@@ -1,0 +1,5 @@
+---
+interface Props { tone?: 'light' | 'blue' | 'muted'; }
+const { tone = 'muted' } = Astro.props;
+---
+<p class:list={["section-eyebrow", `section-eyebrow--${tone}`]}><slot /></p>

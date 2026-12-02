@@ -1,0 +1,24 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { contact } from '../data/contact';
+---
+
+<LegalLayout title="Terms & Conditions" description="Terms for using the GoLive Digital Solutions website and information about project engagements and third-party services.">
+  <h2>Using this website</h2>
+  <p>By using this website, you agree to use it lawfully and not attempt to disrupt, misuse, copy, or gain unauthorized access to the website or its systems.</p>
+
+  <h2>Website information</h2>
+  <p>The website provides general information about GoLive Digital Solutions and our capabilities. Content may change as our services develop. Nothing on this website creates a client relationship, guarantee, or binding project commitment.</p>
+
+  <h2>Project engagements</h2>
+  <p>Client work is governed by a separate proposal, quotation, statement of work, or service agreement covering scope, responsibilities, timelines, fees, revisions, ownership, and other project-specific terms. Those written project terms take priority if they conflict with this page.</p>
+
+  <h2>Intellectual property</h2>
+  <p>Unless stated otherwise, this website, its branding, written content, graphics, and original presentation are owned by or licensed to GoLive Digital Solutions. They may not be reproduced or commercially used without written permission.</p>
+
+  <h2>Third-party services</h2>
+  <p>This website may mention or link to third-party platforms and services. Their availability, content, security, pricing, and terms are controlled by their respective providers, not GoLive Digital Solutions.</p>
+
+  <h2>Contact</h2>
+  <p>For questions about these terms, email <a href={`mailto:${contact.email}?subject=Terms%20and%20conditions`}>{contact.email}</a>.</p>
+</LegalLayout>

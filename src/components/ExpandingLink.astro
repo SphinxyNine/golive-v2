@@ -1,0 +1,62 @@
+---
+import { ArrowRight } from '@lucide/astro';
+
+interface Props {
+  href: string;
+  label: string;
+  class?: string;
+  'aria-label'?: string;
+}
+
+const { href, label, class: className, 'aria-label': accessibleLabel } = Astro.props;
+---
+
+<a class:list={['expanding-link', 'type-action', className]} href={href} aria-label={accessibleLabel}>
+  <span class="expanding-link__label">{label}</span>
+  <span class="expanding-link__fill" aria-hidden="true">
+    <ArrowRight class="expanding-link__arrow" size={20} stroke-width={2.25} />
+    <span class="expanding-link__label">{label}</span>
+  </span>
+</a>
+
+<style>
+  .expanding-link {
+    --disc: var(--expanding-link-disc, 44px);
+    --inset: 2px;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--disc) minmax(0, 1fr);
+    align-items: center;
+    min-height: calc(var(--disc) + 2 * var(--inset));
+    padding: var(--inset);
+    border-radius: var(--radius-pill);
+    background: var(--blue-100);
+    color: var(--blue-700);
+    text-decoration: none;
+  }
+  .expanding-link__label { grid-column: 2; padding-inline: var(--space-8) var(--space-16); text-align: center; }
+  .expanding-link__fill {
+    position: absolute;
+    inset: var(--inset);
+    display: grid;
+    grid-template-columns: inherit;
+    align-items: center;
+    background: var(--blue-500);
+    color: var(--white);
+    pointer-events: none;
+    clip-path: inset(0 var(--cutoff, calc(100% - var(--disc))) 0 0 round var(--radius-pill));
+    transition: clip-path var(--duration-state) var(--ease-state);
+  }
+  .expanding-link__arrow {
+    justify-self: center;
+    transform: translateX(var(--arrow-shift, 0px));
+    transition: transform var(--duration-state) var(--ease-state);
+  }
+  .expanding-link:focus-visible { --cutoff: 0%; --arrow-shift: var(--space-4); }
+  @media (hover: hover) and (pointer: fine) {
+    .expanding-link:hover { --cutoff: 0%; --arrow-shift: var(--space-4); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .expanding-link__arrow { transform: none; }
+  }
+</style>

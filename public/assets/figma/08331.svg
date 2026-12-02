@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="136" height="136" viewBox="0 0 136 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="figma-icon" filter="url(#filter0_d_0_47)">
+<path id="Vector" d="M96 33C96 28.58 92.42 25 88 25H48C43.58 25 40 28.58 40 33V73C40 77.42 43.58 81 48 81H88C92.42 81 96 77.42 96 73V33Z" fill-rule="evenodd" clip-rule="evenodd" fill="#161616"/>
+<path id="Vector_2" d="M75.01 46.01C78.88 46.01 82.02 49.15 82.02 53.02C82.02 56.89 78.88 60.03 75.01 60.03C71.14 60.03 68 56.89 68 53.02C68 49.15 71.14 46.01 75.01 46.01Z" fill-rule="evenodd" clip-rule="evenodd" fill="#0CC2FF"/>
+<path id="Vector_3" d="M82 39C82 35.13 78.87 32 75 32H60.98C57.11 32 53.98 35.13 53.98 39C53.98 42.87 57.11 46 60.98 46H75C78.87 46 82 42.87 82 39Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FF7568"/>
+<path id="Vector_4" d="M67.99 46.01H60.98C59.12 46.01 57.34 46.75 56.03 48.06C54.72 49.37 53.98 51.15 53.98 53.01C53.98 54.87 54.72 56.65 56.03 57.96C57.34 59.27 59.12 60.01 60.98 60.01H67.99V46.01Z" fill-rule="evenodd" clip-rule="evenodd" fill="#AF5BFF"/>
+<path id="Vector_5" d="M67.99 32H60.98C59.12 32 57.34 32.74 56.03 34.05C54.72 35.36 53.98 37.14 53.98 39C53.98 40.86 54.72 42.64 56.03 43.95C57.34 45.26 59.12 46 60.98 46H67.99V32Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FF4611"/>
+<path id="Vector_6" d="M68 59.99H60.99C59.13 59.99 57.35 60.73 56.04 62.04C54.73 63.35 53.99 65.13 53.99 66.99C53.99 68.85 54.73 70.63 56.04 71.94C57.35 73.25 59.13 73.99 60.99 73.99C62.85 73.99 64.63 73.25 65.94 71.94C67.25 70.63 67.99 68.85 67.99 66.99V59.99H68Z" fill-rule="evenodd" clip-rule="evenodd" fill="#00E681"/>
+</g>
+<defs>
+<filter id="filter0_d_0_47" x="-4" y="-4" width="144" height="144" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="15"/>
+<feGaussianBlur stdDeviation="20"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_47"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_47" result="shape"/>
+</filter>
+</defs>
+</svg>

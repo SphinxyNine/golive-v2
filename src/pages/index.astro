@@ -1,0 +1,107 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SectionEyebrow from '../components/SectionEyebrow.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import ActionButton from '../components/ActionButton.astro';
+import HeroArtwork from '../components/HeroArtwork.astro';
+import { assets } from '../data/assetManifest';
+import PackageSection from '../components/PackageSection.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { workProjects } from '../data/workProjects';
+import FaqSection from '../components/FaqSection.astro';
+import InquirySection from '../components/InquirySection.astro';
+import WhySection from '../components/WhySection.astro';
+import ServicesSection from '../components/ServicesSection.astro';
+
+
+---
+
+<SiteLayout>
+  <main id="main-content">
+    <div class="content-shell page-sections" id="top">
+      <div class="hero-services">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__copy">
+            <h1 id="hero-title">Built to help your business <span>move forward</span></h1>
+            <p class="hero__description">We help businesses build their brand, create websites, and set up digital systems.<br />We'll help you choose what fits your needs while keeping the project clear and organized.</p>
+            <div class="hero__actions">
+              <ActionButton label="Explore our services" variant="primary" href="#services" arrow />
+              <ActionButton label="View GoForward packages" href="#packages" />
+            </div>
+          </div>
+          <HeroArtwork />
+        </section>
+
+        <ServicesSection />
+      </div>
+
+      <section class="ways-section" aria-labelledby="ways-title">
+        <SectionIntro headingId="ways-title" eyebrow="Ways to work with us" title="Find the right setup for your project." description="You can hire us for a specific service, choose a GoForward package, or request a custom quote based on your requirements." dark stacked />
+        <div class="ways-list" data-ways-list>
+          <article class="ways-row ways-row--feature" data-ways-row="individual-service" data-ways-state="neutral">
+            <div class="ways-row__content">
+              <div class="ways-row__graphic" aria-hidden="true"><img src={assets.waysGraphic} alt="" width="209.324" height="199.951" /></div>
+              <div class="ways-row__copy">
+                <h3>Individual<br />Services</h3>
+                <p>Need help with one part of your business? Work with us on a specific project, such as logo design, a landing page, or a presentation.</p>
+              </div>
+            </div>
+            <div class="ways-row__action"><ActionButton label="Inquire about a service" href="#start-project" inquiryType="individual-service" variant="primary" /></div>
+          </article>
+          <article class="ways-row" data-ways-row="packages" data-ways-state="neutral">
+            <div class="ways-row__content">
+              <div class="ways-row__graphic" aria-hidden="true"><img src={assets.waysGraphic} alt="" width="209.324" height="199.951" /></div>
+              <div class="ways-row__copy">
+                <h3>GoForward<br />Packages</h3>
+                <p>GoForward is our collection of packages for branding, website development, or both. Each package has a defined starting scope, making it easier to compare your options and plan your project.</p>
+              </div>
+            </div>
+            <div class="ways-row__action"><ActionButton label="Explore our packages" href="#packages" /></div>
+          </article>
+          <article class="ways-row" data-ways-row="custom-project" data-ways-state="neutral">
+            <div class="ways-row__content">
+              <div class="ways-row__graphic" aria-hidden="true"><img src={assets.waysGraphic} alt="" width="209.324" height="199.951" /></div>
+              <div class="ways-row__copy">
+                <h3>Custom<br />Projects</h3>
+                <p>Need a different combination of services or something more specific? Tell us what you're planning, and we'll prepare a custom scope based on your requirements.</p>
+              </div>
+            </div>
+            <div class="ways-row__action"><ActionButton label="Discuss your project" href="#start-project" inquiryType="custom-project" /></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="work-section" id="work" aria-labelledby="work-title">
+        <div class="work-intro">
+          <div class="work-intro__text">
+            <SectionEyebrow>Selected work</SectionEyebrow>
+            <div class="section-intro__copy">
+              <h2 id="work-title">A few projects we’ve worked on.</h2>
+              <p>Explore some of our work across branding, websites, and digital solutions. Each project shows what we helped create based on the client's needs.</p>
+            </div>
+          </div>
+          <aside class="work-request">
+            <h3>Want to see more of our work?</h3>
+            <p>Some of our projects can't be displayed publicly due to client agreements. If you're interested in seeing more, you can request portfolio samples related to your project.</p>
+            <ActionButton label="Request our portfolio" href="#start-project" inquiryType="portfolio-request" variant="muted" />
+          </aside>
+        </div>
+        <div class="work-grid">
+          {workProjects.map((project) => <WorkCard project={project} />)}
+        </div>
+      </section>
+
+      <div class="about-packages-group">
+        <WhySection />
+        <PackageSection />
+      </div>
+      <FaqSection />
+      <InquirySection />
+    </div>
+  </main>
+</SiteLayout>
+
+<script>
+  import { initWaysHighlight } from '../scripts/ways-highlight';
+  document.querySelectorAll<HTMLElement>('[data-ways-list]').forEach(initWaysHighlight);
+</script>

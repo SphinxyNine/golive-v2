@@ -1,0 +1,93 @@
+/* Shared visual roles, independent of semantic heading levels. */
+.type-hero, .hero h1 {
+  font: var(--font-hero);
+  letter-spacing: var(--tracking-heading);
+}
+.type-h1, .legal-document__header h1 {
+  font: var(--font-h1);
+  letter-spacing: var(--tracking-heading);
+}
+.type-h2, .section-intro__copy h2, .why-section__copy h2,
+.packages-heading h2, .faq-section__intro h2, .inquiry-section__intro h2 {
+  font: var(--font-h2);
+  letter-spacing: var(--tracking-heading);
+}
+.type-h3, .package-full-details__header h4 {
+  font: var(--font-h3);
+  letter-spacing: var(--tracking-heading);
+}
+.type-subtitle-1, .service-card h3, .ways-row h3,
+.work-request h3, .package-category-intro h3, .package-card__header h4,
+.why-feature__button,
+.inquiry-card > h3, .catalogue-callout h3, .legal-document__body h2 {
+  font: var(--font-subtitle-1);
+  letter-spacing: var(--tracking-heading);
+}
+.type-faq, .faq-item h3 {
+  font: var(--font-faq);
+  letter-spacing: var(--tracking-heading);
+}
+.type-eyebrow, .section-eyebrow {
+  font: var(--font-eyebrow);
+  letter-spacing: var(--tracking-label);
+}
+.type-subtitle-2, .type-inclusion-label,
+.package-inclusions h5, .package-full-details h5 {
+  font: var(--font-subtitle-2);
+  letter-spacing: 0;
+}
+.type-footer-heading, .site-footer h2 {
+  font: var(--font-footer-heading);
+  letter-spacing: 0;
+}
+.type-body-1, .hero__description, .section-intro__copy > p,
+.why-section__copy > p, .packages-heading > p:last-child,
+.faq-section__intro > p:not(.section-eyebrow), .inquiry-section__description {
+  font: var(--font-body-1);
+  letter-spacing: 0;
+}
+.type-body-1-emphasis, .site-footer__brand > span:last-child {
+  font: var(--font-body-1-emphasis);
+  letter-spacing: 0;
+}
+.type-body-2, .service-card p, .ways-row p, .work-request p,
+.why-feature__clip p,
+.package-category-intro > p, .package-card__summary, .package-inclusions li,
+.package-full-details__content > p, .package-full-details__inclusions li,
+.catalogue-callout p, .faq-item__answer p,
+.inquiry-field :is(input:not([type="radio"]), textarea), .inquiry-form__status,
+.site-footer__company > p, .site-footer__nav a,
+.legal-document__body {
+  font: var(--font-body-2);
+  letter-spacing: 0;
+}
+.type-body-2-medium, .inquiry-field label, .inquiry-field legend {
+  font: var(--font-body-2-medium);
+  letter-spacing: 0;
+}
+.type-body-2-emphasis {
+  font: var(--font-body-2-emphasis);
+  letter-spacing: 0;
+}
+.type-navigation, .site-navigation__links a, .package-tabs button,
+.legal-site-header__home {
+  font: var(--font-navigation);
+  letter-spacing: 0;
+}
+.type-action, .action-button, .collapse-details, .package-detail-toggle {
+  font: var(--font-action);
+  letter-spacing: 0;
+}
+.type-metadata, .service-tags span, .package-card__badge,
+.package-price__label, .package-price__currency {
+  font: var(--font-metadata);
+  letter-spacing: 0;
+}
+.type-helper, .package-provisional-note, .package-price-note,
+.package-exclusions ul, .inquiry-field__error,
+.inquiry-form__privacy, .site-footer__bottom > p,
+.site-footer__legal a, .legal-document__header > p:not(.section-eyebrow) {
+  font: var(--font-helper);
+  letter-spacing: 0;
+}
+.package-provisional-note strong { font-weight: var(--weight-semibold); }

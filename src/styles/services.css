@@ -1,0 +1,114 @@
+.services {
+  --service-title-font: var(--weight-medium) 1.75rem/2.125rem var(--font-family);
+  --service-body-font: var(--weight-regular) 1.125rem/1.75rem var(--font-family);
+  --service-tag-font: var(--weight-medium) .875rem/1.25rem var(--font-family);
+  display: block;
+}
+.services .section-intro { grid-template-columns: 106px minmax(0, 1fr); gap: 458px; }
+.service-window { min-width: 0; width: 100%; }
+.services__heading { width: var(--layout-width); margin-inline: auto; }
+.services__description { width: var(--layout-width); margin: var(--space-24) auto var(--space-80); padding-left: 564px; color: var(--text); font: var(--font-body-1); }
+/* The default is a complete static grid, including when JavaScript is absent. */
+.service-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-24); }
+.service-card-shell { display: flex; min-width: 0; }
+.service-card {
+  position: relative; display: flex; flex: 1; flex-direction: column; gap: var(--space-28);
+  min-width: 0; padding: var(--space-32);
+  overflow: hidden; border-radius: var(--radius-27); background: #ececec;
+  transition: background-color 220ms ease-out;
+}
+.service-card__media { position: relative; flex: 0 0 auto; width: 100%; aspect-ratio: 768 / 249; min-height: 56px; }
+.service-card__icon { display: none; position: absolute; width: 56px; height: 56px; top: 0; left: 0; }
+.service-card__illustration { position: absolute; inset: 0; pointer-events: none; overflow: clip; border-radius: var(--radius-16); box-shadow: var(--shadow-art-soft); }
+.service-card__media { filter: grayscale(1); transition: filter 220ms ease-out; }
+/* Preserve the original SVG and its shadow margins. Its visible 768 × 249
+   frame begins at (36, 34.7826) in the unchanged 840 × 361 export. */
+.service-card__illustration img {
+  position: absolute; width: 109.375%; height: auto; max-width: none;
+  left: -4.6875%; top: -13.9689156627%;
+}
+.service-card-shell[data-artwork-failed='true'] .service-card__illustration { display: none; }
+.service-card-shell[data-artwork-failed='true'] .service-card__icon { display: block; }
+.service-card__content { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.services .service-card h3 { margin: 0 0 var(--space-12); font: var(--service-title-font); }
+.services .service-card p { max-width: 62ch; margin: 0; color: var(--text); font: var(--service-body-font); }
+.service-tags { display: flex; flex-wrap: wrap; flex-shrink: 0; gap: var(--space-8); margin-top: auto; padding-top: var(--space-20); }
+.services .service-tags span { padding: var(--space-8) var(--space-12); border-radius: var(--radius-pill); background: var(--white); color: var(--text); font: var(--service-tag-font);
+  transition: color 220ms ease-out; }
+/* Color belongs to an intentional preview or selection, not the scroll position. */
+.services:not([data-service-slider]) .service-card-shell:target .service-card,
+.service-card:has(.service-card__select:is([aria-pressed='true'], :focus-visible)) {
+  background: var(--blue-100);
+}
+.services:not([data-service-slider]) .service-card-shell:target .service-card__media,
+.service-card:has(.service-card__select:is([aria-pressed='true'], :focus-visible)) .service-card__media {
+  filter: grayscale(0);
+}
+.services .service-card:has(.service-card__select:is([aria-pressed='true'], :focus-visible)) .service-tags span {
+  color: var(--blue-700);
+}
+@media (hover: hover) and (pointer: fine) {
+  .services:not([data-service-dragging]) .service-card:hover { background: var(--blue-100); }
+  .services:not([data-service-dragging]) .service-card:hover .service-card__media { filter: grayscale(0); }
+  .services:not([data-service-dragging]) .service-card:hover .service-tags span { color: var(--blue-700); }
+}
+.service-card__select {
+  position: absolute; z-index: 2; inset: 0; width: 100%; padding: 0;
+  border: 0; border-radius: inherit; background: transparent; cursor: grab;
+}
+.service-card__select:focus-visible { outline-offset: -5px; }
+.services[data-service-dragging] :is(.service-window, .service-card__select) { cursor: grabbing; }
+.services__hint { margin: var(--space-16) 0 0; color: var(--muted-700); font: var(--font-helper); text-align: center; }
+.services__hint-swipe { display: none; }
+.services__sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.services[data-service-slider] .service-window {
+  width: min(1920px, 100vw);
+  margin-left: calc((var(--layout-width) - min(1920px, 100vw)) / 2);
+  padding-block: 4px;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+.services[data-service-slider] .service-track {
+  position: relative;
+  display: flex;
+  gap: var(--space-24);
+}
+.services[data-service-slider] .service-card-shell {
+  flex: 0 0 min(800px, calc(100% - 96px));
+  transform: translateX(var(--service-slide-x, 0px));
+}
+@media (min-width: 1101px) {
+  .services[data-service-slider] .service-card { min-height: 540px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .services[data-service-slider] .service-card__illustration img {
+    transform: translateX(var(--service-art-x, 0px)) scale(1.06);
+  }
+}
+@media (pointer: coarse) {
+  .services__hint-drag { display: none; }
+  .services__hint-swipe { display: inline; }
+}
+@media (max-width: 1100px) {
+  .services {
+    --service-title-font: var(--weight-medium) 1.5rem/1.875rem var(--font-family);
+    --service-body-font: var(--weight-regular) 1rem/1.625rem var(--font-family);
+    --service-tag-font: var(--weight-medium) .8125rem/1.125rem var(--font-family);
+  }
+  .services .section-intro { grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-32); }
+  .services__description { padding-left: 232px; }
+  .service-card { gap: var(--space-24); padding: var(--space-28); }
+}
+@media (max-width: 768px) {
+  .services {
+    --service-title-font: var(--weight-medium) 1.375rem/1.75rem var(--font-family);
+    --service-body-font: var(--weight-regular) 1rem/1.5rem var(--font-family);
+    --service-tag-font: var(--weight-medium) .75rem/1.125rem var(--font-family);
+  }
+  .services .section-intro { display: flex; gap: var(--space-20); }
+  .services__description { margin-top: var(--space-18); margin-bottom: var(--space-44); padding-left: 0; }
+  .service-track { grid-template-columns: minmax(0, 1fr); gap: var(--space-16); }
+  .services[data-service-slider] .service-track { gap: var(--space-12); }
+  .services[data-service-slider] .service-card-shell { flex-basis: calc(100% - 72px); }
+  .service-card { padding: var(--space-24); }
+}

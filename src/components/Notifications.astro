@@ -1,0 +1,22 @@
+---
+import FeedbackIcon from './FeedbackIcon.astro';
+const types = ['success', 'error', 'warning', 'info', 'loading'] as const;
+---
+<section class="notifications" aria-label="Notifications" data-notifications hidden>
+  <ol class="notification-list" data-notification-list></ol>
+</section>
+<div class="feedback-announcer" role="status" aria-live="polite" aria-atomic="true" data-notification-polite></div>
+<div class="feedback-announcer" role="alert" aria-atomic="true" data-notification-assertive></div>
+<template data-notification-template>
+  <li class="notification" data-state="visible">
+    <span class="notification__icon" aria-hidden="true" data-notification-icon></span>
+    <div class="notification__copy"><p class="notification__title" data-notification-title></p><p class="notification__message" data-notification-message></p></div>
+    <button type="button" class="notification__dismiss" aria-label="Dismiss notification" data-notification-dismiss><FeedbackIcon name="close" size={16} /></button>
+  </li>
+</template>
+{types.map(type => <template data-notification-icon-template={type}><FeedbackIcon name={type} /></template>)}
+<script>
+  import { initNotifications } from '../scripts/notifications';
+  const root = document.querySelector<HTMLElement>('[data-notifications]');
+  if (root) initNotifications(root);
+</script>

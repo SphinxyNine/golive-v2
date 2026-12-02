@@ -1,0 +1,314 @@
+---
+import { assets } from '../data/assetManifest';
+
+// Coordinates use the 1340 px Figma artwork with 385 px subtracted from
+// the hero's Y positions to set the top of the composition to zero.
+const labels = [
+  { label: 'Branding', service: 'branding', icon: assets.iconFrame, x: 412.47, y: 91, width: 193.15 },
+  { label: 'Websites', service: 'websites', icon: assets.iconFrame1, x: 1086.66, y: 395, width: 196.29 },
+  { label: 'Digital systems', service: 'funnels-and-digital-systems', icon: assets.iconFrame2, x: 53.39, y: 538, width: 250.73 },
+];
+
+const graphics = [
+  { src: assets.heroGraphic1, x: -931.72, y: 75.05 },
+  { src: assets.heroGraphic2, x: -245.07, y: -143 },
+  { src: assets.heroGraphic3, x: 669.85, y: 75.05 },
+  { src: assets.heroGraphic4, x: 1356.5, y: -143 },
+];
+---
+
+<div class="hero-artwork">
+  <div class="hero-artwork__scene">
+    <div class="hero-artwork__backdrop" aria-hidden="true">
+      {graphics.map(({ src, x, y }) => (
+        <img src={src} alt="" width="914.92" height="873.95" style={{ '--x': x, '--y': y }} />
+      ))}
+    </div>
+
+    <div class="hero-mockup hero-mockup--branding">
+      <img src={assets.brandMockup} alt="Perfume packaging and bottle design" width="4096" height="4096" fetchpriority="high" />
+    </div>
+    <div class="hero-mockup hero-mockup--website">
+      <div class="hero-mockup__crop">
+        <img src={assets.websiteMockup} alt="Resort website displayed on a laptop" width="4096" height="3072" fetchpriority="high" />
+      </div>
+    </div>
+    <div class="hero-piko" role="img" aria-label="Piko chatbot mockup with a pink heart and chat bubble beside its greeting">
+      <div class="hero-piko__screen">
+        <div class="hero-piko__art">
+          <span class="hero-piko__heart" style={{ '--artwork': `url(${assets.heartArtwork})` }}>
+            <img src={assets.heartArtwork} alt="" width="2048" height="2048" />
+          </span>
+          <span class="hero-piko__message" style={{ '--artwork': `url(${assets.messageArtwork})` }}>
+            <img src={assets.messageArtwork} alt="" width="2048" height="2048" />
+          </span>
+        </div>
+        <div class="hero-piko__copy">
+          <strong>Hi! I’m Piko,<br />your lovely helper.</strong>
+          <span>What can I help you<br />with today?</span>
+          <span class="hero-piko__chat">Start chat <img src={assets.tinyArrow} alt="" /></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-logos" aria-hidden="true">
+      <img class="hero-logo hero-logo--figma" src={assets.figma} alt="" width="136" height="136" />
+      <img class="hero-logo hero-logo--adobe" src={assets.adobe} alt="" width="160" height="160" />
+      <img class="hero-logo hero-logo--canva" src={assets.canva} alt="" width="56" height="56" />
+      <img class="hero-logo hero-logo--javascript" src={assets.javascript} alt="" width="152" height="152" />
+      <span class="hero-logo hero-logo--shopify"><img src={assets.shopify} alt="" width="35.1751" height="40" /></span>
+      <img class="hero-logo hero-logo--manychat" src={assets.manychat} alt="" width="64" height="64" />
+      <img class="hero-logo hero-logo--highlevel" src={assets.highlevel} alt="" width="72" height="72" />
+      <span class="hero-logo hero-logo--framer"><img src={assets.framer} alt="" width="40" height="40" /></span>
+    </div>
+  </div>
+
+  <div class="hero-artwork__labels">
+    {labels.map(({ label, service, icon, x, y, width }) => (
+      <a class="hero-label" href={`#service-${service}`} data-hero-service style={{ '--x': x, '--y': y, '--label-width': width }}>
+        <span class="hero-label__icon"><img src={icon} alt="" width="24" height="24" /></span>
+        <span>{label}</span>
+        <img class="hero-label__chevron" src={assets.iconChevron} alt="" width="6.50377" height="11.5026" />
+      </a>
+    ))}
+  </div>
+</div>
+
+<style>
+  .hero-artwork {
+    --unit: calc(100cqw / 1340);
+    --piko-pink: #e56399;
+    position: relative;
+    margin-top: var(--space-64);
+    container-type: inline-size;
+    isolation: isolate;
+  }
+
+  .hero-artwork__scene { position: relative; aspect-ratio: 1340 / 836; }
+
+  .hero-artwork__backdrop {
+    position: absolute;
+    inset: calc(67 * var(--unit)) 0 auto;
+    height: calc(686 * var(--unit));
+    overflow: hidden;
+    border-radius: calc(27 * var(--unit));
+    background: var(--blue-500);
+    box-shadow: var(--shadow-art-soft);
+  }
+
+  .hero-artwork__backdrop img {
+    position: absolute;
+    left: calc(var(--x) * var(--unit));
+    top: calc(var(--y) * var(--unit));
+    width: calc(914.92 * var(--unit));
+    height: auto;
+    max-width: none;
+  }
+
+  .hero-mockup, .hero-piko {
+    position: absolute;
+    left: calc(var(--x) * var(--unit));
+    top: calc(var(--y) * var(--unit));
+    width: calc(var(--canvas-width) * var(--unit));
+    height: calc(var(--canvas-height) * var(--unit));
+    transform: translate(-50%, -50%) rotate(var(--angle));
+    border: calc(19.63 * var(--unit)) solid var(--white);
+    border-radius: calc(40 * var(--unit));
+    background: var(--white);
+    box-shadow: 0 calc(8 * var(--unit)) calc(20 * var(--unit)) rgb(0 0 0 / 25%);
+  }
+
+  .hero-mockup img {
+    width: 100%;
+    height: 100%;
+    border-radius: calc(20 * var(--unit));
+    object-fit: cover;
+  }
+
+  .hero-mockup--branding {
+    --x: 309.06;
+    --y: 237.21;
+    --canvas-width: 421.62;
+    --canvas-height: 421.62;
+    --angle: -9.538deg;
+    z-index: 2;
+  }
+
+  .hero-mockup--website {
+    --x: 896;
+    --y: 475.96;
+    --canvas-width: 660.79;
+    --canvas-height: 533.67;
+    --angle: 11.177deg;
+    z-index: 1;
+  }
+
+  .hero-mockup__crop {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: calc(20 * var(--unit));
+  }
+  .hero-mockup__crop img {
+    position: absolute;
+    top: calc(-49 * var(--unit));
+    width: calc(728 * var(--unit));
+    max-width: none;
+    height: auto;
+    border-radius: 0;
+  }
+
+  .hero-piko {
+    --x: 434.24;
+    --y: 656.56;
+    --canvas-width: 550.57;
+    --canvas-height: 330.06;
+    --angle: -3.293deg;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    border-radius: calc(19.63 * var(--unit));
+    background: var(--piko-pink);
+  }
+
+  .hero-piko__screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(18 * var(--unit));
+    width: calc(421.03 * var(--unit));
+    height: calc(216.63 * var(--unit));
+    border-radius: calc(10 * var(--unit));
+    background: linear-gradient(#fef0f7, #ffd5e8);
+    box-shadow: 0 calc(24 * var(--unit)) calc(28 * var(--unit)) rgb(60 18 38 / 33%);
+  }
+
+  .hero-piko__art {
+    position: relative;
+    width: calc(137 * var(--unit));
+    height: calc(132 * var(--unit));
+    transform: translate(calc(-16 * var(--unit)), calc(-8 * var(--unit)));
+  }
+  .hero-piko__art > span { position: absolute; isolation: isolate; }
+  .hero-piko__art img { width: 100%; height: auto; }
+  .hero-piko__art > span::before, .hero-piko__art > span::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--piko-pink);
+    mask: var(--artwork) center / contain no-repeat;
+  }
+  .hero-piko__art > span::before { mix-blend-mode: color; }
+  .hero-piko__art > span::after {
+    background: #fd5aad;
+    mix-blend-mode: screen;
+    opacity: .91;
+  }
+  .hero-piko__heart { top: calc(13 * var(--unit)); left: 0; width: calc(80.95 * var(--unit)); }
+  .hero-piko__message { top: calc(22 * var(--unit)); left: calc(24 * var(--unit)); width: calc(120.49 * var(--unit)); }
+
+  .hero-piko__copy {
+    display: grid;
+    justify-items: start;
+    gap: calc(9 * var(--unit));
+    color: #402932;
+    font: var(--weight-regular) calc(13 * var(--unit))/1.15 var(--font-family);
+    text-align: left;
+    transform: translateX(calc(-6 * var(--unit)));
+  }
+  .hero-piko__copy strong { color: var(--piko-pink); font-size: calc(20 * var(--unit)); }
+  .hero-piko__chat {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(5 * var(--unit));
+    margin-top: calc(7 * var(--unit));
+    padding: calc(9 * var(--unit)) calc(17 * var(--unit));
+    border-radius: calc(4 * var(--unit));
+    background: var(--piko-pink);
+    color: var(--white);
+    font-size: calc(10 * var(--unit));
+    font-weight: var(--weight-semibold);
+  }
+  .hero-piko__chat img { width: calc(13 * var(--unit)); height: auto; }
+
+  .hero-logos { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .hero-logo {
+    position: absolute;
+    left: calc(var(--x) * var(--unit));
+    top: calc(var(--y) * var(--unit));
+    width: calc(var(--tile) * var(--unit));
+    height: auto;
+    max-width: none;
+  }
+  /* These three SVG exports retain their original drop-shadow margins. */
+  .hero-logo--figma { --x: 1; --y: 102; --tile: 136; }
+  .hero-logo--adobe { --x: 439; --y: 183; --tile: 160; }
+  .hero-logo--javascript { --x: 1194; --y: 130; --tile: 152; }
+  .hero-logo--canva { --x: 526; --y: 376; --tile: 56; }
+  .hero-logo--shopify { --x: 1130; --y: 240; --tile: 60; --tile-bg: var(--white); --glyph: 40; }
+  .hero-logo--framer { --x: 1218; --y: 643; --tile: 80; --tile-bg: #000; --glyph: 40; }
+  .hero-logo--manychat { --x: 33; --y: 636; --tile: 64; border-radius: calc(15 * var(--unit)); }
+  .hero-logo--highlevel { --x: 659; --y: 522; --tile: 72; border-radius: calc(16 * var(--unit)); }
+
+  span.hero-logo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: calc(13 * var(--unit));
+    background: var(--tile-bg);
+  }
+  span.hero-logo img { width: auto; height: calc(var(--glyph) * var(--unit)); }
+  .hero-logo--framer { border-radius: calc(16 * var(--unit)); }
+
+  .hero-label {
+    position: absolute;
+    z-index: 5;
+    left: calc(var(--x) * var(--unit));
+    top: calc(var(--y) * var(--unit));
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--unit));
+    width: calc(var(--label-width) * var(--unit));
+    min-height: calc(64 * var(--unit));
+    padding: calc(14 * var(--unit)) calc(18 * var(--unit));
+    border-radius: calc(12 * var(--unit));
+    background: var(--white);
+    color: #111;
+    font: var(--weight-semibold) calc(20 * var(--unit))/1.2 var(--font-family);
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .hero-label__icon {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: calc(36 * var(--unit));
+    height: calc(36 * var(--unit));
+    border-radius: calc(4 * var(--unit));
+    background: var(--blue-100);
+  }
+  .hero-label__icon img { width: calc(24 * var(--unit)); height: auto; }
+  .hero-label__chevron { width: calc(6.5 * var(--unit)); height: auto; margin-left: auto; }
+  .hero-label:is(:hover, :focus-visible) { color: var(--blue-700); }
+
+  @container (max-width: 920px) {
+    .hero-label {
+      width: auto;
+      min-height: 44px;
+      padding: 8px 12px;
+      gap: 8px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .hero-label__icon { width: 28px; height: 28px; border-radius: 4px; }
+    .hero-label__icon img { width: 18px; }
+    .hero-label__chevron { width: 6px; }
+    .hero-label:nth-child(2) { left: auto; right: 4%; }
+  }
+
+  @container (max-width: 680px) {
+    .hero-artwork__labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+    .hero-label { position: static; box-shadow: var(--shadow-2); }
+  }
+</style>

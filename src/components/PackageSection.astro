@@ -1,0 +1,39 @@
+---
+import CatalogueRequest from './CatalogueRequest.astro';
+import SectionEyebrow from './SectionEyebrow.astro';
+import PackageCard from './PackageCard.astro';
+import PackageDetails from './PackageDetails.astro';
+import { packageCategories, provisionalPricingNote, sharedPricingNote } from '../data/packages';
+---
+
+<section class="packages-section" id="packages" data-package-selector aria-labelledby="packages-title">
+  <div class="packages-inner">
+    <div class="packages-heading">
+      <SectionEyebrow>GoForward packages</SectionEyebrow>
+      <h2 id="packages-title">A clear starting point for your next project.</h2>
+      <p>We created GoForward to help businesses plan their next project with a clear scope and starting price. Explore our packages for branding, website development, or both, and compare what's included to see which option fits your needs.</p>
+    </div>
+    <div class="package-tabs" role="tablist" aria-label="GoForward package categories">
+      {packageCategories.map((category, index) => (
+        <button id={'tab-' + category.id} type="button" role="tab" data-package-tab={category.id} aria-selected={index === 0} aria-controls={'packages-' + category.id} tabindex={index === 0 ? 0 : -1}>{category.label}</button>
+      ))}
+    </div>
+    {packageCategories.map((category, index) => (
+      <section class="package-category" id={'packages-' + category.id} role="tabpanel" data-package-category={category.id} data-default-package={category.packages.find((offer) => offer.recommended)?.id} aria-labelledby={'tab-' + category.id} hidden={index !== 0} tabindex="0">
+        <div class="package-category-intro"><h3>{category.title}</h3><p>{category.description}</p></div>
+        {category.packages.some((offer) => offer.provisional) && <p class="package-provisional-note"><strong>Indicative pricing</strong><span>{provisionalPricingNote}</span></p>}
+        <div class="package-grid">
+          {category.packages.map((offer) => <PackageCard offer={offer} expanded={false} />)}
+          {category.packages.map((offer) => <PackageDetails offer={offer} expanded={false} />)}
+        </div>
+      </section>
+    ))}
+    <p class="package-price-note">{sharedPricingNote}</p>
+    <CatalogueRequest />
+  </div>
+</section>
+
+<script>
+  import { initPackageSelector } from '../scripts/package-selector';
+  document.querySelectorAll<HTMLElement>('[data-package-selector]').forEach(initPackageSelector);
+</script>

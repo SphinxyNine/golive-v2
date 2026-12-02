@@ -1,0 +1,36 @@
+---
+import { assets } from '../data/assetManifest';
+import type { PackageOffer } from '../data/packages';
+import PackagePrice from './PackagePrice.astro';
+interface Props { offer: PackageOffer; expanded: boolean; }
+const { offer, expanded } = Astro.props;
+const regionId = `${offer.id}-details`;
+---
+<article class:list={['package-card', { 'package-card--recommended': offer.recommended }]} data-package-card={offer.id} aria-labelledby={`${offer.id}-title`}>
+  <header class="package-card__header">
+    {offer.recommended && <img class="package-card__header-art" src={assets.packageGraphic1} alt="" width="415.368" height="435.037" loading="lazy" />}
+    <h4 id={`${offer.id}-title`}>{offer.name}</h4>
+  </header>
+  <div class="package-card__body">
+    <div class="package-pricing">
+      {offer.recommended && <span class="package-card__badge">RECOMMENDED</span>}
+      <PackagePrice offer={offer} />
+      <p class="package-card__summary">{offer.summary}</p>
+      <button class="action-button package-explore" type="button" data-package-open={offer.id} aria-controls={regionId} aria-expanded={expanded}>
+        <span class="package-explore__label">Explore {offer.name}</span>
+        <span class="package-explore__icon" aria-hidden="true">
+          <img class="package-explore__arrow package-explore__arrow--neutral" src={assets.packageCircle} width="32" height="32" alt="" />
+          <img class="package-explore__arrow package-explore__arrow--highlighted" src={assets.packageCircleAlt} width="32" height="32" alt="" />
+        </span>
+      </button>
+    </div>
+    <div class="package-inclusions">
+      <h5>Key inclusions</h5>
+      <ul>{offer.keyInclusions.map((item) => <li><img src={assets.packageExpand} width="16" height="16" alt="" loading="lazy" /><span>{item}</span></li>)}</ul>
+    </div>
+    <button class="package-detail-toggle" id={`${offer.id}-toggle`} type="button" data-package-toggle={offer.id} aria-expanded={expanded} aria-controls={regionId} aria-label={`${expanded ? 'Hide' : 'View'} full plan details for ${offer.name}`}>
+      <span data-toggle-label>{expanded ? 'Hide full plan details' : 'View full plan details'}</span>
+      <img data-toggle-icon src={expanded ? assets.packageExpandSmall : assets.packageExpandAlt} data-open-src={assets.packageExpandSmall} data-closed-src={assets.packageExpandAlt} width="16" height="16" alt="" />
+    </button>
+  </div>
+</article>

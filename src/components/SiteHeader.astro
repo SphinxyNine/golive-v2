@@ -1,0 +1,85 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import ExpandingLink from './ExpandingLink.astro';
+
+const links = [
+  { href: '#services', label: 'Services' },
+  { href: '#work', label: 'Our work' },
+  { href: '#about', label: 'About' },
+  { href: '#packages', label: 'GoForward packages' },
+];
+---
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="GoLive Digital Solutions home">
+    <BrandLogo />
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation">
+    <span></span><span></span>
+  </button>
+  <nav class="site-navigation" id="site-navigation" aria-label="Main navigation">
+    <div class="site-navigation__links">
+      {links.map(({ href, label }) => (
+        <a href={href}>
+          <span class="header-label">
+            <span class="header-label__text">{label}</span>
+            <span class="header-label__copy" aria-hidden="true">{label}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <ExpandingLink class="header-cta" href="#start-project" label="Start a project" />
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('#site-navigation');
+  const mobile = window.matchMedia('(max-width: 768px)');
+  if (nav) nav.inert = mobile.matches;
+
+  const closeMenu = (restoreFocus = false) => {
+    if (restoreFocus) toggle?.focus();
+    toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.setAttribute('aria-label', 'Open navigation');
+    nav?.classList.remove('is-open');
+    if (nav) nav.inert = mobile.matches;
+  };
+
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    toggle.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
+    nav?.classList.toggle('is-open', !expanded);
+    if (nav) nav.inert = expanded && mobile.matches;
+  });
+
+  nav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      closeMenu();
+    });
+  });
+  header?.querySelector('.brand')?.addEventListener('click', () => closeMenu());
+  document.addEventListener('pointerdown', (event) => {
+    if (toggle?.getAttribute('aria-expanded') === 'true' && event.target instanceof Node && !header?.contains(event.target)) {
+      closeMenu(nav?.contains(document.activeElement) ?? false);
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      closeMenu(true);
+    }
+  });
+  mobile.addEventListener('change', () => {
+    if (mobile.matches) {
+      // Move focus out of the links before making the mobile dropdown inert.
+      closeMenu(nav?.contains(document.activeElement) ?? false);
+    } else {
+      const toggleHadFocus = document.activeElement === toggle;
+      // Re-enable the links before moving focus off the now-hidden mobile toggle.
+      closeMenu();
+      if (toggleHadFocus) nav?.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+    }
+  });
+</script>

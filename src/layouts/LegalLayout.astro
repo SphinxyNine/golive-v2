@@ -1,0 +1,26 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import SectionEyebrow from '../components/SectionEyebrow.astro';
+import '../styles/legal.css';
+
+interface Props {
+  title: string;
+  description: string;
+  lastUpdated?: string;
+}
+const { title, description, lastUpdated = '2026-08-22' } = Astro.props;
+const dateLabel = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${lastUpdated}T00:00:00Z`));
+---
+
+<SiteLayout title={`${title} | GoLive Digital Solutions`} description={description} headerVariant="legal">
+  <main class="legal-main" id="main-content">
+    <article class="legal-document" aria-labelledby="legal-title">
+      <header class="legal-document__header">
+        <SectionEyebrow tone="blue">Legal information</SectionEyebrow>
+        <h1 id="legal-title">{title}</h1>
+        <p>Last updated: <time datetime={lastUpdated}>{dateLabel}</time></p>
+      </header>
+      <div class="legal-document__body"><slot /></div>
+    </article>
+  </main>
+</SiteLayout>

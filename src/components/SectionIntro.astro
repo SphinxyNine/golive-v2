@@ -1,0 +1,20 @@
+---
+import SectionEyebrow from './SectionEyebrow.astro';
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  dark?: boolean;
+  centered?: boolean;
+  stacked?: boolean;
+  headingId?: string;
+}
+const { eyebrow, title, description, dark = false, centered = false, stacked = false, headingId } = Astro.props;
+---
+<div class:list={["section-intro", dark && "section-intro--dark", centered && "section-intro--centered", stacked && "section-intro--stacked"]}>
+  <SectionEyebrow tone={dark ? 'light' : 'muted'}>{eyebrow}</SectionEyebrow>
+  <div class="section-intro__copy">
+    <h2 id={headingId}>{title}</h2>
+    {description && <p>{description}</p>}
+  </div>
+</div>

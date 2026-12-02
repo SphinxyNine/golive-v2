@@ -1,0 +1,30 @@
+---
+import { Minus, Plus } from '@lucide/astro';
+import ActionButton from './ActionButton.astro';
+import SectionEyebrow from './SectionEyebrow.astro';
+import { faqs } from '../data/faqs';
+import '../styles/contact.css';
+---
+
+<section class="faq-section" id="faqs" aria-labelledby="faq-title">
+  <div class="faq-section__intro">
+    <SectionEyebrow tone="blue">FAQs</SectionEyebrow>
+    <h2 id="faq-title">A few things you may be wondering.</h2>
+    <p>Clear answers about scope, timelines, collaboration, and what happens before we start.</p>
+    <ActionButton label="Start a conversation" href="#start-project" variant="primary" arrow />
+  </div>
+  <div class="faq-list">
+    {faqs.map((faq, index) => (
+      <details class="faq-item" open={index === 0}>
+        <summary>
+          <h3>{faq.question}</h3>
+          <span class="faq-item__icon" aria-hidden="true">
+            <Plus class="faq-item__plus" size={18} stroke-width={2} />
+            <Minus class="faq-item__minus" size={18} stroke-width={2} />
+          </span>
+        </summary>
+        <div class="faq-item__answer"><p>{faq.answer}</p></div>
+      </details>
+    ))}
+  </div>
+</section>

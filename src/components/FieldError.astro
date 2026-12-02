@@ -1,0 +1,9 @@
+---
+import FeedbackIcon from './FeedbackIcon.astro';
+interface Props { id: string; field: string; }
+const { id, field } = Astro.props;
+---
+<p class="form-field-error inquiry-field__error" id={id} data-field-error={field} hidden>
+  <FeedbackIcon name="error" size={16} />
+  <span data-field-error-text></span>
+</p>

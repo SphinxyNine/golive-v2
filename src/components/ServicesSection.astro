@@ -1,0 +1,49 @@
+---
+import SectionEyebrow from './SectionEyebrow.astro';
+import { services, serviceArtworkGeometry as artwork } from '../data/services';
+import '../styles/services.css';
+---
+
+<section class="services" id="services" aria-labelledby="services-title" data-services>
+  <div class="section-intro services__heading">
+    <SectionEyebrow>What we do</SectionEyebrow>
+    <div class="section-intro__copy">
+      <h2 id="services-title">What we can help you with.</h2>
+    </div>
+  </div>
+  <p class="services__description">We handle the design work your customers see and the digital tools that<br class="desktop-break" /> support how your business operates.</p>
+  <div class="services__stage">
+    <div class="service-window" data-service-viewport role="region" aria-label="Our services" id="service-cards">
+      <div class="service-track" data-service-track>
+        {services.map((service) => (
+          <div class="service-card-shell" id={`service-${service.id}`} data-service-item={service.id}>
+            <article class="service-card" aria-labelledby={`service-${service.id}-title`}>
+              <div class="service-card__media" aria-hidden="true">
+                <img class="service-card__icon" src={service.icon} alt="" width="56" height="56" loading="lazy" />
+                <div class="service-card__illustration">
+                  <img src={service.illustration} alt="" width={artwork.width} height={artwork.height} loading="lazy" decoding="async" draggable="false" />
+                </div>
+              </div>
+              <div class="service-card__content">
+                <h3 id={`service-${service.id}-title`}>{service.title}</h3>
+                <p>{service.description}</p>
+                <div class="service-tags">{service.tags.map((tag) => <span>{tag}</span>)}</div>
+              </div>
+              <button class="service-card__select" type="button" aria-label={service.title} aria-pressed="false" data-service-select hidden></button>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+    <p class="services__hint" data-service-help hidden>
+      <span class="services__hint-drag">Drag to explore</span>
+      <span class="services__hint-swipe">Swipe to explore</span>
+      <span class="services__sr-only" id="services-scroll-help">Use the Left and Right arrow keys to browse. Press Enter or Space to select a service.</span>
+    </p>
+  </div>
+</section>
+
+<script>
+  import { initServicesSection } from '../scripts/services-section';
+  document.querySelectorAll<HTMLElement>('[data-services]').forEach(initServicesSection);
+</script>

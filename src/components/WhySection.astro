@@ -1,0 +1,63 @@
+---
+import SectionEyebrow from './SectionEyebrow.astro';
+import { whyBenefits, type WhyBenefit } from '../data/whyBenefits';
+import { assets } from '../data/assetManifest';
+import '../styles/why.css';
+
+interface Props {
+  id?: string;
+  benefits?: readonly WhyBenefit[];
+}
+const { id = 'about', benefits = whyBenefits } = Astro.props;
+const photos = benefits.flatMap((benefit) => {
+  const image = benefit.image;
+  const crop = image?.crop;
+  const cropStyle = crop && Object.values(crop).every(Number.isFinite)
+    && crop.width > 0 && crop.height > 0 && crop.frameWidth > 0 && crop.frameHeight > 0
+    ? `left:${crop.x / crop.frameWidth * 100}%;top:${crop.y / crop.frameHeight * 100}%;width:${crop.width / crop.frameWidth * 100}%;height:${crop.height / crop.frameHeight * 100}%;`
+    : undefined;
+  return image?.src.trim() && image.alt.trim() && image.width > 0 && image.height > 0
+    ? [{ id: benefit.id, ...image, cropStyle }] : [];
+});
+---
+
+<section class="why-section" id={id} aria-labelledby={`${id}-title`} data-why-section data-active-benefit={benefits[0]?.id}>
+  <div class="why-section__inner">
+    <div class="why-section__intro">
+      <SectionEyebrow tone="blue">Why work with us</SectionEyebrow>
+      <div class="why-section__copy">
+        <h2 id={`${id}-title`}>A small team you can work with directly.</h2>
+        <p>GoLive is a two-person team working across branding, website design and development, and digital systems. You'll communicate directly with the people handling your project, so it's easier to discuss ideas, ask questions, and make decisions.</p>
+      </div>
+    </div>
+
+    <div class="why-panel">
+      <div class="why-panel__features">
+        {benefits.map((benefit, index) => (
+          <article class="why-feature">
+            <h3>
+              <button class="why-feature__button" type="button" id={`${id}-${benefit.id}-trigger`} aria-controls={`${id}-${benefit.id}-description`} aria-expanded={index === 0} aria-disabled={index === 0 ? 'true' : undefined} data-why-trigger={benefit.id}>
+                <span>{benefit.title}</span>
+                <span class="why-feature__status" aria-hidden="true">
+                  <img class="why-feature__check why-feature__check--active" src={assets.whyArrow} width="32" height="32" alt="" />
+                  <img class="why-feature__check why-feature__check--inactive" src={assets.whyArrowAlt} width="32" height="32" alt="" />
+                </span>
+              </button>
+            </h3>
+            <div class="why-feature__expansion" id={`${id}-${benefit.id}-description`} role="region" aria-labelledby={`${id}-${benefit.id}-trigger`} aria-hidden={index !== 0} inert={index !== 0} data-why-description={benefit.id} data-expanded={index === 0}>
+              <div class="why-feature__clip"><p>{benefit.description}</p></div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="why-media" aria-hidden="true" data-why-media>
+        {photos.map((photo) => <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} style={photo.cropStyle} loading="lazy" decoding="async" data-why-image={photo.id} data-visible="false" aria-hidden="true" />)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initWhySection } from '../scripts/why-section';
+  document.querySelectorAll<HTMLElement>('[data-why-section]').forEach(initWhySection);
+</script>

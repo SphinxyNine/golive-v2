@@ -1,0 +1,16 @@
+---
+import { formatPackagePrice, type PackageOffer } from '../data/packages';
+
+interface Props {
+  offer: Pick<PackageOffer, 'priceUsd'>;
+  variant?: 'card' | 'details';
+}
+const { offer, variant = 'card' } = Astro.props;
+---
+
+<div class:list={['package-price', `package-price--${variant}`]} data-package-price={variant}>
+  <p class="package-price__label">From</p>
+  <p class="package-price__primary" data-price-currency="USD">
+    <strong>{formatPackagePrice(offer.priceUsd)}</strong> <span class="package-price__currency">USD</span>
+  </p>
+</div>

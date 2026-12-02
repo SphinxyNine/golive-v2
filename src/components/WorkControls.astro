@@ -1,0 +1,46 @@
+---
+import { assets } from '../data/assetManifest';
+
+interface Props {
+  project: string;
+  visualId: string;
+}
+
+const { project, visualId } = Astro.props;
+---
+<div class="work-card__arrows" data-work-controls hidden>
+  <button type="button" aria-disabled="true" aria-label={`Previous ${project} image`} aria-controls={visualId} data-work-previous>
+    <img class="work-card__control-circle" src={assets.workCircle} alt="" width="43" height="43" />
+    <img class="work-card__control-arrow work-card__control-arrow--previous" src={assets.workArrow} alt="" width="16" height="16" />
+  </button>
+  <button type="button" aria-label={`Next ${project} image`} aria-controls={visualId} data-work-next>
+    <img class="work-card__control-circle" src={assets.workCircleAlt} alt="" width="43" height="43" />
+    <img class="work-card__control-arrow work-card__control-arrow--next" src={assets.workArrow} alt="" width="16" height="16" />
+  </button>
+</div>
+
+<style>
+  .work-card__arrows { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+  button {
+    position: absolute;
+    bottom: var(--work-media-inset);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-circle);
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  button[data-work-previous] { left: var(--work-media-inset); }
+  button[data-work-next] { right: var(--work-media-inset); }
+  button[aria-disabled='true'] { opacity: .65; cursor: default; }
+  button:not([aria-disabled='true']):hover { background: rgb(0 0 0 / 35%); }
+  button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; box-shadow: 0 0 0 2px var(--dark); }
+  .work-card__control-arrow { position: absolute; }
+  .work-card__control-arrow--previous { transform: rotate(-135deg); }
+  .work-card__control-arrow--next { transform: rotate(45deg); }
+</style>

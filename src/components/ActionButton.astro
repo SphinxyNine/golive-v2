@@ -1,0 +1,27 @@
+---
+import { assets } from '../data/assetManifest';
+import type { InquiryType } from '../data/inquiries';
+interface Props {
+  label: string;
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'muted';
+  arrow?: boolean;
+  arrowAsset?: string;
+  disabled?: boolean;
+  inquiryType?: InquiryType;
+}
+const { label, href, variant = 'secondary', arrow = false, arrowAsset, disabled = false, inquiryType } = Astro.props;
+const className = `action-button action-button--${variant}`;
+const icon = arrowAsset ?? assets.heroCircleArrow;
+---
+{href && !disabled ? (
+  <a class={className} href={href} data-inquiry-type={inquiryType}>
+    <span>{label}</span>
+    {arrow && <img src={icon} width="32" height="32" alt="" />}
+  </a>
+) : (
+  <button class={className} type="button" disabled aria-label={disabled ? `${label} — destination not configured` : undefined}>
+    <span>{label}</span>
+    {arrow && <img src={icon} width="32" height="32" alt="" />}
+  </button>
+)}
