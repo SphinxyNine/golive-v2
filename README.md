@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # GoLive Digital Solutions
 
 Astro marketing homepage based on the Figma “Opt 1” design, with Privacy Policy and Terms & Conditions pages.
@@ -195,3 +196,7 @@ The shared footer lives in `src/components/SiteFooter.astro`. Its links point to
 Edit `src/pages/privacy.astro` and `src/pages/terms.astro` to update the supplied legal templates. Both use `src/layouts/LegalLayout.astro`, a compact header with a home link, and the shared footer. Their supplied August 22, 2026 dates are retained; pass an updated `lastUpdated` date to the layout when the content is revised.
 
 The footer uses four columns above 1100 px, two columns through 769–1100 px, and one column at 768 px and below. Include all three routes in browser checks at the standard review widths, paying particular attention to the company name, email pill, and legal links. Build and markup checks do not replace a visual comparison with the footer reference.
+=======
+# golive-v2
+Official Website of Go Live Digital Solutions Version 2
+>>>>>>> 3a9cb257d8004cc541ea9db04dcd36b32e20b8d8
