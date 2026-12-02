@@ -118,7 +118,7 @@ Verified source artwork geometry (coordinates are relative to the banner):
 | `04cf0.webp`, catalogue cover | x 938, y −19 | approximately 337 × 478 px | Figma −3° / CSS +3° |
 | `3aa63.webp`, catalogue inside page | x 765, y 65 | approximately 337 × 478 px | Figma +3° / CSS −3° |
 
-The `--catalogue-unit` length scales the source coordinates with the content container. The banner retains its 332 px desktop minimum and clips the decorative layers to its rounded corners. At 768 px and below, the action fills the copy column and the artwork follows beneath it.
+The `--catalogue-unit` length scales the source coordinates with the content container. Above 768 px, the cover extends above the banner while the geometry and both pages are cropped at the bottom edge. The banner retains its 332 px desktop minimum. At 768 px and below, the full-width action sits above artwork contained within the banner’s rounded edges.
 
 ## FAQs and project inquiries
 

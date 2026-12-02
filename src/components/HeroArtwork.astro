@@ -74,6 +74,27 @@ const graphics = [
   </div>
 </div>
 
+<script>
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        target.classList.toggle('hero-logo--floating', isIntersecting);
+      }
+    });
+
+    for (const logo of document.querySelectorAll('.hero-artwork .hero-logo')) {
+      observer.observe(logo);
+    }
+
+    const logoGroups = document.querySelectorAll('.hero-artwork .hero-logos');
+    const syncVisibility = () => {
+      for (const group of logoGroups) group.classList.toggle('hero-logos--paused', document.hidden);
+    };
+    document.addEventListener('visibilitychange', syncVisibility);
+    syncVisibility();
+  }
+</script>
+
 <style>
   .hero-artwork {
     --unit: calc(100cqw / 1340);
@@ -233,6 +254,9 @@ const graphics = [
 
   .hero-logos { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
   .hero-logo {
+    --float-unit: 1px;
+    --float-distance: -8;
+    --float-delay: 0ms;
     position: absolute;
     left: calc(var(--x) * var(--unit));
     top: calc(var(--y) * var(--unit));
@@ -259,6 +283,23 @@ const graphics = [
   }
   span.hero-logo img { width: auto; height: calc(var(--glyph) * var(--unit)); }
   .hero-logo--framer { border-radius: calc(16 * var(--unit)); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-logo:nth-child(4n + 2) { --float-distance: 6; --float-delay: 140ms; }
+    .hero-logo:nth-child(4n + 3) { --float-distance: -10; --float-delay: 280ms; }
+    .hero-logo:nth-child(4n) { --float-distance: -7; --float-delay: 420ms; }
+
+    .hero-logo--floating {
+      animation: hero-logo-float 4.2s ease-in-out var(--float-delay) infinite;
+    }
+
+    .hero-logos--paused .hero-logo { animation-play-state: paused; }
+
+    @keyframes hero-logo-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(calc(var(--float-distance) * var(--float-unit))); }
+    }
+  }
 
   .hero-label {
     position: absolute;
@@ -308,6 +349,7 @@ const graphics = [
   }
 
   @container (max-width: 680px) {
+    .hero-logo { --float-unit: 0.5px; }
     .hero-artwork__labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
     .hero-label { position: static; box-shadow: var(--shadow-2); }
   }

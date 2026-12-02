@@ -169,6 +169,12 @@
 /* Figma rotation is counterclockwise; CSS uses the opposite sign. */
 .catalogue-artwork__inside { z-index: 1; left: calc(var(--catalogue-unit) * 765); top: calc(var(--catalogue-unit) * 65); transform: rotate(-3deg); }
 .catalogue-artwork__cover { z-index: 2; left: calc(var(--catalogue-unit) * 938); top: calc(var(--catalogue-unit) * -19); transform: rotate(3deg); }
+@media (width > 768px) {
+  .catalogue-callout { overflow: visible; }
+  /* Give the cover room above the banner while keeping both pages cropped at the bottom. */
+  .catalogue-artwork { clip-path: inset(calc(0px - var(--space-48)) 0 0 round 0 0 var(--radius-16) var(--radius-16)); }
+  .catalogue-callout__geometry { clip-path: inset(calc(var(--catalogue-unit) * 33) 0 0); }
+}
 @media (max-width: 1100px) {
   .package-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .package-category-intro { gap: var(--space-32); }
