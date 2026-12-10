@@ -12,17 +12,21 @@ import FaqSection from '../components/FaqSection.astro';
 import InquirySection from '../components/InquirySection.astro';
 import WhySection from '../components/WhySection.astro';
 import ServicesSection from '../components/ServicesSection.astro';
+import '../styles/home-motion.css';
 
 
 ---
 
 <SiteLayout>
-  <main id="main-content">
+  <main id="main-content" data-home-motion>
     <div class="content-shell page-sections" id="top">
       <div class="hero-services">
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero__copy">
-            <h1 id="hero-title">Built to help your business <span>move forward</span></h1>
+            <h1 id="hero-title">
+              <span class="hero__line">Built to help your business</span>
+              <span class="hero__line hero__line--accent"><span class="hero__accent-text">move forward</span></span>
+            </h1>
             <p class="hero__description">We help businesses build their brand, create websites, and set up digital systems.<br />We'll help you choose what fits your needs while keeping the project clear and organized.</p>
             <div class="hero__actions">
               <ActionButton label="Explore our services" variant="primary" href="#services" arrow />
@@ -102,6 +106,9 @@ import ServicesSection from '../components/ServicesSection.astro';
 </SiteLayout>
 
 <script>
+  import { initHomeMotion } from '../scripts/home-motion';
   import { initWaysHighlight } from '../scripts/ways-highlight';
+  const home = document.querySelector<HTMLElement>('[data-home-motion]');
+  if (home) initHomeMotion(home);
   document.querySelectorAll<HTMLElement>('[data-ways-list]').forEach(initWaysHighlight);
 </script>

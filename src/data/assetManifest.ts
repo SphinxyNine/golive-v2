@@ -59,3 +59,23 @@ export const assets = {
   packageCircleSmall: '/assets/figma/0e212.svg',
   packageActionArrow: '/assets/figma/b47b3.svg',
 } as const;
+
+/** Original exports sized for the portrait hero in Figma. */
+export const mobileHeroAssets = {
+  graphic1: '/assets/figma/34ddb.svg',
+  graphic2: '/assets/figma/b9d3c.svg',
+  heartOverlay: '/assets/figma/9affb.png',
+  messageOverlay: '/assets/figma/ed814.png',
+  tinyArrow: '/assets/figma/66708.svg',
+  adobe: '/assets/figma/288f6.svg',
+  canva: '/assets/figma/567dd.svg',
+  canvaMask: '/assets/figma/55737.svg',
+  figma: '/assets/figma/53828.svg',
+  javascript: '/assets/figma/443b2.svg',
+  shopify: '/assets/figma/53487.svg',
+  framer: '/assets/figma/e2c89.svg',
+  brandingIcon: '/assets/figma/091b1.svg',
+  websitesIcon: '/assets/figma/432b1.svg',
+  digitalSystemsIcon: '/assets/figma/2fc72.svg',
+  chevron: '/assets/figma/0d204.svg',
+} as const;

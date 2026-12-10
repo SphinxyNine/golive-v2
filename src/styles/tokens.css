@@ -73,9 +73,8 @@
   --color-surface-footer: #f6f8fb;
   --color-border: var(--muted-200);
   --color-input-border: var(--muted-400);
-  --color-action: var(--blue-500);
-  --color-action-hover: var(--blue-700);
-  --color-action-pressed: var(--blue-800);
+  --color-action: #0078d4;
+  --color-action-pressed: #006dc2;
   --color-link: var(--blue-700);
   --color-focus: var(--blue-500);
   --color-focus-ring: var(--blue-700);
@@ -94,6 +93,9 @@
   --shadow-art-pill: 0 15px 20px rgb(0 0 0 / 15%);
   --duration-state: 400ms;
   --ease-state: ease-in-out;
+  --duration-control: 200ms;
+  --duration-cta: 280ms;
+  --ease-cta: cubic-bezier(.22, .65, .3, 1);
   --duration-disclosure: 240ms;
   --duration-notification: 180ms;
   --ease-disclosure: ease-out;

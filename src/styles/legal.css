@@ -1,7 +1,11 @@
 .legal-site-header { display: flex; width: var(--layout-width); min-height: 48px; align-items: center; justify-content: space-between; gap: var(--space-24); margin: var(--space-32) auto 0; padding-block: var(--space-8); }
 .legal-site-header__brand { display: inline-flex; color: var(--ink); text-decoration: none; }
-.legal-site-header__home { display: inline-flex; min-height: 44px; align-items: center; color: var(--text); text-underline-offset: 4px; }
-.legal-site-header__home:is(:hover, :focus-visible) { color: var(--color-link); }
+.legal-site-header__home { display: inline-flex; min-height: 44px; align-items: center; color: var(--text); text-underline-offset: 4px; transition: color var(--duration-control) var(--ease-disclosure); }
+.legal-site-header__home:focus-visible { color: var(--color-link); }
+@media (hover: hover) and (pointer: fine) {
+  .legal-site-header__home:hover { color: var(--color-link); }
+}
+.legal-site-header__home:active { color: var(--blue-800); }
 .legal-main { width: min(780px, var(--layout-width)); margin: var(--space-64) auto var(--space-96); overflow: visible; }
 .legal-document__header { margin-bottom: var(--space-48); }
 .legal-document__header h1 { margin: var(--space-24) 0 var(--space-20); }

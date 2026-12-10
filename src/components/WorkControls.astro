@@ -34,13 +34,34 @@ const { project, visualId } = Astro.props;
     background: transparent;
     cursor: pointer;
     pointer-events: auto;
+    transition: opacity var(--duration-control) var(--ease-disclosure);
   }
-  button[data-work-previous] { left: var(--work-media-inset); }
-  button[data-work-next] { right: var(--work-media-inset); }
+  button[data-work-previous] { left: var(--work-media-inset); --arrow-direction: -1; }
+  button[data-work-next] { right: var(--work-media-inset); --arrow-direction: 1; }
   button[aria-disabled='true'] { opacity: .65; cursor: default; }
-  button:not([aria-disabled='true']):hover { background: rgb(0 0 0 / 35%); }
   button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; box-shadow: 0 0 0 2px var(--dark); }
-  .work-card__control-arrow { position: absolute; }
+  button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--work-control-tint, var(--blue-500));
+    opacity: var(--work-control-emphasis, 0);
+    pointer-events: none;
+    transition: opacity var(--duration-control) var(--ease-disclosure), background-color var(--duration-control) var(--ease-disclosure);
+  }
+  button:not([aria-disabled='true']):focus-visible { --work-control-emphasis: 1; --arrow-travel: 4px; }
+  @media (hover: hover) and (pointer: fine) {
+    button:not([aria-disabled='true']):hover { --work-control-emphasis: 1; --arrow-travel: 4px; }
+  }
+  button:not([aria-disabled='true']):active { --work-control-emphasis: 1; --work-control-tint: var(--color-action-pressed); --arrow-travel: 0px; }
+  .work-card__control-arrow { position: absolute; z-index: 1; }
   .work-card__control-arrow--previous { transform: rotate(-135deg); }
   .work-card__control-arrow--next { transform: rotate(45deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .work-card__control-arrow {
+      translate: calc(var(--arrow-direction) * var(--arrow-travel, 0px)) 0;
+      transition: translate var(--duration-control) var(--ease-disclosure);
+    }
+  }
 </style>

@@ -1,27 +1,42 @@
 ---
-import { assets } from '../data/assetManifest';
+import { assets, mobileHeroAssets } from '../data/assetManifest';
+
+const mobileMedia = '(width < 600px)';
 
 // Coordinates use the 1340 px Figma artwork with 385 px subtracted from
 // the hero's Y positions to set the top of the composition to zero.
 const labels = [
-  { label: 'Branding', service: 'branding', icon: assets.iconFrame, x: 412.47, y: 91, width: 193.15 },
-  { label: 'Websites', service: 'websites', icon: assets.iconFrame1, x: 1086.66, y: 395, width: 196.29 },
-  { label: 'Digital systems', service: 'funnels-and-digital-systems', icon: assets.iconFrame2, x: 53.39, y: 538, width: 250.73 },
+  { label: 'Branding', service: 'branding', icon: assets.iconFrame, x: 412.47, y: 91, width: 193.15,
+    mobile: { icon: mobileHeroAssets.brandingIcon, x: 227.13, y: 83.6, width: 112.26 } },
+  { label: 'Websites', service: 'websites', icon: assets.iconFrame1, x: 1086.66, y: 395, width: 196.29,
+    mobile: { icon: mobileHeroAssets.websitesIcon, x: 118.04, y: 315.6, width: 114.09 } },
+  { label: 'Digital systems', service: 'funnels-and-digital-systems', icon: assets.iconFrame2, x: 53.39, y: 538, width: 250.73,
+    mobile: { icon: mobileHeroAssets.digitalSystemsIcon, x: 268.86, y: 525.6, width: 145.73 } },
 ];
 
 const graphics = [
-  { src: assets.heroGraphic1, x: -931.72, y: 75.05 },
-  { src: assets.heroGraphic2, x: -245.07, y: -143 },
+  { src: assets.heroGraphic1, x: -931.72, y: 75.05, mobile: { src: mobileHeroAssets.graphic1, x: -486, y: 134.57 } },
+  { src: assets.heroGraphic2, x: -245.07, y: -143, mobile: { src: mobileHeroAssets.graphic2, x: -43.55, y: -6 } },
   { src: assets.heroGraphic3, x: 669.85, y: 75.05 },
   { src: assets.heroGraphic4, x: 1356.5, y: -143 },
+];
+
+const logoPictures = [
+  { name: 'figma', desktop: assets.figma, mobile: mobileHeroAssets.figma, size: 136 },
+  { name: 'adobe', desktop: assets.adobe, mobile: mobileHeroAssets.adobe, size: 160 },
+  { name: 'canva', desktop: assets.canva, mobile: mobileHeroAssets.canva, size: 56 },
+  { name: 'javascript', desktop: assets.javascript, mobile: mobileHeroAssets.javascript, size: 152 },
 ];
 ---
 
 <div class="hero-artwork">
   <div class="hero-artwork__scene">
     <div class="hero-artwork__backdrop" aria-hidden="true">
-      {graphics.map(({ src, x, y }) => (
-        <img src={src} alt="" width="914.92" height="873.95" style={{ '--x': x, '--y': y }} />
+      {graphics.map(({ src, x, y, mobile }) => (
+        <picture class:list={{ 'hero-artwork__desktop-graphic': !mobile }}>
+          {mobile && <source media={mobileMedia} srcset={mobile.src} />}
+          <img src={src} alt="" width="914.92" height="873.95" style={{ '--x': x, '--y': y, '--mobile-x': mobile?.x, '--mobile-y': mobile?.y }} />
+        </picture>
       ))}
     </div>
 
@@ -36,39 +51,63 @@ const graphics = [
     <div class="hero-piko" role="img" aria-label="Piko chatbot mockup with a pink heart and chat bubble beside its greeting">
       <div class="hero-piko__screen">
         <div class="hero-piko__art">
-          <span class="hero-piko__heart" style={{ '--artwork': `url(${assets.heartArtwork})` }}>
+          <span class="hero-piko__heart" style={{ '--artwork': `url(${assets.heartArtwork})`, '--mobile-mask': `url(${mobileHeroAssets.heartOverlay})` }}>
             <img src={assets.heartArtwork} alt="" width="2048" height="2048" />
           </span>
-          <span class="hero-piko__message" style={{ '--artwork': `url(${assets.messageArtwork})` }}>
+          <span class="hero-piko__message" style={{ '--artwork': `url(${assets.messageArtwork})`, '--mobile-mask': `url(${mobileHeroAssets.messageOverlay})` }}>
             <img src={assets.messageArtwork} alt="" width="2048" height="2048" />
           </span>
         </div>
         <div class="hero-piko__copy">
           <strong>Hi! I’m Piko,<br />your lovely helper.</strong>
           <span>What can I help you<br />with today?</span>
-          <span class="hero-piko__chat">Start chat <img src={assets.tinyArrow} alt="" /></span>
+          <span class="hero-piko__chat">Start chat <picture>
+            <source media={mobileMedia} srcset={mobileHeroAssets.tinyArrow} />
+            <img src={assets.tinyArrow} alt="" />
+          </picture></span>
         </div>
       </div>
     </div>
 
     <div class="hero-logos" aria-hidden="true">
-      <img class="hero-logo hero-logo--figma" src={assets.figma} alt="" width="136" height="136" />
-      <img class="hero-logo hero-logo--adobe" src={assets.adobe} alt="" width="160" height="160" />
-      <img class="hero-logo hero-logo--canva" src={assets.canva} alt="" width="56" height="56" />
-      <img class="hero-logo hero-logo--javascript" src={assets.javascript} alt="" width="152" height="152" />
-      <span class="hero-logo hero-logo--shopify"><img src={assets.shopify} alt="" width="35.1751" height="40" /></span>
+      {logoPictures.map(({ name, desktop, mobile, size }) => (
+        <picture class={`hero-logo hero-logo--${name}`} style={name === 'canva' ? { '--mobile-mask': `url(${mobileHeroAssets.canvaMask})` } : undefined}>
+          <source media={mobileMedia} srcset={mobile} />
+          <img src={desktop} alt="" width={size} height={size} />
+        </picture>
+      ))}
+      <span class="hero-logo hero-logo--shopify">
+        <picture class="hero-logo__glyph">
+          <source media={mobileMedia} srcset={mobileHeroAssets.shopify} />
+          <img src={assets.shopify} alt="" width="35.1751" height="40" />
+        </picture>
+      </span>
       <img class="hero-logo hero-logo--manychat" src={assets.manychat} alt="" width="64" height="64" />
       <img class="hero-logo hero-logo--highlevel" src={assets.highlevel} alt="" width="72" height="72" />
-      <span class="hero-logo hero-logo--framer"><img src={assets.framer} alt="" width="40" height="40" /></span>
+      <span class="hero-logo hero-logo--framer">
+        <picture class="hero-logo__glyph">
+          <source media={mobileMedia} srcset={mobileHeroAssets.framer} />
+          <img src={assets.framer} alt="" width="40" height="40" />
+        </picture>
+      </span>
     </div>
   </div>
 
   <div class="hero-artwork__labels">
-    {labels.map(({ label, service, icon, x, y, width }) => (
-      <a class="hero-label" href={`#service-${service}`} data-hero-service style={{ '--x': x, '--y': y, '--label-width': width }}>
-        <span class="hero-label__icon"><img src={icon} alt="" width="24" height="24" /></span>
+    {labels.map(({ label, service, icon, x, y, width, mobile }) => (
+      <a class="hero-label" href={`#service-${service}`} data-hero-service style={{
+        '--x': x, '--y': y, '--label-width': width,
+        '--mobile-x': mobile.x, '--mobile-y': mobile.y, '--mobile-width': mobile.width,
+      }}>
+        <span class="hero-label__icon"><picture>
+          <source media={mobileMedia} srcset={mobile.icon} />
+          <img src={icon} alt="" width="24" height="24" />
+        </picture></span>
         <span>{label}</span>
-        <img class="hero-label__chevron" src={assets.iconChevron} alt="" width="6.50377" height="11.5026" />
+        <picture class="hero-label__chevron">
+          <source media={mobileMedia} srcset={mobileHeroAssets.chevron} />
+          <img src={assets.iconChevron} alt="" width="6.50377" height="11.5026" />
+        </picture>
       </a>
     ))}
   </div>
@@ -125,6 +164,9 @@ const graphics = [
     height: auto;
     max-width: none;
   }
+  .hero-artwork__backdrop picture,
+  .hero-piko__chat picture,
+  .hero-logo__glyph { display: contents; }
 
   .hero-mockup, .hero-piko {
     position: absolute;
@@ -264,6 +306,7 @@ const graphics = [
     height: auto;
     max-width: none;
   }
+  picture.hero-logo img { display: block; width: 100%; height: auto; }
   /* These three SVG exports retain their original drop-shadow margins. */
   .hero-logo--figma { --x: 1; --y: 102; --tile: 136; }
   .hero-logo--adobe { --x: 439; --y: 183; --tile: 160; }
@@ -319,6 +362,7 @@ const graphics = [
     text-align: left;
     text-decoration: none;
     white-space: nowrap;
+    transition: color var(--duration-control) var(--ease-disclosure);
   }
   .hero-label__icon {
     display: grid;
@@ -328,10 +372,23 @@ const graphics = [
     height: calc(36 * var(--unit));
     border-radius: calc(4 * var(--unit));
     background: var(--blue-100);
+    transition: background-color var(--duration-control) var(--ease-disclosure);
   }
   .hero-label__icon img { width: calc(24 * var(--unit)); height: auto; }
   .hero-label__chevron { width: calc(6.5 * var(--unit)); height: auto; margin-left: auto; }
-  .hero-label:is(:hover, :focus-visible) { color: var(--blue-700); }
+  .hero-label__chevron img { display: block; width: 100%; height: auto; }
+  .hero-label:focus-visible { color: var(--blue-700); --chevron-travel: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-label:hover { color: var(--blue-700); --chevron-travel: 2px; }
+  }
+  .hero-label:active { color: var(--blue-800); --chevron-travel: 0px; }
+  .hero-label:active .hero-label__icon { background: var(--blue-200); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-label__chevron {
+      translate: var(--chevron-travel, 0px) 0;
+      transition: translate var(--duration-control) var(--ease-disclosure);
+    }
+  }
 
   @container (max-width: 920px) {
     .hero-label {
@@ -348,9 +405,163 @@ const graphics = [
     .hero-label:nth-child(2) { left: auto; right: 4%; }
   }
 
-  @container (max-width: 680px) {
+  @media (width < 600px) {
+    /* The portrait artwork uses the 402 px Figma render as its coordinate space. */
+    .hero-artwork {
+      --unit: calc(100cqw / 402);
+      left: 50%;
+      width: min(100vw, 402px);
+      transform: translateX(-50%);
+    }
+
+    .hero-artwork__scene {
+      aspect-ratio: 402 / 609;
+      overflow: clip;
+    }
+
+    .hero-artwork__backdrop {
+      inset: calc(20 * var(--unit)) auto auto calc(37 * var(--unit));
+      width: calc(330 * var(--unit));
+      height: calc(554 * var(--unit));
+      border-radius: calc(15.696 * var(--unit));
+      box-shadow: 0 calc(12.132 * var(--unit)) calc(32.353 * var(--unit)) rgb(0 0 0 / 10%);
+    }
+
+    .hero-artwork__backdrop img {
+      left: calc(var(--mobile-x) * var(--unit));
+      top: calc(var(--mobile-y) * var(--unit));
+      width: calc(589.545 * var(--unit));
+    }
+    .hero-artwork__backdrop .hero-artwork__desktop-graphic { display: none; }
+
+    .hero-mockup, .hero-piko {
+      border-width: calc(10.561 * var(--unit));
+      border-radius: calc(10.561 * var(--unit));
+      box-shadow: 0 calc(4.224 * var(--unit)) calc(12.673 * var(--unit)) rgb(0 0 0 / 30%);
+    }
+    .hero-mockup {
+      box-sizing: content-box;
+      border-radius: calc(21.122 * var(--unit));
+    }
+    .hero-mockup img, .hero-mockup__crop { border-radius: calc(10.561 * var(--unit)); }
+    .hero-mockup--branding {
+      --x: 123.39;
+      --y: 136.89;
+      --canvas-width: 160.411;
+      --canvas-height: 160.411;
+      z-index: 1;
+    }
+    .hero-mockup--website {
+      --x: 224;
+      --y: 329.51;
+      --canvas-width: 260.751;
+      --canvas-height: 207.419;
+      transform: translate(-50%, -50%) rotate(var(--angle)) scale(.84);
+      z-index: 2;
+    }
+    .hero-mockup__crop img { top: -9.71%; left: -0.03%; width: 116.36%; height: 109.71%; border-radius: 0; object-fit: fill; }
+
+    .hero-piko {
+      --x: 139.66;
+      --y: 471.23;
+      --canvas-width: 230.979;
+      --canvas-height: 138.468;
+      border-width: calc(10.364 * var(--unit));
+      border-radius: calc(10.364 * var(--unit));
+    }
+    .hero-piko__screen {
+      gap: calc(12.58 * var(--unit));
+      width: calc(176.633 * var(--unit));
+      height: calc(90.881 * var(--unit));
+      border-radius: calc(4.901 * var(--unit));
+      background: linear-gradient(#feeef5 58.173%, #ffd5e8);
+      box-shadow: none;
+    }
+    .hero-piko__art {
+      width: calc(76.044 * var(--unit));
+      height: calc(69.014 * var(--unit));
+      transform: translateX(calc(-4 * var(--unit)));
+      flex: 0 0 auto;
+    }
+    .hero-piko__heart {
+      --mask-x: 4.595; --mask-y: 5.257; --mask-width: 32.685; --mask-height: 31.802;
+      top: calc(2.25 * var(--unit)); left: calc(2.24 * var(--unit)); width: calc(38.267 * var(--unit));
+    }
+    .hero-piko__message {
+      --mask-x: 9.981; --mask-y: 11.063; --mask-width: 49.545; --mask-height: 48.226;
+      top: calc(5.09 * var(--unit)); left: calc(12.13 * var(--unit)); width: calc(64.216 * var(--unit));
+    }
+    .hero-piko__art > span::before, .hero-piko__art > span::after {
+      background: var(--piko-pink);
+      mask-image: var(--mobile-mask);
+      mask-position: calc(var(--mask-x) * var(--unit)) calc(var(--mask-y) * var(--unit));
+      mask-size: calc(var(--mask-width) * var(--unit)) calc(var(--mask-height) * var(--unit));
+    }
+    .hero-piko__art > span::before { opacity: .6; }
+    .hero-piko__art > span::after { opacity: .92; }
+    .hero-piko__copy {
+      width: calc(89.369 * var(--unit));
+      flex: 0 0 auto;
+      gap: calc(4.575 * var(--unit));
+      font-size: calc(6.535 * var(--unit));
+      transform: translateX(calc(-4 * var(--unit)));
+    }
+    .hero-piko__copy strong { font-size: calc(10.456 * var(--unit)); }
+    .hero-piko__chat {
+      gap: calc(2.881 * var(--unit));
+      min-height: calc(15.848 * var(--unit));
+      margin-top: calc(3.267 * var(--unit));
+      padding: 0 calc(9.056 * var(--unit));
+      border-radius: calc(2.161 * var(--unit));
+      font-size: calc(5.1 * var(--unit));
+    }
+    .hero-piko__chat img { width: calc(6.91547 * var(--unit)); }
+
     .hero-logo { --float-unit: 0.5px; }
-    .hero-artwork__labels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
-    .hero-label { position: static; box-shadow: var(--shadow-2); }
+    .hero-logo--adobe { --x: 299.67; --y: 38.92; --tile: 109.333; }
+    .hero-logo--canva { --x: 23; --y: 130; --tile: 38.2667; filter: drop-shadow(0 calc(10.25 * var(--unit)) calc(13.667 * var(--unit)) rgb(0 0 0 / 30%)); }
+    .hero-logo--canva img { mask: var(--mobile-mask) center / contain no-repeat; }
+    .hero-logo--figma { --x: 172.4; --y: 112.65; --tile: 92.9333; }
+    .hero-logo--javascript { --x: 274.67; --y: 176.92; --tile: 103.867; }
+    .hero-logo--framer { --x: 102; --y: 208; --tile: 54.667; --glyph: 27.3333; }
+    .hero-logo--manychat { --x: 99; --y: 457.55; --tile: 43.858; }
+    .hero-logo--highlevel { --x: 17; --y: 347; --tile: 49.34; }
+    .hero-logo--shopify { --x: 292; --y: 435; --tile: 41; --glyph: 27.3333; }
+    span.hero-logo--framer, .hero-logo--manychat, .hero-logo--highlevel, span.hero-logo--shopify {
+      border-radius: calc(10.25 * var(--unit));
+      box-shadow: 0 calc(10.25 * var(--unit)) calc(27.333 * var(--unit)) rgb(0 0 0 / 30%);
+    }
+    span.hero-logo--shopify { border-radius: calc(6.833 * var(--unit)); }
+
+    .hero-label {
+      left: calc(var(--mobile-x) * var(--unit));
+      top: calc(var(--mobile-y) * var(--unit));
+      right: auto;
+      width: max-content;
+      min-width: calc(var(--mobile-width) * var(--unit));
+      min-height: 44px;
+      padding: 0 calc(8.137 * var(--unit));
+      gap: calc(6.975 * var(--unit));
+      transform: translate(-50%, -50%);
+      border-radius: calc(6.975 * var(--unit));
+      background: transparent;
+      font-size: max(12px, calc(11.624 * var(--unit)));
+      font-weight: var(--weight-medium);
+    }
+    .hero-label:nth-child(2) { left: calc(var(--mobile-x) * var(--unit)); right: auto; }
+    .hero-label::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 50% 0 auto;
+      height: max(32px, calc(37.198 * var(--unit)));
+      transform: translateY(-50%);
+      border-radius: inherit;
+      background: var(--white);
+      box-shadow: 0 calc(8.718 * var(--unit)) calc(11.624 * var(--unit)) rgb(0 0 0 / 10%);
+    }
+    .hero-label__icon { width: calc(20.924 * var(--unit)); height: calc(20.924 * var(--unit)); border-radius: calc(2.325 * var(--unit)); }
+    .hero-label__icon img { width: calc(13.9491 * var(--unit)); }
+    .hero-label__chevron { width: calc(3.78008 * var(--unit)); }
   }
 </style>

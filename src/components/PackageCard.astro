@@ -16,8 +16,11 @@ const regionId = `${offer.id}-details`;
       {offer.recommended && <span class="package-card__badge">RECOMMENDED</span>}
       <PackagePrice offer={offer} />
       <p class="package-card__summary">{offer.summary}</p>
-      <button class="action-button package-explore" type="button" data-package-open={offer.id} aria-controls={regionId} aria-expanded={expanded}>
+      <button class="action-button action-button--sweep package-explore" type="button" data-package-open={offer.id} aria-controls={regionId} aria-expanded={expanded}>
         <span class="package-explore__label">Explore {offer.name}</span>
+        <span class="action-button__fill package-explore__fill" aria-hidden="true">
+          <span class="package-explore__label">Explore {offer.name}</span>
+        </span>
         <span class="package-explore__icon" aria-hidden="true">
           <img class="package-explore__arrow package-explore__arrow--neutral" src={assets.packageCircle} width="32" height="32" alt="" />
           <img class="package-explore__arrow package-explore__arrow--highlighted" src={assets.packageCircleAlt} width="32" height="32" alt="" />
