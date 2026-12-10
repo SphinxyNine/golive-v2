@@ -18,3 +18,20 @@ import ActionButton from './ActionButton.astro';
   </div>
 </aside>
 
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.catalogue-callout__copy > .action-button')) {
+    link.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch' && event.isPrimary) {
+        link.setAttribute('data-catalogue-touch-press', '');
+      }
+    });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
+      link.addEventListener(type, event => {
+        if (event.pointerType === 'touch' && event.isPrimary) {
+          link.removeAttribute('data-catalogue-touch-press');
+        }
+      });
+    }
+  }
+</script>
+

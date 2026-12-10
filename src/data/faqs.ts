@@ -25,10 +25,10 @@ export const faqs = [
   },
   {
     question: 'How long does a project usually take?',
-    answer: 'Each GoForward package has an estimated timeline, which you can find in the package details. The actual schedule depends on the project scope, required materials, and timely feedback and approvals.',
+    answer: 'Your quote will confirm the project schedule based on the agreed scope, when materials are ready, and how quickly we can get feedback and approvals.',
   },
   {
     question: 'Do you provide support after the project is completed?',
-    answer: 'Our Website Development Packages include a defined post-launch support period for implementation issues. The duration depends on your package. Any additional support or ongoing maintenance can be discussed separately.',
+    answer: 'Your quote will specify any included post-launch support, what it covers, and how long it lasts. We can quote additional support or ongoing maintenance separately.',
   },
 ] as const;

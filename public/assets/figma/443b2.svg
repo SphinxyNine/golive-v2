@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="103.867" height="103.867" viewBox="0 0 103.867 103.867" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="javascript-icon" filter="url(#filter0_d_0_28)">
+<path id="Vector" d="M69.1533 17.0833H34.7133C30.6375 17.0833 27.3333 20.3875 27.3333 24.4633V58.9033C27.3333 62.9792 30.6375 66.2833 34.7133 66.2833H69.1533C73.2292 66.2833 76.5333 62.9792 76.5333 58.9033V24.4633C76.5333 20.3875 73.2292 17.0833 69.1533 17.0833Z" fill="#F7DF1E"/>
+<path id="Vector_2" d="M58.4677 52.6381C59.4286 54.2716 60.7739 55.4248 62.9841 55.4248C64.906 55.4248 66.1552 54.4638 66.1552 53.1185C66.1552 51.581 64.906 51.0045 62.7919 50.0435L61.6388 49.5631C58.2755 48.1216 56.0653 46.392 56.0653 42.6443C56.0653 39.1849 58.6599 36.4943 62.7919 36.4943C65.7708 36.4943 67.8849 37.5513 69.3263 40.242L65.7708 42.5482C65.0021 41.1068 64.1372 40.5302 62.7919 40.5302C61.4466 40.5302 60.5817 41.3951 60.5817 42.5482C60.5817 43.8935 61.4466 44.4701 63.4646 45.3349L64.6177 45.8154C68.5575 47.5451 70.7677 49.1787 70.7677 53.1185C70.7677 57.2506 67.5005 59.5568 63.0802 59.5568C58.756 59.5568 55.9692 57.5388 54.6239 54.8482L58.4677 52.6381ZM42.1317 53.0224C42.9005 54.2716 43.4771 55.4248 45.1106 55.4248C46.6481 55.4248 47.6091 54.8482 47.6091 52.542V36.5904H52.2216V52.3498C52.2216 57.1545 49.4349 59.2685 45.3028 59.2685C41.5552 59.2685 39.4411 57.3466 38.3841 55.0404L42.1317 53.0224Z" fill="black"/>
+</g>
+<defs>
+<filter id="filter0_d_0_28" x="0" y="0" width="103.867" height="103.867" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="10.25"/>
+<feGaussianBlur stdDeviation="13.6667"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_28"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_28" result="shape"/>
+</filter>
+</defs>
+</svg>

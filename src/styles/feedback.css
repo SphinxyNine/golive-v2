@@ -31,9 +31,13 @@
 .notification__dismiss {
   display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--radius-8);
   background: transparent; color: var(--muted-700); cursor: pointer;
-  transition: background-color var(--duration-state) var(--ease-state), color var(--duration-state) var(--ease-state);
+  transition: background-color var(--duration-control) var(--ease-disclosure), color var(--duration-control) var(--ease-disclosure);
 }
-.notification__dismiss:is(:hover, :focus-visible) { background: var(--blue-100); color: var(--blue-800); }
+.notification__dismiss:focus-visible { background: var(--blue-100); color: var(--blue-800); }
+@media (hover: hover) and (pointer: fine) {
+  .notification__dismiss:hover { background: var(--blue-100); color: var(--blue-800); }
+}
+.notification__dismiss:active { background: var(--blue-200); color: var(--blue-800); }
 .notification[data-type='loading'] .notification__icon svg, .submit-indicator__spinner { animation: feedback-spin 1s linear infinite; }
 .form-field-error {
   display: flex; align-items: flex-start; gap: 6px; min-block-size: 20px;

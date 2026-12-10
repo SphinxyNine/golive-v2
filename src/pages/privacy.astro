@@ -1,27 +1,35 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { contact } from '../data/contact';
+
+const formProvider = contact.formEndpoint && new URL(contact.formEndpoint).hostname === 'formspree.io'
+  ? 'Formspree'
+  : 'our form submission provider';
 ---
 
-<LegalLayout title="Privacy Policy" description="How GoLive Digital Solutions receives, uses, and protects information shared through this website and project inquiries.">
+<LegalLayout title="Privacy Policy" description="How GoLive Digital Solutions handles information shared through its website, inquiries, and client projects." lastUpdated="2026-12-10">
   <h2>Our approach</h2>
-  <p>GoLive Digital Solutions respects your privacy. This policy explains the information we may receive when you visit this website or contact us about a project, and how we use and protect it.</p>
+  <p>GoLive Digital Solutions is responsible for the personal information it collects to operate this website and manage inquiries and client relationships. You can contact us about this information using the email address below.</p>
 
-  <h2>Information we may collect</h2>
+  <h2>Information we collect</h2>
   <ul>
-    <li>Contact details and project information you voluntarily send by email or through an inquiry form, and your email address when you request our catalogue.</li>
-    <li>Messages, files, and other information you choose to share while discussing or delivering a project.</li>
-    <li>Basic technical information that may be recorded by our website host for security, reliability, and performance.</li>
+    <li>When you submit an inquiry, we receive your name, email address, inquiry type, message, and business name if you provide it. Catalogue and portfolio requests use this same inquiry process.</li>
+    <li>When you contact us by email or work with us, we receive the contact details, correspondence, project files, and other information you choose to share. Client engagements also generate proposals, invoices, and project records.</li>
+    <li>Our website host may record technical data such as IP addresses and request logs to operate, secure, and troubleshoot the site.</li>
   </ul>
 
-  <h2>How we use information</h2>
-  <p>We use information to respond to inquiries, send requested catalogues, prepare proposals, deliver agreed services, maintain project records, improve our website and services, and meet applicable legal or security requirements. Requesting a catalogue does not subscribe you to marketing emails. We do not sell personal information.</p>
+  <h2>Why we use it</h2>
+  <p>We use inquiry details to reply, send requested materials, and prepare a quote when you ask for one. If you become a client, we use the relevant information to deliver the agreed work, manage billing, and meet contractual and legal obligations. We may also use information as necessary to secure the site, resolve service issues, and keep business records.</p>
+  <p>Requesting a catalogue does not subscribe you to marketing emails. We do not sell personal information.</p>
 
-  <h2>Service providers and retention</h2>
-  <p>We may use trusted hosting, email, productivity, analytics, and project-management providers where necessary to operate the studio. We keep information only for as long as reasonably needed for the purpose it was collected, our business records, or applicable obligations.</p>
+  <h2>Who may receive it</h2>
+  <p>We use service providers for website hosting, email, and the tools needed to deliver client projects. They receive information relevant to their role.{contact.formEndpoint && ` When you submit the online form, ${formProvider} receives your inquiry and sends it to our business email address.`} We may also disclose information when required by law.</p>
 
-  <h2>Your choices</h2>
-  <p>You may ask to access, correct, or delete personal information we hold about you, subject to applicable requirements and legitimate record-keeping needs.</p>
+  <h2>How long we keep it</h2>
+  <p>We keep inquiry information for as long as needed to respond and handle related follow-up. For paid projects, retention depends on the time needed to complete the work and handover, resolve disputes, and meet accounting or other legal obligations. We use these purposes to determine when records can be removed.</p>
+
+  <h2>Your privacy rights</h2>
+  <p>You can ask to access or correct your information, object to its use, request erasure or blocking, or request portability where applicable. You may also file a complaint with the Philippines’ National Privacy Commission. <a href="https://privacy.gov.ph/file-a-complaint-2/">See the Commission’s complaint process</a>.</p>
 
   <h2>Contact</h2>
   <p>For privacy questions or requests, email <a href={`mailto:${contact.email}?subject=Privacy%20request`}>{contact.email}</a>.</p>

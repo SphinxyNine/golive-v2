@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="92.9333" height="92.9333" viewBox="0 0 92.9333 92.9333" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="figma-icon" filter="url(#filter0_d_0_34)">
+<path id="Vector" d="M65.6 22.55C65.6 19.5297 63.1537 17.0833 60.1333 17.0833H32.8C29.7797 17.0833 27.3333 19.5297 27.3333 22.55V49.8833C27.3333 52.9037 29.7797 55.35 32.8 55.35H60.1333C63.1537 55.35 65.6 52.9037 65.6 49.8833V22.55Z" fill-rule="evenodd" clip-rule="evenodd" fill="#161616"/>
+<path id="Vector_2" d="M51.2568 31.4402C53.9013 31.4402 56.047 33.5858 56.047 36.2303C56.047 38.8748 53.9013 41.0205 51.2568 41.0205C48.6123 41.0205 46.4667 38.8748 46.4667 36.2303C46.4667 33.5858 48.6123 31.4402 51.2568 31.4402Z" fill-rule="evenodd" clip-rule="evenodd" fill="#0CC2FF"/>
+<path id="Vector_3" d="M56.0333 26.65C56.0333 24.0055 53.8945 21.8667 51.25 21.8667H41.6697C39.0252 21.8667 36.8863 24.0055 36.8863 26.65C36.8863 29.2945 39.0252 31.4333 41.6697 31.4333H51.25C53.8945 31.4333 56.0333 29.2945 56.0333 26.65Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FF7568"/>
+<path id="Vector_4" d="M46.4598 31.4402H41.6697C40.3987 31.4402 39.1823 31.9458 38.2872 32.841C37.392 33.7362 36.8863 34.9525 36.8863 36.2235C36.8863 37.4945 37.392 38.7108 38.2872 39.606C39.1823 40.5012 40.3987 41.0068 41.6697 41.0068H46.4598V31.4402Z" fill-rule="evenodd" clip-rule="evenodd" fill="#AF5BFF"/>
+<path id="Vector_5" d="M46.4598 21.8667H41.6697C40.3987 21.8667 39.1823 22.3723 38.2872 23.2675C37.392 24.1627 36.8863 25.379 36.8863 26.65C36.8863 27.921 37.392 29.1373 38.2872 30.0325C39.1823 30.9277 40.3987 31.4333 41.6697 31.4333H46.4598V21.8667Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FF4611"/>
+<path id="Vector_6" d="M46.4667 40.9932H41.6765C40.4055 40.9932 39.1892 41.4988 38.294 42.394C37.3988 43.2892 36.8932 44.5055 36.8932 45.7765C36.8932 47.0475 37.3988 48.2638 38.294 49.159C39.1892 50.0542 40.4055 50.5598 41.6765 50.5598C42.9475 50.5598 44.1638 50.0542 45.059 49.159C45.9542 48.2638 46.4598 47.0475 46.4598 45.7765V40.9932H46.4667Z" fill-rule="evenodd" clip-rule="evenodd" fill="#00E681"/>
+</g>
+<defs>
+<filter id="filter0_d_0_34" x="-2.73332" y="-2.73333" width="98.4" height="98.4" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="10.25"/>
+<feGaussianBlur stdDeviation="13.6667"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_34"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_34" result="shape"/>
+</filter>
+</defs>
+</svg>

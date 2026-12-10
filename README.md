@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # GoLive Digital Solutions
 
 Astro marketing homepage based on the Figma “Opt 1” design, with Privacy Policy and Terms & Conditions pages.
@@ -17,6 +16,14 @@ npm run check
 npm run build
 npm run preview
 ```
+
+## Cloudflare deployment
+
+Connect the `golive-v2` Worker to this repository on the `cloudflare-release` branch. Use the repository root, `npm run build` as the build command, and `npx wrangler deploy` as the deploy command. The Worker serves the files Astro generates in `dist`.
+
+In Cloudflare Email Routing, verify that `hello@golivedigital.co` forwards to the intended Gmail inbox. Set Formspree's email notification recipient to that address and add its HTTPS form endpoint as the Worker’s build variable `PUBLIC_INQUIRY_FORM_ENDPOINT`. Restrict submissions to `golivedigital.co` and rebuild.
+
+Test the site and form first at `preview.golivedigital.co`. Confirm the test appears in Formspree and Gmail, and that Reply addresses the test submitter. Attach `golivedigital.co` after these checks. Preserve the mail DNS records during the website cutover.
 
 ## Link destinations
 
@@ -68,9 +75,9 @@ Navigation verification: the existing 27 regression checks, Astro diagnostics, a
 
 `ServicesSection.astro` renders the editable `src/data/services.ts` entries in Figma order: Branding, Websites, Funnels and Digital Systems, and Creative Design. The four original illustration frames (`33980:116`, `33980:393`, `33980:428`, `33980:463`) and their matching palette, browser, code, and paintbrush icons were exported through Figma's native desktop UI on November 13, 2026. MCP asset retrieval was rate-limited. Native exports were saved in a temporary folder and copied unchanged into `public/assets/figma/services-*.svg`; temporary export settings were removed from the source afterward.
 
-The visible illustration frame is 768 × 249 within the 840 × 361 Figma export. Each card uses the original artwork and icon fallback. Title, description, and tags remain readable in the gray state. Hover, visible keyboard focus, or selection restores the GoLive blue treatment.
+The visible illustration frame is 768 × 249 within the 840 × 361 Figma export. The centered card starts with Branding and uses the illustrated blue treatment. On wide screens, neighboring cards use the neutral-gray Figma layout with a top-left icon and details near the bottom. Narrower previews show the icon and name when there is room, and the card edges remain visible on phones.
 
-The [Parallax Slider reference](https://www.obsidianui.dev/docs/parallax-slider) is adapted in Astro and TypeScript. Drag or swipe to browse the loop, or use horizontal trackpad scrolling or Shift+wheel. With a card focused, use Left/Right to browse and Enter/Space to toggle its selection. Scrolling vertically advances the page into Ways to work. With reduced motion, interaction uses direct movement without glide or artwork drift. With JavaScript disabled, the four cards render in a static grid.
+The [Parallax Slider reference](https://www.obsidianui.dev/docs/parallax-slider) is adapted in Astro and TypeScript. Select a service by clicking its preview, using the Previous or Next controls, or pressing Left or Right with a card focused. Drag, swipe, horizontal trackpad scrolling, and Shift+wheel select the service that settles in the center. The controls display the position and announce each settled selection. Vertical scrolling advances the page into Ways to work. Reduced motion removes the glide and artwork drift. With JavaScript disabled, all four cards show their details in a static grid.
 
 ## Ways to work with us
 
@@ -149,7 +156,7 @@ The homepage ends with FAQs → Start a project → footer. The separate closing
 
 `InquirySection.astro` always renders the complete “Your Inquiry” form: name, email, optional business name, all five inquiry types, and message. Inquiry types use native, required radio inputs in a fieldset, styled as single-select pills and generated from `src/data/inquiries.ts`. The group has one associated inline error; Tab, arrow keys, and Space retain native behavior. With no endpoint, Send Inquiry is disabled and points to a single compact helper: “Online inquiries are being set up. Email hello@golivedigital.co.” Configuring the endpoint enables submission and changes that helper to “Or email hello@golivedigital.co.” Submission failures refer to the existing email option rather than repeat the address. The privacy statement and policy link remain visible. No requests are attempted when the endpoint is missing.
 
-The inquiry section uses a full-bleed crop of the original Figma catalogue artwork over GoLive blue `#0092FD`. The crop scales proportionally and follows the section’s rounded outline. The introduction uses white text over the original blue pattern. Its white card uses 30 px corners, a subtle border, Shadow 1, and 40/32/24 px desktop/tablet/mobile padding. Name and email share a row above 1100 px; other fields span the card, and all fields stack below that width. Field groups have 20 px gaps and labels have 8 px clearance. Entries retain 16 px text, light `#F6F8FB` surfaces, 12 px corners, 52 px minimum heights, and no individual shadows. The message remains at least 160 px high. Pills wrap naturally and become full width at 480 px and below; dark-blue selected pills include a checked indicator. The full-width, 56 px submit action uses dark blue `#005898` when enabled. Scope is local to inquiries; FAQ rules, shared notifications, catalogue styling, routes, data values, and request formats are unchanged.
+The inquiry introduction uses white text on solid GoLive blue `#0092FD`. The original Figma artwork stays behind the right-hand form column and anchors to the form’s bottom-right edge on stacked layouts. Its white card uses 30 px corners, a subtle border, Shadow 1, and 40/32/24 px desktop/tablet/mobile padding. Name and email share a row above 1100 px; other fields span the card, and all fields stack below that width. Field groups have 20 px gaps and labels have 8 px clearance. Entries retain 16 px text, light `#F6F8FB` surfaces, 12 px corners, 52 px minimum heights, and no individual shadows. The message remains at least 160 px high. Pills wrap naturally and become full width at 480 px and below; dark-blue selected pills include a checked indicator. The full-width, 56 px submit action uses dark blue `#005898` when enabled. Scope is local to inquiries; FAQ rules, shared notifications, catalogue styling, routes, data values, and request formats are unchanged.
 
 The FAQ and inquiry left introductions use native CSS sticky positioning in the two-column layout, above 900 px and with at least 640 px of viewport height. They sit below the navbar using its height + sticky offset + 24 px clearance (currently 120 px total). Each introduction stops at its own section boundary. `align-self: start` prevents the inquiry introduction from stretching to the form height, which would leave no distance for sticky movement. Stacked layouts and short viewports retain normal document flow. No scroll script or animation is added.
 
@@ -196,7 +203,3 @@ The shared footer lives in `src/components/SiteFooter.astro`. Its links point to
 Edit `src/pages/privacy.astro` and `src/pages/terms.astro` to update the supplied legal templates. Both use `src/layouts/LegalLayout.astro`, a compact header with a home link, and the shared footer. Their supplied August 22, 2026 dates are retained; pass an updated `lastUpdated` date to the layout when the content is revised.
 
 The footer uses four columns above 1100 px, two columns through 769–1100 px, and one column at 768 px and below. Include all three routes in browser checks at the standard review widths, paying particular attention to the company name, email pill, and legal links. Build and markup checks do not replace a visual comparison with the footer reference.
-=======
-# golive-v2
-Official Website of Go Live Digital Solutions Version 2
->>>>>>> 3a9cb257d8004cc541ea9db04dcd36b32e20b8d8

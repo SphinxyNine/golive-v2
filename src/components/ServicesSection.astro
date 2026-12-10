@@ -1,7 +1,14 @@
 ---
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
 import SectionEyebrow from './SectionEyebrow.astro';
-import { services, serviceArtworkGeometry as artwork } from '../data/services';
+import { serviceArtworkGeometry, services } from '../data/services';
 import '../styles/services.css';
+
+const illustrations = import.meta.glob<string>(
+  ['../../public/assets/figma/services-*.svg', '!../../public/assets/figma/services-*-icon.svg'],
+  { query: '?raw', import: 'default', eager: true },
+);
+const { width: artworkWidth, height: artworkHeight } = serviceArtworkGeometry;
 ---
 
 <section class="services" id="services" aria-labelledby="services-title" data-services>
@@ -18,16 +25,28 @@ import '../styles/services.css';
         {services.map((service) => (
           <div class="service-card-shell" id={`service-${service.id}`} data-service-item={service.id}>
             <article class="service-card" aria-labelledby={`service-${service.id}-title`}>
-              <div class="service-card__media" aria-hidden="true">
-                <img class="service-card__icon" src={service.icon} alt="" width="56" height="56" loading="lazy" />
-                <div class="service-card__illustration">
-                  <img src={service.illustration} alt="" width={artwork.width} height={artwork.height} loading="lazy" decoding="async" draggable="false" />
+              <div class="service-card__detail">
+                <div class="service-card__media" aria-hidden="true">
+                  <div class="service-card__illustration" set:html={illustrations[`../../public${service.illustration}`]} />
+                  <div class="service-card__peek">
+                    <svg width={artworkWidth} height={artworkHeight} viewBox={`0 0 ${artworkWidth} ${artworkHeight}`} focusable="false">
+                      <use href={`#service-${service.id}-peek`} data-service-peek />
+                    </svg>
+                  </div>
+                </div>
+                <div class="service-card__content">
+                  <h3 id={`service-${service.id}-title`}>{service.title}</h3>
+                  <p>{service.description}</p>
+                  <div class="service-tags">{service.tags.map((tag) => <span>{tag}</span>)}</div>
                 </div>
               </div>
-              <div class="service-card__content">
-                <h3 id={`service-${service.id}-title`}>{service.title}</h3>
-                <p>{service.description}</p>
-                <div class="service-tags">{service.tags.map((tag) => <span>{tag}</span>)}</div>
+              <div class="service-card__preview" aria-hidden="true">
+                <img src={service.icon} alt="" width="56" height="56" loading="lazy" />
+                <div class="service-card__preview-copy">
+                  <span>{service.title}</span>
+                  <p>{service.description}</p>
+                  <div class="service-tags">{service.tags.map((tag) => <span>{tag}</span>)}</div>
+                </div>
               </div>
               <button class="service-card__select" type="button" aria-label={service.title} aria-pressed="false" data-service-select hidden></button>
             </article>
@@ -35,10 +54,20 @@ import '../styles/services.css';
         ))}
       </div>
     </div>
+    <div class="services__controls" data-service-controls hidden>
+      <button type="button" aria-label="Previous service" aria-controls="service-cards" data-service-previous>
+        <ArrowLeft size={20} aria-hidden="true" />
+      </button>
+      <span class="services__count" data-service-count aria-hidden="true"></span>
+      <span class="services__sr-only" role="status" aria-atomic="true" data-service-status></span>
+      <button type="button" aria-label="Next service" aria-controls="service-cards" data-service-next>
+        <ArrowRight size={20} aria-hidden="true" />
+      </button>
+    </div>
     <p class="services__hint" data-service-help hidden>
       <span class="services__hint-drag">Drag to explore</span>
       <span class="services__hint-swipe">Swipe to explore</span>
-      <span class="services__sr-only" id="services-scroll-help">Use the Left and Right arrow keys to browse. Press Enter or Space to select a service.</span>
+      <span class="services__sr-only" id="services-scroll-help">Use the Left and Right arrow keys to select a service. You can also use the Previous service and Next service buttons.</span>
     </p>
   </div>
 </section>
