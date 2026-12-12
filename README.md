@@ -19,7 +19,7 @@ npm run preview
 
 ## Cloudflare deployment
 
-Connect the `golive-v2` Worker to this repository on the `cloudflare-release` branch. Use the repository root, `npm run build` as the build command, and `npx wrangler deploy` as the deploy command. The Worker serves the files Astro generates in `dist`.
+Connect the `golive-v2` Worker to this repository with `main` as the production branch. Use the repository root, `npm run build` as the build command, and `npx wrangler deploy` as the deploy command. The Worker serves the files Astro generates in `dist`.
 
 In Cloudflare Email Routing, verify that `hello@golivedigital.co` forwards to the intended Gmail inbox. Set Formspree's email notification recipient to that address and add its HTTPS form endpoint as the Worker’s build variable `PUBLIC_INQUIRY_FORM_ENDPOINT`. Restrict submissions to `golivedigital.co` and rebuild.
 
