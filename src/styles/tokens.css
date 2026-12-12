@@ -73,8 +73,10 @@
   --color-surface-footer: #f6f8fb;
   --color-border: var(--muted-200);
   --color-input-border: var(--muted-400);
-  --color-action: #0078d4;
-  --color-action-pressed: #006dc2;
+  --color-action: var(--blue-500);
+  --color-action-hover: var(--blue-700);
+  --color-action-pressed: var(--blue-800);
+  --color-action-disabled: var(--blue-200);
   --color-link: var(--blue-700);
   --color-focus: var(--blue-500);
   --color-focus-ring: var(--blue-700);
@@ -101,7 +103,6 @@
   --ease-disclosure: ease-out;
   --duration-reduced: .01ms;
   --control-height: 44px;
-  --control-disabled-opacity: .4;
   --header-height: 80px;
   --header-sticky-top: 16px;
   --header-anchor-gap: 24px;

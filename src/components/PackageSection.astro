@@ -3,7 +3,7 @@ import CatalogueRequest from './CatalogueRequest.astro';
 import SectionEyebrow from './SectionEyebrow.astro';
 import PackageCard from './PackageCard.astro';
 import PackageDetails from './PackageDetails.astro';
-import { packageCategories, provisionalPricingNote, sharedPricingNote } from '../data/packages';
+import { packageCategories } from '../data/packages';
 ---
 
 <section class="packages-section" id="packages" data-package-selector aria-labelledby="packages-title">
@@ -21,14 +21,12 @@ import { packageCategories, provisionalPricingNote, sharedPricingNote } from '..
     {packageCategories.map((category, index) => (
       <section class="package-category" id={'packages-' + category.id} role="tabpanel" data-package-category={category.id} data-default-package={category.packages.find((offer) => offer.recommended)?.id} aria-labelledby={'tab-' + category.id} hidden={index !== 0} tabindex="0">
         <div class="package-category-intro"><h3>{category.title}</h3><p>{category.description}</p></div>
-        {category.packages.some((offer) => offer.provisional) && <p class="package-provisional-note"><strong>Indicative pricing</strong><span>{provisionalPricingNote}</span></p>}
         <div class="package-grid">
           {category.packages.map((offer) => <PackageCard offer={offer} expanded={false} />)}
           {category.packages.map((offer) => <PackageDetails offer={offer} expanded={false} />)}
         </div>
       </section>
     ))}
-    <p class="package-price-note">{sharedPricingNote}</p>
     <CatalogueRequest />
   </div>
 </section>

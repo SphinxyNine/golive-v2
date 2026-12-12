@@ -7,6 +7,8 @@ import { contact } from '../data/contact';
 import { inquiryCopy, inquiryTypes, inquiryEmailHref } from '../data/inquiries';
 import { assets } from '../data/assetManifest';
 import '../styles/contact.css';
+
+const [titleStart, titleEnd] = inquiryCopy.title;
 ---
 
 <section class="inquiry-section" id="start-project" aria-labelledby="inquiry-title" data-inquiry-section data-contact-email={contact.email}>
@@ -14,30 +16,30 @@ import '../styles/contact.css';
     <div class="inquiry-section__art" aria-hidden="true"></div>
     <div class="inquiry-section__intro">
       <SectionEyebrow tone="blue">Start a project</SectionEyebrow>
-      <h2 id="inquiry-title">{inquiryCopy.title}</h2>
+      <h2 id="inquiry-title">{titleStart}<br /> {titleEnd}</h2>
       <p class="inquiry-section__description">{inquiryCopy.description}</p>
     </div>
 
     <div class="inquiry-card">
-      <h3 id="inquiry-form-title" tabindex="-1">Your Inquiry</h3>
+      <h3 id="inquiry-form-title" tabindex="-1">Inquiry Form</h3>
       <form class="inquiry-form" method="post" action={contact.formEndpoint} aria-labelledby="inquiry-form-title" data-inquiry-form data-endpoint={contact.formEndpoint ?? ''}>
         <div class="inquiry-field inquiry-field--half">
-          <label for="inquiry-name">Your Name <span aria-hidden="true">*</span></label>
-          <input id="inquiry-name" name="name" type="text" placeholder="Your name" autocomplete="name" required maxlength="100" aria-describedby="inquiry-name-error" />
+          <label for="inquiry-name">Your Name <span class="inquiry-field__required" aria-hidden="true">*</span></label>
+          <input id="inquiry-name" name="name" type="text" placeholder="John Doe" autocomplete="name" required maxlength="100" aria-describedby="inquiry-name-error" />
           <FieldError id="inquiry-name-error" field="name" />
         </div>
         <div class="inquiry-field inquiry-field--half">
-          <label for="inquiry-email">Email Address <span aria-hidden="true">*</span></label>
-          <input id="inquiry-email" name="email" type="email" placeholder="you@business.com" autocomplete="email" required maxlength="254" aria-describedby="inquiry-email-error" />
+          <label for="inquiry-email">Email Address <span class="inquiry-field__required" aria-hidden="true">*</span></label>
+          <input id="inquiry-email" name="email" type="email" placeholder="johndoe@email.com" autocomplete="email" required maxlength="254" aria-describedby="inquiry-email-error" />
           <FieldError id="inquiry-email-error" field="email" />
         </div>
         <div class="inquiry-field">
           <label for="inquiry-business">Business Name <span class="inquiry-field__optional">(Optional)</span></label>
-          <input id="inquiry-business" name="business_name" type="text" placeholder="Business or organization" autocomplete="organization" maxlength="150" aria-describedby="inquiry-business-error" />
+          <input id="inquiry-business" name="business_name" type="text" placeholder="John Doe's Business" autocomplete="organization" maxlength="150" aria-describedby="inquiry-business-error" />
           <FieldError id="inquiry-business-error" field="business_name" />
         </div>
         <fieldset class="inquiry-field inquiry-field--choices" id="inquiry-type" data-inquiry-choices aria-describedby="inquiry-type-error">
-          <legend>What can we help you with? <span aria-hidden="true">*</span></legend>
+          <legend>What can we help you with? <span class="inquiry-field__required" aria-hidden="true">*</span></legend>
           <div class="inquiry-choices">
             {inquiryTypes.map((type) => (
               <label class="inquiry-choice" for={`inquiry-type-${type.value}`}>
@@ -52,7 +54,7 @@ import '../styles/contact.css';
           <FieldError id="inquiry-type-error" field="inquiry_type" />
         </fieldset>
         <div class="inquiry-field">
-          <label for="inquiry-message">Tell us more <span aria-hidden="true">*</span></label>
+          <label for="inquiry-message">Tell us more <span class="inquiry-field__required" aria-hidden="true">*</span></label>
           <textarea id="inquiry-message" name="message" rows="5" placeholder={inquiryCopy.messagePlaceholder} required maxlength="5000" aria-describedby="inquiry-message-error"></textarea>
           <FieldError id="inquiry-message-error" field="message" />
         </div>
@@ -66,7 +68,7 @@ import '../styles/contact.css';
         <p class="inquiry-form__status" tabindex="-1" data-inquiry-status hidden></p>
       </form>
       <p class="inquiry-form__privacy">{inquiryCopy.privacy}{contact.privacyPolicyUrl && <> See our <a href={contact.privacyPolicyUrl}>Privacy Policy</a> for more information.</>}</p>
-      <p class="inquiry-email-alternative type-helper" id="inquiry-email-help">{contact.formEndpoint ? 'Or email ' : 'Online inquiries are being set up. Email '}<a href={inquiryEmailHref(contact.email)} data-inquiry-email>{contact.email}</a>.</p>
+      <p class="inquiry-email-alternative type-helper" id="inquiry-email-help">{contact.formEndpoint ? 'Or email ' : 'Email '}<a href={inquiryEmailHref(contact.email)} data-inquiry-email>{contact.email}</a>.</p>
     </div>
   </div>
 </section>

@@ -33,6 +33,7 @@ export function initServicesSection(root: HTMLElement) {
   let glide: { from: number; elapsed: number; duration: number } | null = null;
   let selected = -1;
   let featured = -1;
+  let blankPreview = -1;
   let tabStop = -1;
   let suppressClick = false;
   let drag: { id: number; x: number; y: number; start: number; lastX: number; lastTime: number; velocity: number; moved: boolean } | null = null;
@@ -100,6 +101,12 @@ export function initServicesSection(root: HTMLElement) {
       feature(selected);
       const message = `${buttons[selected].getAttribute('aria-label')}, service ${count!.textContent}`;
       if (status!.textContent !== message) status!.textContent = message;
+    }
+    const middle = featured < 0 || drag?.moved ? wrap(Math.round(position / step), items.length) : -1;
+    if (blankPreview !== middle) {
+      if (blankPreview >= 0) delete items[blankPreview].dataset.servicePreviewBlank;
+      blankPreview = middle;
+      if (blankPreview >= 0) items[blankPreview].dataset.servicePreviewBlank = '';
     }
   }
 

@@ -97,6 +97,13 @@ export const packageCategories: readonly PackageCategory[] = [
         exclusions: ['CRM setup, automation, and advanced integrations', 'Additional pages, original copywriting, and campaign management'],
       },
       {
+        id: 'websites-lead-generation', name: 'Lead Generation System', priceUsd: 2900, recommended: true, provisional: false,
+        summary: 'For businesses actively generating inquiries that need connected lead management, follow-up, and tracking.',
+        keyInclusions: ['Up to 3 funnel pages and one CRM pipeline', '2 basic workflows and up to 8 tracking events', 'Basic reporting dashboard and handover'],
+        details: ['Up to 3 connected funnel pages and one standard lead form', 'One CRM pipeline with up to 8 stages', 'Two basic workflows, each with up to 5 actions and 1 conditional branch', 'Lead notifications and basic follow-up', 'GA4/GTM tracking with up to 8 defined events', 'One reporting dashboard with up to 10 widgets', 'Testing and documentation', 'A 90-minute handover session'],
+        exclusions: ['Advanced nurture sequences, custom APIs, and data migrations', 'Advertising and campaign management'],
+      },
+      {
         id: 'websites-launch', name: 'Website Launch', priceUsd: 1800, recommended: false, provisional: false,
         summary: 'For businesses that need a professional multi-page website where customers can learn more and make inquiries.',
         keyInclusions: ['Up to 5 standard website pages', 'One inquiry form, basic SEO, and GA4 connection', 'Deployment, revisions, and handover'],
@@ -111,13 +118,6 @@ export const packageCategories: readonly PackageCategory[] = [
         exclusions: ['Complex nurture sequences, advanced reporting, and multiple integrations', 'Campaign management and data migration'],
       },
       {
-        id: 'websites-lead-generation', name: 'Lead Generation System', priceUsd: 2900, recommended: true, provisional: false,
-        summary: 'For businesses actively generating inquiries that need connected lead management, follow-up, and tracking.',
-        keyInclusions: ['Up to 3 funnel pages and one CRM pipeline', '2 basic workflows and up to 8 tracking events', 'Basic reporting dashboard and handover'],
-        details: ['Up to 3 connected funnel pages and one standard lead form', 'One CRM pipeline with up to 8 stages', 'Two basic workflows, each with up to 5 actions and 1 conditional branch', 'Lead notifications and basic follow-up', 'GA4/GTM tracking with up to 8 defined events', 'One reporting dashboard with up to 10 widgets', 'Testing and documentation', 'A 90-minute handover session'],
-        exclusions: ['Advanced nurture sequences, custom APIs, and data migrations', 'Advertising and campaign management'],
-      },
-      {
         id: 'websites-digital-launch', name: 'Digital Launch System', priceUsd: 5000, recommended: false, provisional: false,
         summary: 'For businesses building or rebuilding their website and lead-management process as one connected system.',
         keyInclusions: ['Up to 5 website pages plus 3 funnel steps', 'One CRM pipeline and up to 3 basic workflows', 'One standard integration, analytics, and handover'],
@@ -127,6 +127,3 @@ export const packageCategories: readonly PackageCategory[] = [
     ],
   },
 ];
-
-export const provisionalPricingNote = 'Proposed starting packages. Final scope and quote confirmed after consultation.';
-export const sharedPricingNote = 'Prices are starting rates for the listed scope. Hosting, subscriptions, paid licenses, and additional scope are quoted separately. Brand identity work is included only where listed in Brand + Website and Branding packages.';

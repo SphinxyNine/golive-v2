@@ -15,11 +15,10 @@ const { offer, expanded } = Astro.props;
           <p>{offer.summary}</p>
           <div class="package-full-details__inclusions"><h5>Everything included</h5><ul>{offer.details.map((item) => <li><img src={assets.packageExpand} width="16" height="16" alt="" loading="lazy" /><span>{item}</span></li>)}</ul></div>
         </div>
-        <div class="package-exclusions"><h5>Quoted separately</h5><ul>{offer.exclusions.map((item) => <li>{item}</li>)}</ul></div>
-        <div class="package-full-details__actions">
-          <ActionButton label={`Ask about ${offer.name}`} href="#start-project" inquiryType="goforward-package" variant="primary" arrow arrowAsset={assets.packageCircleAlt} />
-          <button class="collapse-details" type="button" data-package-collapse={offer.id} aria-controls={`${offer.id}-details`} aria-expanded={expanded} aria-label={`Collapse details for ${offer.name}`}>Collapse details</button>
-        </div>
+      </div>
+      <div class="package-full-details__actions">
+        <ActionButton label={`Ask about ${offer.name}`} href="#start-project" inquiryType="goforward-package" variant="primary" arrow arrowAsset={assets.packageCircleAlt} />
+        <button class="collapse-details" type="button" data-package-collapse={offer.id} aria-controls={`${offer.id}-details`} aria-expanded={expanded} aria-label={`Collapse details for ${offer.name}`}>Collapse details</button>
       </div>
     </article>
   </div>

@@ -43,8 +43,8 @@ a { color: inherit; }
   position: sticky; top: var(--header-sticky-top); z-index: 10; display: flex; align-items: center; gap: var(--space-32);
   width: min(845px, calc(100% - 2 * var(--page-gutter))); height: var(--header-height);
   margin: var(--space-38) auto 0; padding: var(--space-12) var(--space-18) var(--space-12) var(--space-28);
-  border: 1px solid var(--muted-100); border-radius: var(--radius-pill);
-  background: var(--white); box-shadow: var(--shadow-2);
+  border-radius: var(--radius-pill);
+  background: var(--white); box-shadow: 0 12px 32px rgb(0 0 0 / 10%);
 }
 .brand { flex: 0 0 120.553px; line-height: 0; }
 .brand-logo { display: inline-flex; width: 120.553px; height: 29.9544px; gap: 7.489px; align-items: center; }
@@ -67,19 +67,27 @@ a { color: inherit; }
   display: inline-flex; min-height: 56px; align-items: center; justify-content: center; gap: var(--space-16);
   border: 0; border-radius: var(--radius-pill); padding: var(--space-12) 14px var(--space-12) var(--space-28);
   background: var(--color-action); color: var(--white); text-decoration: none;
-  white-space: nowrap; box-shadow: var(--shadow-1); cursor: pointer;
+  white-space: nowrap; cursor: pointer;
 }
 .header-cta { flex: 0 0 auto; white-space: nowrap; }
 .action-button img { width: 32px; height: 32px; flex: 0 0 32px; }
-.action-button:disabled { opacity: var(--control-disabled-opacity); cursor: not-allowed; }
+.action-button:disabled {
+  background: var(--color-action-disabled); color: var(--white);
+  box-shadow: none; cursor: not-allowed;
+}
 .site-navigation__links a { transition: color var(--duration-state) var(--ease-state); }
-.action-button { transition: background-color var(--duration-cta) var(--ease-cta), box-shadow var(--duration-cta) var(--ease-cta); }
+.action-button { transition: background-color var(--duration-cta) var(--ease-cta), color var(--duration-cta) var(--ease-cta); }
 .action-button img { transform: rotate(var(--icon-rotation, 0deg)); }
 .action-button--secondary, .action-button--muted {
   --action-hover-surface: var(--blue-100);
   --action-pressed-surface: var(--blue-200);
 }
-.action-button--secondary { background: var(--white); color: var(--blue-700); }
+.action-button--secondary {
+  background: var(--white); color: var(--blue-500);
+  box-shadow: inset 0 0 0 2px var(--blue-500);
+  --action-hover-text: var(--blue-700);
+  --action-pressed-text: var(--blue-800);
+}
 .action-button--muted { background: var(--muted-100); color: var(--muted-700); box-shadow: none; }
 .action-button--sweep { position: relative; isolation: isolate; overflow: hidden; }
 /* Reveal the matching label and surface together so the label stays legible. */
@@ -90,48 +98,19 @@ a { color: inherit; }
   clip-path: inset(0 0 0 var(--action-reveal, 100%));
   transition: clip-path var(--duration-cta) var(--ease-cta);
 }
-.action-button:is(a, button:enabled):where(:not(.action-button--sweep)):focus-visible {
-  background: var(--action-hover-surface, var(--color-action));
-  box-shadow: inset 0 0 0 2px var(--blue-500);
-}
 .action-button--sweep:is(a, button:enabled):focus-visible { --action-reveal: 0%; }
 @media (hover: hover) and (pointer: fine) {
   .action-button:is(a, button:enabled):where(:not(.action-button--sweep)):hover {
-    background: var(--action-hover-surface, var(--color-action));
-    box-shadow: inset 0 0 0 2px var(--blue-500);
+    background: var(--action-hover-surface, var(--color-action-hover));
+    color: var(--action-hover-text, var(--white));
   }
   .action-button--sweep:is(a, button:enabled):hover { --action-reveal: 0%; }
 }
 .action-button:is(a, button:enabled):where(:not(.action-button--sweep)):active {
   background: var(--action-pressed-surface, var(--color-action-pressed));
-  box-shadow: var(--shadow-2);
+  color: var(--action-pressed-text, var(--white));
 }
 .action-button--sweep:is(a, button:enabled):active { --action-reveal: 0%; --action-fill: var(--color-action-pressed); }
-@media (prefers-reduced-motion: no-preference) {
-  .action-button > img {
-    transform: rotate(var(--icon-rotation, 0deg)) translateY(var(--action-arrow-travel, 0px));
-    transition: transform var(--duration-cta) var(--ease-cta);
-  }
-  .action-button:not(.action-button--sweep, :has(img, .submit-indicator)) > span {
-    translate: 0 var(--action-label-lift, 0px);
-    transition: translate var(--duration-cta) var(--ease-cta);
-  }
-  .inquiry-form__submit:enabled .submit-indicator__rest {
-    translate: var(--action-arrow-travel, 0px) 0;
-    transition: translate var(--duration-cta) var(--ease-cta);
-  }
-  .action-button:is(a, button:enabled):focus-visible {
-    --action-arrow-travel: 4px; --action-label-lift: -3px;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .action-button:is(a, button:enabled):hover {
-      --action-arrow-travel: 4px; --action-label-lift: -3px;
-    }
-  }
-  .action-button:is(a, button:enabled):active {
-    --action-arrow-travel: 0px; --action-label-lift: 0px;
-  }
-}
 .menu-toggle { display: none; }
 main { overflow: clip; }
 .content-shell { width: var(--layout-width); margin-inline: auto; }
@@ -188,8 +167,8 @@ main { overflow: clip; }
 .ways-row .action-button { width: 100%; min-width: 0; min-height: 62px; padding-inline: var(--space-16); white-space: normal; text-align: center; background: var(--muted-100); color: var(--muted-700); box-shadow: none; }
 .ways-row:is([data-ways-state='preview'], [data-ways-state='full']) :is(h3, p) { color: var(--white); }
 .ways-row[data-ways-state='preview'] .action-button { background: var(--color-action); color: var(--white); }
-.ways-row[data-ways-state='full'] .action-button { background: var(--white); color: var(--blue-700); }
-.ways-row[data-ways-state='full'] .action-button:is(:hover, :focus-visible) { background: var(--white); color: var(--blue-700); }
+.ways-row[data-ways-state='full'] .action-button { background: var(--white); color: var(--blue-500); }
+.ways-row[data-ways-state='full'] .action-button:is(:hover, :focus-visible) { background: var(--white); color: var(--blue-500); }
 .ways-row[data-ways-state='full'] .action-button:active { background: var(--blue-100); color: var(--blue-800); }
 .work-section { display: flex; flex-direction: column; gap: var(--space-80); }
 .work-intro { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(300px, .75fr); gap: var(--space-56); }

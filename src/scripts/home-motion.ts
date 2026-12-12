@@ -6,20 +6,6 @@ const introSelector = [
 ].join(', ');
 
 export function initHomeMotion(home: HTMLElement) {
-  const servicesLink = home.querySelector<HTMLAnchorElement>('.hero__actions .action-button--primary');
-  if (servicesLink) {
-    servicesLink.addEventListener('pointerdown', (event) => {
-      if (event.pointerType === 'touch' && event.isPrimary) {
-        servicesLink.setAttribute('data-hero-pressed', '');
-      }
-    });
-    const release = (event: PointerEvent) => {
-      if (event.isPrimary) servicesLink.removeAttribute('data-hero-pressed');
-    };
-    servicesLink.addEventListener('pointerup', release);
-    servicesLink.addEventListener('pointercancel', release);
-  }
-
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reduced.matches || !('IntersectionObserver' in window)) return;
 

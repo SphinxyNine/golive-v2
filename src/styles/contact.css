@@ -32,12 +32,10 @@
   padding: var(--space-16) var(--faq-inset);
   list-style: none;
   cursor: pointer;
-  transition: background-color var(--duration-disclosure) var(--ease-disclosure);
 }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary:focus-visible { outline-offset: -4px; border-radius: var(--radius-16); background: color-mix(in srgb, var(--blue-100) 50%, var(--white)); --faq-icon-lift: -3px; }
-.faq-item h3 { margin: 0; overflow-wrap: anywhere; transition: color var(--duration-disclosure) var(--ease-disclosure); }
-.faq-item[open] h3 { color: var(--blue-700); }
+.faq-item summary:focus-visible { outline-offset: -4px; border-radius: var(--radius-16); background: color-mix(in srgb, var(--blue-100) 50%, var(--white)); }
+.faq-item h3 { margin: 0; overflow-wrap: anywhere; color: var(--blue-500); }
 .faq-item__icon {
   display: grid;
   place-items: center;
@@ -45,27 +43,16 @@
   height: 36px;
   border-radius: var(--radius-pill);
   background: var(--blue-100);
-  color: var(--blue-700);
+  color: var(--blue-500);
 }
 .faq-item__icon svg { grid-area: 1 / 1; transition: opacity var(--duration-disclosure) var(--ease-disclosure); }
 .faq-item__minus, .faq-item[open] .faq-item__plus { opacity: 0; }
 .faq-item[open] .faq-item__minus { opacity: 1; }
 .faq-item[open] .faq-item__icon { background: var(--color-action); color: var(--white); }
-.faq-item__answer { padding: 0 var(--faq-inset) var(--space-24); }
-.faq-item__answer p { max-width: 66ch; margin: 0; color: var(--blue-800); }
-@media (hover: hover) and (pointer: fine) {
-  .faq-item summary:hover { background: color-mix(in srgb, var(--blue-100) 50%, var(--white)); --faq-icon-lift: -3px; }
-  .faq-item[open] summary:hover { background: var(--blue-100); }
-}
-.faq-item summary:active { background: var(--blue-100); --faq-icon-lift: 0px; --faq-icon-scale: .9; }
+.faq-item__answer { padding: var(--space-8) var(--faq-inset) var(--space-24); }
+.faq-item__answer p { max-width: 66ch; margin: 0; color: var(--neutral-black); }
+.faq-item summary:active { background: var(--blue-100); }
 .faq-item summary:active .faq-item__icon { background: var(--color-action-pressed); color: var(--white); }
-@media (prefers-reduced-motion: no-preference) {
-  .faq-item__icon {
-    translate: 0 var(--faq-icon-lift, 0px);
-    scale: var(--faq-icon-scale, 1);
-    transition: translate var(--duration-control) var(--ease-disclosure), scale var(--duration-control) var(--ease-disclosure);
-  }
-}
 .inquiry-section {
   --inquiry-padding: var(--space-100);
   position: relative;
@@ -106,6 +93,7 @@
 .inquiry-field { display: flex; grid-column: 1 / -1; flex-direction: column; gap: var(--space-8); min-width: 0; }
 .inquiry-field--half { grid-column: auto; }
 .inquiry-field label, .inquiry-field legend { color: var(--text); }
+.inquiry-field__required { color: var(--color-error-border); }
 .inquiry-field__optional { color: var(--muted-600); }
 .inquiry-field input:not([type="radio"]), .inquiry-field textarea {
   width: 100%; min-width: 0; min-height: 52px; padding: 13px 15px;
@@ -147,9 +135,8 @@
 .inquiry-choice input:disabled + .inquiry-choice__surface { cursor: not-allowed; opacity: .65; }
 .inquiry-form__status[hidden] { display: none; }
 .inquiry-form__trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.inquiry-form .inquiry-form__submit { grid-column: 1 / -1; width: 100%; min-height: 56px; justify-content: space-between; padding-left: var(--space-24); white-space: normal; background: var(--color-action); color: var(--white); --icon-rotation: -90deg; }
-.inquiry-form__submit:disabled:not([data-loading='true']) { background: var(--muted-100); color: var(--muted-700); box-shadow: none; opacity: 1; cursor: not-allowed; }
-.inquiry-form__submit:disabled:not([data-loading='true']) img { opacity: .65; }
+.inquiry-form .inquiry-form__submit { grid-column: 1 / -1; width: 100%; min-height: 56px; justify-content: space-between; padding-left: var(--space-24); white-space: normal; --icon-rotation: -90deg; }
+.action-button.inquiry-form__submit[data-loading='true'] { background: var(--color-action); }
 .inquiry-form__privacy { margin: 0; color: var(--muted-700); }
 .inquiry-form__status { grid-column: 1 / -1; margin: 0; padding: var(--space-16); border: 1px solid var(--blue-100); border-radius: var(--radius-12); background: var(--blue-100); color: var(--text); }
 .inquiry-form__status[data-state="error"] { border-color: var(--color-error-border); background: var(--white); color: var(--color-error-text); }

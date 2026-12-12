@@ -46,7 +46,7 @@
   font: var(--font-body-1);
   letter-spacing: 0;
 }
-.type-body-1-emphasis, .site-footer__brand > span:last-child {
+.type-body-1-emphasis {
   font: var(--font-body-1-emphasis);
   letter-spacing: 0;
 }
@@ -83,11 +83,9 @@
   font: var(--font-metadata);
   letter-spacing: 0;
 }
-.type-helper, .package-provisional-note, .package-price-note,
-.package-exclusions ul, .inquiry-field__error,
+.type-helper, .inquiry-field__error,
 .inquiry-form__privacy, .site-footer__bottom > p,
 .site-footer__legal a, .legal-document__header > p:not(.section-eyebrow) {
   font: var(--font-helper);
   letter-spacing: 0;
 }
-.package-provisional-note strong { font-weight: var(--weight-semibold); }

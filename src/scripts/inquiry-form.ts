@@ -85,7 +85,7 @@ export function initInquiryForm(form: HTMLFormElement) {
     event.preventDefault();
     if (busy) return;
     if (!endpoint) {
-      notify.warning('Online inquiries are being set up', { id: notificationId, message: 'Please use the email option beneath the form.' });
+      notify.warning('Use the email link beneath the form.', { id: notificationId });
       form.closest('[data-inquiry-section]')?.querySelector<HTMLAnchorElement>('[data-inquiry-email]')?.focus();
       return;
     }

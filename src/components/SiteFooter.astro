@@ -1,9 +1,13 @@
 ---
-import BrandLogo from './BrandLogo.astro';
 import ExpandingLink from './ExpandingLink.astro';
 import { contact } from '../data/contact';
 import '../styles/footer.css';
 
+interface Props {
+  dark?: boolean;
+}
+
+const { dark = false } = Astro.props;
 const year = new Date().getUTCFullYear();
 const explore = [
   { label: 'Services', href: '/#services' },
@@ -21,14 +25,14 @@ const services = [
 ];
 ---
 
-<footer class="site-footer">
+<footer class:list={['site-footer', { 'site-footer--dark': dark }]}>
   <div class="site-footer__inner">
     <div class="site-footer__grid">
       <div class="site-footer__company">
         <a class="site-footer__brand" href="/" aria-label="GoLive Digital Solutions home">
-          <BrandLogo /><span aria-hidden="true">Digital Solutions</span>
+          <img src="/assets/glds-logo_full-horizontal.png" alt="" width="2000" height="458" loading="lazy" />
         </a>
-        <p>Branding, websites, funnels, creative, and practical digital systems—brought together by one small team.</p>
+        <p>We’re a small team that helps you build your brand, launch your website, and stay on top of customer inquiries.</p>
       </div>
       <nav class="site-footer__nav" aria-labelledby="footer-explore-title">
         <h2 id="footer-explore-title">Explore</h2>

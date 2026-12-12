@@ -2,22 +2,14 @@
 .hero__line--accent { color: var(--blue-500); }
 .hero__accent-text { position: relative; display: inline-block; }
 
-.hero__actions .action-button--primary {
-  --hero-services-fill: #0093fc;
-  --action-hover-surface: var(--hero-services-fill);
-  --action-pressed-surface: var(--hero-services-fill);
-  background: var(--hero-services-fill);
-  color: var(--white);
+.hero__actions .action-button {
+  box-shadow: var(--shadow-art-pill);
   white-space: normal;
-}
-.hero__actions .action-button--primary[data-hero-pressed] {
-  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 60%);
 }
 
 .hero__actions .action-button--secondary {
-  padding-inline: 21px;
+  padding-inline: var(--space-28);
   text-align: center;
-  white-space: normal;
 }
 
 @media (max-width: 768px) {
@@ -29,20 +21,16 @@
   .hero__actions .action-button--primary > img {
     border-radius: var(--radius-circle);
     pointer-events: none;
-    transform: translateY(var(--hero-services-dip, 0px)) scale(var(--hero-services-arrow-scale, 1));
     animation: var(--hero-services-ripple, none);
   }
-  .hero__actions .action-button--primary:focus-visible {
-    --hero-services-dip: 6px;
+  .hero__actions .action-button--primary:is(:focus-visible, :active) {
     --hero-services-ripple: hero-arrow-ripple 460ms var(--ease-cta);
   }
   @media (hover: hover) and (pointer: fine) {
     .hero__actions .action-button--primary:hover {
-      --hero-services-dip: 6px;
       --hero-services-ripple: hero-arrow-ripple 460ms var(--ease-cta);
     }
   }
-  .hero__actions .action-button--primary:is(:active, [data-hero-pressed]) { --hero-services-arrow-scale: .92; }
 
   .hero__accent-text[data-home-reveal='hero'] {
     animation: hero-glide 620ms cubic-bezier(.16, 1, .3, 1);
