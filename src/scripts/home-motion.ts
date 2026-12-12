@@ -73,6 +73,15 @@ export function initHomeMotion(home: HTMLElement) {
   }
   if (hero && !hero.dataset.homeReveal) heroObserver.observe(hero);
 
+  hero?.parentElement?.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse' || reduced.matches) return;
+    heroObserver.unobserve(hero);
+    hero.dataset.homeReveal = 'seen';
+    // Resolve the underline style without an animation so both effects restart on re-entry.
+    void getComputedStyle(hero, '::after').animationName;
+    hero.dataset.homeReveal = 'hero';
+  });
+
   window.addEventListener('hashchange', showFragment);
   window.addEventListener('pageshow', event => {
     const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];

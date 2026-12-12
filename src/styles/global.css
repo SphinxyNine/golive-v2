@@ -44,7 +44,7 @@ a { color: inherit; }
   width: min(845px, calc(100% - 2 * var(--page-gutter))); height: var(--header-height);
   margin: var(--space-38) auto 0; padding: var(--space-12) var(--space-18) var(--space-12) var(--space-28);
   border-radius: var(--radius-pill);
-  background: var(--white); box-shadow: 0 12px 32px rgb(0 0 0 / 10%);
+  background: var(--white); box-shadow: var(--shadow-floating);
 }
 .brand { flex: 0 0 120.553px; line-height: 0; }
 .brand-logo { display: inline-flex; width: 120.553px; height: 29.9544px; gap: 7.489px; align-items: center; }
@@ -69,7 +69,7 @@ a { color: inherit; }
   background: var(--color-action); color: var(--white); text-decoration: none;
   white-space: nowrap; cursor: pointer;
 }
-.header-cta { flex: 0 0 auto; white-space: nowrap; }
+.header-cta { --expanding-link-text: var(--blue-500); flex: 0 0 auto; white-space: nowrap; }
 .action-button img { width: 32px; height: 32px; flex: 0 0 32px; }
 .action-button:disabled {
   background: var(--color-action-disabled); color: var(--white);

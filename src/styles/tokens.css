@@ -90,6 +90,7 @@
   --shadow-2: 0 2px 2px 0 rgb(33 37 41 / 6%), 0 0 1px 0 rgb(33 37 41 / 8%);
   --shadow-soft: var(--shadow-1);
   --shadow-button: var(--shadow-1);
+  --shadow-floating: 0 12px 32px rgb(0 0 0 / 10%);
   /* Artwork keeps its own composition and illustration depth. */
   --shadow-art-soft: 0 20.87px 55.652px rgb(0 0 0 / 10%);
   --shadow-art-pill: 0 15px 20px rgb(0 0 0 / 15%);

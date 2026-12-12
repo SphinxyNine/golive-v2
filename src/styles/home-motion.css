@@ -1,5 +1,5 @@
 .hero__line { display: block; }
-.hero__line--accent { color: var(--blue-500); }
+.hero__line--accent { width: fit-content; max-width: 100%; margin-inline: auto; color: var(--blue-500); }
 .hero__accent-text { position: relative; display: inline-block; }
 
 .hero__actions .action-button {

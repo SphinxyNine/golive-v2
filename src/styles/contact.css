@@ -58,30 +58,30 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  width: 100vw;
-  margin-left: calc((var(--layout-width) - 100vw) / 2);
+  margin-block-start: var(--space-section);
   padding-block: var(--inquiry-padding);
   border-radius: var(--radius-section) var(--radius-section) 0 0;
   background: var(--blue-500);
 }
 .inquiry-section__art {
   position: absolute;
-  grid-area: 1 / 2;
-  inset-inline: 0 calc((var(--layout-width) - 100vw) / 2);
-  inset-block: calc(-1 * var(--inquiry-padding));
+  inset: 0 0 0 44%;
   z-index: -1;
   container-type: size;
   overflow: clip;
   pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, #000 28%), linear-gradient(to bottom, transparent, #000 9% 91%, transparent);
+  mask-composite: intersect;
 }
 .inquiry-section__art::before {
   content: '';
   position: absolute;
-  inset-block-start: 0;
+  inset-block-start: 50%;
   inset-inline-end: 0;
   inline-size: max(100%, calc(100cqh * 523 / 506));
+  translate: 0 -50%;
 }
-.inquiry-section__layout { position: relative; width: var(--layout-width); margin-inline: auto; align-items: stretch; }
+.inquiry-section__layout { width: min(var(--content-width), calc(100% - 2 * var(--page-gutter))); margin-inline: auto; align-items: stretch; }
 .inquiry-section__intro { display: flex; flex-direction: column; align-items: flex-start; }
 .inquiry-section__intro :is(.section-eyebrow, h2, .inquiry-section__description) { color: var(--white); }
 .inquiry-form a, .inquiry-form__privacy a, .inquiry-email-alternative a { color: var(--color-link); text-underline-offset: 4px; overflow-wrap: anywhere; }
@@ -155,10 +155,11 @@
   .faq-section, .inquiry-section__layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-40); }
   .faq-section__intro { max-width: 650px; }
   .inquiry-section { --inquiry-padding: var(--space-72); }
-  .inquiry-section__art { grid-area: 2 / 1; inset-block-start: 0; }
-  .inquiry-section__art::before { inset-block: auto 0; inline-size: min(100%, 520px); }
+  .inquiry-section__art { inset: 28% 0 0; }
+  .inquiry-section__art::before { inset-block: auto 0; inline-size: min(125%, 720px); translate: none; }
 }
 @media (max-width: 768px) {
+  .inquiry-section { margin-block-start: var(--space-96); }
   .inquiry-card { padding: var(--space-24); }
 }
 @media (max-width: 480px) {
