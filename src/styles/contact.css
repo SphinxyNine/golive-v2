@@ -5,6 +5,9 @@
   align-items: start;
 }
 .faq-section__intro, .inquiry-section__intro { min-width: 0; }
+.faq-section__intro .section-eyebrow { color: var(--blue-500); }
+.faq-section__intro { container-type: inline-size; }
+.faq-section__intro h2 { font-size: clamp(1.75rem, 10.5cqi, var(--type-h2-size)); }
 .faq-section__intro h2, .inquiry-section__intro h2 {
   margin: var(--space-28) 0 var(--space-24);
 }
@@ -58,9 +61,9 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  margin-block-start: var(--space-section);
+  width: 100cqw;
+  margin-inline-start: calc((100% - 100cqw) / 2);
   padding-block: var(--inquiry-padding);
-  border-radius: var(--radius-section) var(--radius-section) 0 0;
   background: var(--blue-500);
 }
 .inquiry-section__art {
@@ -84,7 +87,7 @@
 .inquiry-section__layout { width: min(var(--content-width), calc(100% - 2 * var(--page-gutter))); margin-inline: auto; align-items: stretch; }
 .inquiry-section__intro { display: flex; flex-direction: column; align-items: flex-start; }
 .inquiry-section__intro :is(.section-eyebrow, h2, .inquiry-section__description) { color: var(--white); }
-.inquiry-form a, .inquiry-form__privacy a, .inquiry-email-alternative a { color: var(--color-link); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.inquiry-form__privacy a, .inquiry-email-alternative a { color: var(--blue-500); text-underline-offset: 4px; overflow-wrap: anywhere; }
 .inquiry-card { min-width: 0; padding: var(--space-40); border: 1px solid var(--blue-100); border-radius: var(--radius-panel); background: var(--white); box-shadow: var(--shadow-1); }
 .inquiry-card > h3 { margin: 0 0 var(--space-32); }
 .inquiry-card > .inquiry-form__privacy, .inquiry-email-alternative { margin: var(--space-24) 0 0; }
@@ -159,12 +162,11 @@
   .inquiry-section__art::before { inset-block: auto 0; inline-size: min(125%, 720px); translate: none; }
 }
 @media (max-width: 768px) {
-  .inquiry-section { margin-block-start: var(--space-96); }
   .inquiry-card { padding: var(--space-24); }
 }
 @media (max-width: 480px) {
   .faq-section__intro h2, .inquiry-section__intro h2 { margin-top: var(--space-20); }
   .faq-section__intro .action-button { margin-top: var(--space-28); }
-  .inquiry-section { --inquiry-padding: var(--space-56); border-radius: var(--radius-card) var(--radius-card) 0 0; }
+  .inquiry-section { --inquiry-padding: var(--space-56); }
   .inquiry-choice { width: 100%; }
 }

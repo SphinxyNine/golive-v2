@@ -5,8 +5,28 @@ const introSelector = [
   '.faq-section__intro', '.inquiry-section__intro',
 ].join(', ');
 
+function initSectionStack(home: HTMLElement) {
+  if (!('ResizeObserver' in window)) return;
+  const panels = [...home.querySelectorAll<HTMLElement>('[data-stack-slot] > section')];
+  if (!panels.length) return;
+
+  function updatePinPositions() {
+    const viewport = document.documentElement.clientHeight;
+    const pinPositions = panels.map(panel => Math.min(0, viewport - panel.offsetHeight));
+    // Tall panels scroll through their content before pinning at the bottom.
+    panels.forEach((panel, index) => panel.style.setProperty('--stack-pin-top', `${pinPositions[index]}px`));
+  }
+
+  home.dataset.sectionStack = '';
+  updatePinPositions();
+  const observer = new ResizeObserver(updatePinPositions);
+  panels.forEach(panel => observer.observe(panel));
+  window.addEventListener('resize', updatePinPositions);
+}
+
 export function initHomeMotion(home: HTMLElement) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  initSectionStack(home);
   if (reduced.matches || !('IntersectionObserver' in window)) return;
 
   const hero = home.querySelector<HTMLElement>('.hero__accent-text');

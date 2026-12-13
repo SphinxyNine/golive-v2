@@ -1,4 +1,4 @@
-.packages-section { position: relative; width: 100vw; margin-left: calc((var(--layout-width) - 100vw) / 2); padding: var(--space-80) 0 var(--space-60); border-radius: var(--radius-section) var(--radius-section) 0 0; background: linear-gradient(180deg, #fff 0%, #fff 72%, var(--blue-300) 100%); }
+.packages-section { position: relative; width: 100vw; margin-left: calc((var(--layout-width) - 100vw) / 2); padding: var(--space-80) 0 var(--space-60); background: linear-gradient(180deg, #fff 0%, #fff 72%, var(--blue-300) 100%); }
 .packages-inner { width: var(--layout-width); margin-inline: auto; }
 .packages-heading { max-width: 1116px; margin: 0 auto var(--space-56); text-align: center; }
 .packages-heading .section-eyebrow { margin-bottom: var(--space-28); }
@@ -246,7 +246,7 @@
   .catalogue-callout__copy > .action-button { margin-top: var(--space-24); }
 }
 @media (max-width: 768px) {
-  .packages-section { padding: var(--space-64) 0; border-radius: var(--radius-card) var(--radius-card) 0 0; }
+  .packages-section { padding: var(--space-64) 0; }
   .packages-heading { margin-bottom: var(--space-34); }
   .packages-heading .section-eyebrow { margin-bottom: var(--space-18); }
   .package-tabs { margin-bottom: var(--space-32); }

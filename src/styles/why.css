@@ -1,7 +1,4 @@
 .about-packages-group {
-  width: 100vw;
-  margin-left: calc((var(--layout-width) - 100vw) / 2);
-  border-radius: var(--radius-section) var(--radius-section) 0 0;
   background: var(--blue-100);
 }
 .about-packages-group > .packages-section { width: 100%; margin-left: 0; }
@@ -83,7 +80,6 @@
   .why-feature__clip p { max-width: 650px; }
 }
 @media (max-width: 768px) {
-  .about-packages-group { border-radius: var(--radius-card) var(--radius-card) 0 0; }
   .why-section__copy > p { margin-top: var(--space-18); }
 }
 @media (max-width: 480px) {
