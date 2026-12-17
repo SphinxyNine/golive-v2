@@ -25,6 +25,23 @@ In Cloudflare Email Routing, verify that `hello@golivedigital.co` forwards to th
 
 Test the site and form first at `preview.golivedigital.co`. Confirm the test appears in Formspree and Gmail, and that Reply addresses the test submitter. Attach `golivedigital.co` after these checks. Preserve the mail DNS records during the website cutover.
 
+### Resend inquiry delivery and GoForward confirmations
+
+The optional `/api/inquiry` Worker route sends one notification to `hello@golivedigital.co` for every valid inquiry. Only `goforward-package` adds a separate branded confirmation to the visitor. Both emails use `GoLive Digital Solutions <hello@golivedigital.co>` from the verified root domain. Internal notifications reply to the visitor; confirmations reply to the business inbox. The existing Formspree endpoint remains supported until the build variable is changed.
+
+1. Verify `golivedigital.co` in Resend and save a sending-only key as the Worker runtime secret `RESEND_API_KEY`.
+2. In Cloudflare account → Turnstile, create a Managed widget for `golivedigital.co` and `golive-v2.zyrnfausto.workers.dev`. Leave pre-clearance off. Save its secret as the Worker runtime secret `TURNSTILE_SECRET_KEY`. Save its public site key under Builds → production build variables as `PUBLIC_TURNSTILE_SITE_KEY`.
+3. Deploy the Worker code with the current Formspree build endpoint first. Secrets belong in Settings → Variables and Secrets, not Builds. `wrangler.toml` serves static assets normally and routes `/api/*` through `worker/index.ts`.
+4. After the code and both runtime secrets are available, save the current Formspree endpoint for rollback. Change the production build variable `PUBLIC_INQUIRY_FORM_ENDPOINT` to `/api/inquiry` and rebuild. This enables the Turnstile widget and updates the privacy provider disclosure. A Resend build without the public site key fails rather than publishing an unusable form.
+5. Submit a clearly labeled GoForward test with an inbox you control. Confirm one internal notification and one client confirmation arrive. Check Reply on each points to the correct address. Test another inquiry type and confirm it produces only the internal notification. Resend acceptance is not proof of inbox delivery; check both inboxes and Resend's delivery events.
+6. If the live test fails, restore the saved Formspree endpoint and rebuild. Do not delete the existing Formspree form during the switch.
+
+The Worker validates lengths, email syntax, categories, same-origin requests, and the Turnstile hostname/action before sending. It rejects file uploads, duplicate fields, and bodies above 32 KiB, and silently discards the existing honeypot. API keys, tokens, and inquiry bodies are not logged. Failed sends preserve form values. Same-page retries retain a submission UUID and content-bound Resend idempotency key (Resend retains keys for 24 hours); editing the payload or refreshing the page starts a new submission. There is no local submission database or background retry queue. Do not claim an automatic reply was delivered until verified in the recipient inbox.
+
+For a different deployment hostname, add it to both the Turnstile widget and the server allowlist in `worker/index.ts`. `astro dev` serves the static site only; test the API through Wrangler with the required secrets, or mocked tests. Never use production secrets with third-party debugging tools, and never put them in `PUBLIC_` variables or commit `.dev.vars`.
+
+Run `npm run check`, `npm test`, `npm run build`, and `npx wrangler deploy --dry-run` before rollout. Automated tests stub both Turnstile and Resend and send no real emails. References: [Resend batch API](https://resend.com/docs/api-reference/emails/send-batch-emails), [Turnstile verification](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/), [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
+
 ## Link destinations
 
 Copy `.env.example` to `.env` and set the project inquiry endpoint when its delivery workflow is ready. The full inquiry form remains visible without an endpoint, with Send Inquiry disabled and one compact email/setup note beneath it. Section navigation, email, and local legal links work without configuration. An optional HTTPS Privacy Policy override is also supported. Rebuild the static site after changing these values.

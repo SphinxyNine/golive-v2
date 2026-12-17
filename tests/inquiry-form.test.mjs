@@ -16,11 +16,11 @@ class NodeDouble extends EventTarget {
   querySelector() { return null; }
 }
 const flush = () => new Promise(resolve => setImmediate(resolve));
-function fixture(t, { configured = true, fetcher } = {}) {
-  const saved = { fetch: globalThis.fetch, FormData: globalThis.FormData };
+function fixture(t, { configured = true, fetcher, resend = false, token = '' } = {}) {
+  const saved = { fetch: globalThis.fetch, FormData: globalThis.FormData, window: globalThis.window };
   notificationStore.clear();
   const form = new NodeDouble();
-  form.dataset.endpoint = configured ? 'https://example.invalid/inquiry' : '';
+  form.dataset.endpoint = resend ? '/api/inquiry' : configured ? 'https://example.invalid/inquiry' : '';
   const fields = ['name', 'email', 'business_name', 'message'].map(name => {
     const field = new NodeDouble();
     field.name = name;
@@ -39,7 +39,11 @@ function fixture(t, { configured = true, fetcher } = {}) {
   const submit = new NodeDouble(), label = new NodeDouble(), status = new NodeDouble(), emailLink = new NodeDouble();
   label.textContent = 'Send Inquiry'; submit.querySelector = () => label;
   form.querySelectorAll = () => [...fields.slice(0, 3), ...choices, fields[3]];
+  const challenge = resend ? new NodeDouble() : null;
+  let challengeResets = 0;
+  if (resend) globalThis.window = { turnstile: { reset: element => { assert.equal(element, challenge); challengeResets++; } } };
   form.querySelector = selector => {
+    if (selector === '.cf-turnstile') return challenge;
     if (selector.startsWith('[data-field-error=')) return errors[selector.match(/"([^"]+)"/)[1]];
     return { 'button[type="submit"]': submit, '[data-inquiry-status]': status, '[data-inquiry-choices]': group }[selector] ?? null;
   };
@@ -53,15 +57,50 @@ function fixture(t, { configured = true, fetcher } = {}) {
       fields.forEach(field => this.set(field.name, field.value));
       choices.filter(choice => choice.checked && !choice.disabled && !group.disabled).forEach(choice => this.append(choice.name, choice.value));
       this.set('_gotcha', '');
+      if (resend) this.set('cf-turnstile-response', token);
     }
   };
-  t.after(() => { globalThis.fetch = saved.fetch; globalThis.FormData = saved.FormData; notificationStore.clear(); });
+  t.after(() => { globalThis.fetch = saved.fetch; globalThis.FormData = saved.FormData; globalThis.window = saved.window; notificationStore.clear(); });
   initInquiryForm(form);
   return { form, fields, choices, group, choose, selectedType, errors, submit, label, status, emailLink,
     get resets() { return resets; },
+    get challengeResets() { return challengeResets; },
     async submitForm() { form.dispatchEvent(new Event('submit', { cancelable: true })); await flush(); },
   };
 }
+
+test('Resend form blocks submission until the security check provides a token', async t => {
+  let calls = 0;
+  const f = fixture(t, { resend: true, fetcher: async () => { calls++; return Response.json({ ok: true }); } });
+  await f.submitForm();
+  assert.equal(calls, 0);
+  assert.match(f.status.textContent, /security check/);
+  assert.equal(f.submit.disabled, false);
+  assert.equal(f.resets, 0);
+});
+
+test('Resend form refreshes consumed challenges and preserves input after failure', async t => {
+  const f = fixture(t, { resend: true, token: 'test-token', fetcher: async (_url, options) => {
+    assert.equal(options.body.get('cf-turnstile-response'), 'test-token');
+    return Response.json({ code: 'challenge_failed' }, { status: 400 });
+  } });
+  await f.submitForm();
+  assert.equal(f.challengeResets, 1);
+  assert.equal(f.resets, 0);
+  assert.equal(f.fields[0].value, 'Test Visitor');
+  assert.match(f.status.textContent, /security check again/);
+  assert.equal(f.submit.disabled, false);
+});
+
+test('Resend success clears entries and widget failures cannot leave the form frozen', async t => {
+  const f = fixture(t, { resend: true, token: 'test-token', fetcher: async () => Response.json({ ok: true }) });
+  globalThis.window.turnstile.reset = () => { throw new Error('Widget unavailable'); };
+  await f.submitForm();
+  assert.equal(f.resets, 1);
+  assert.equal(f.submit.disabled, false);
+  assert.equal(f.form.getAttribute('aria-busy'), 'false');
+  assert.equal(f.status.dataset.state, 'success');
+});
 
 test('inquiry validation preserves current limits, optional business name, and allowed inquiry types', () => {
   assert.equal(inquiryFieldError('business_name', '   ', {}), '');

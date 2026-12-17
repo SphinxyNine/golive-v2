@@ -6,6 +6,9 @@ dist/
 .next/
 build/
 .vercel/
+.wrangler/
+.dev.vars
+.dev.vars.*
 
 .env
 .env.*

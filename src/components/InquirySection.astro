@@ -62,6 +62,10 @@ const [titleStart, titleEnd] = inquiryCopy.title;
           <label for="inquiry-website">Leave this field empty</label>
           <input id="inquiry-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
         </div>
+        {contact.usesResend && <div class="inquiry-field">
+          <div class="cf-turnstile" data-sitekey={contact.turnstileSiteKey} data-action="inquiry" data-theme="light" data-size="compact" data-appearance="interaction-only"></div>
+          <noscript>Please enable JavaScript to submit this form, or use the email link below.</noscript>
+        </div>}
         <button class="action-button inquiry-form__submit form-submit" type="submit" disabled={!contact.formEndpoint} aria-describedby={!contact.formEndpoint ? 'inquiry-email-help' : undefined}>
           <SubmitButtonContent label="Send Inquiry" arrowAsset={assets.heroCircleArrow} />
         </button>
@@ -72,6 +76,8 @@ const [titleStart, titleEnd] = inquiryCopy.title;
     </div>
   </div>
 </section>
+
+{contact.usesResend && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
 <script>
   import { initInquiryForm } from '../scripts/inquiry-form';

@@ -1,12 +1,12 @@
 import { createInquirySender, inquiryFieldError } from '../lib/inquiry-submission.ts';
 import { setFieldError as setInlineError, setSubmitting } from '../lib/form-feedback.ts';
 import { notify } from '../lib/notifications.ts';
-import { publicHttpsUrl } from '../lib/public-url.ts';
+import { inquiryEndpoint } from '../lib/public-url.ts';
 
 export function initInquiryForm(form: HTMLFormElement) {
   if (form.dataset.inquiryReady) return;
   form.dataset.inquiryReady = 'true';
-  const endpoint = publicHttpsUrl(form.dataset.endpoint);
+  const endpoint = inquiryEndpoint(form.dataset.endpoint);
   const send = createInquirySender(endpoint);
   const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.inquiry-field input, .inquiry-field textarea'));
   const choices = fields.filter((field): field is HTMLInputElement => field.type === 'radio');
@@ -99,6 +99,12 @@ export function initInquiryForm(form: HTMLFormElement) {
     const data = new FormData(form);
     for (const field of entries) data.set(field.name, field.value.trim());
     data.set('inquiry_type', selectedType());
+    if (endpoint === '/api/inquiry' && !data.get('cf-turnstile-response')) {
+      const message = 'Please complete the security check before sending. If it does not load, refresh the page or use the email link below.';
+      feedback(message, 'error');
+      notify.error('Security check needed', { id: notificationId, message });
+      return;
+    }
     busy = true;
     submit.disabled = true;
     setSubmitting(submit, true);
@@ -111,6 +117,9 @@ export function initInquiryForm(form: HTMLFormElement) {
     notify.loading('Sending your inquiry', { id: notificationId });
 
     const result = await send(data);
+    const challenge = form.querySelector<HTMLElement>('.cf-turnstile');
+    // A blocked widget must not leave the form frozen after a completed request.
+    try { if (challenge) window.turnstile?.reset(challenge); } catch { /* The visitor can refresh or email us. */ }
     busy = false;
     entries.forEach(field => { field.readOnly = false; });
     choices.forEach(choice => { choice.disabled = false; });

@@ -26,6 +26,8 @@ export function inquiryFieldError(name: string, value: string, validity: FieldVa
 /** One sender per form prevents duplicate requests. No inquiry is stored locally. */
 export function createInquirySender(endpoint: string | undefined, fetcher: typeof fetch = fetch) {
   let busy = false;
+  let lastPayload = '';
+  let submissionId = '';
   return async (data: FormData): Promise<InquiryResult> => {
     if (!endpoint) return { status: 'unavailable' };
     if (busy) return { status: 'busy' };
@@ -34,11 +36,20 @@ export function createInquirySender(endpoint: string | undefined, fetcher: typeo
     const timeout = setTimeout(() => controller.abort(), 20000);
     const message = "We couldn't send your inquiry. Please try again or use the email option below.";
     try {
+      if (endpoint === '/api/inquiry') {
+        const payload = JSON.stringify(['name', 'email', 'business_name', 'inquiry_type', 'message'].map(field => data.get(field)));
+        if (payload !== lastPayload || !submissionId) submissionId = crypto.randomUUID();
+        lastPayload = payload;
+        data.set('submission_id', submissionId);
+      }
       const response = await fetcher(endpoint, {
         method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: controller.signal,
       });
-      if (response.ok) return { status: 'success' };
       const body = await response.json().catch(() => null);
+      if (response.ok && (endpoint !== '/api/inquiry' || body?.ok === true)) {
+        submissionId = '';
+        return { status: 'success' };
+      }
       const fieldErrors: Record<string, string> = {};
       const fields = ['name', 'email', 'business_name', 'inquiry_type', 'message'];
       if (Array.isArray(body?.errors)) {
@@ -48,7 +59,9 @@ export function createInquirySender(endpoint: string | undefined, fetcher: typeo
       }
       return {
         status: 'error', fieldErrors,
-        message: response.status === 429 ? 'Please wait a moment before trying again, or use the email option below.' : message,
+        message: response.status === 429 ? 'Please wait a moment before trying again, or use the email option below.'
+          : endpoint === '/api/inquiry' && body?.code === 'challenge_failed'
+            ? 'Please complete the security check again, then resend your inquiry.' : message,
       };
     } catch {
       return { status: 'error', message, fieldErrors: {} };

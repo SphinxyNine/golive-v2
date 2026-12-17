@@ -6,6 +6,23 @@ import { faqs } from '../src/data/faqs.ts';
 
 // All senders use an injected fetch stub. These tests never send an inquiry.
 const endpoint = 'https://formspree.io/f/test-only';
+
+test('Resend retries retain submission identity across fresh challenge tokens and reject non-JSON success', async () => {
+  const ids = [];
+  let succeed = false;
+  const send = createInquirySender('/api/inquiry', async (_url, options) => {
+    ids.push(options.body.get('submission_id'));
+    return succeed ? Response.json({ ok: true }) : new Response('<html>not an API response</html>');
+  });
+  const data = inquiry();
+  assert.equal((await send(data)).status, 'error');
+  data.set('cf-turnstile-response', 'fresh-token');
+  succeed = true;
+  assert.equal((await send(data)).status, 'success');
+  assert.equal(ids[0], ids[1]);
+  assert.equal((await send(data)).status, 'success');
+  assert.notEqual(ids[1], ids[2]);
+});
 function inquiry() {
   const data = new FormData();
   Object.entries({ name: 'Test Visitor', email: 'visitor@example.com', business_name: '', inquiry_type: 'custom-project', message: 'A test inquiry.', _gotcha: '' }).forEach(([key, value]) => data.set(key, value));

@@ -8,3 +8,8 @@ export function publicHttpsUrl(value: string | undefined) {
     return undefined;
   }
 }
+
+/** Only the built-in inquiry route may use a relative URL. */
+export function inquiryEndpoint(value: string | undefined) {
+  return value?.trim() === '/api/inquiry' ? '/api/inquiry' : publicHttpsUrl(value);
+}
