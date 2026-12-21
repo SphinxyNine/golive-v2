@@ -1,87 +1,183 @@
 ---
-import SectionEyebrow from './SectionEyebrow.astro';
-import FieldError from './FieldError.astro';
-import SubmitButtonContent from './SubmitButtonContent.astro';
-import { Check } from '@lucide/astro';
+import {
+  ArrowLeft, ArrowRight, Boxes, BriefcaseBusiness, CalendarDays, Check, ChevronDown,
+  CircleCheck, CircleQuestionMark, Globe, Layers, Mail, PanelsTopLeft, PenTool, Pencil,
+  Shapes, UserRound, Workflow, X, LoaderCircle
+} from '@lucide/astro';
 import { contact } from '../data/contact';
-import { inquiryCopy, inquiryTypes, inquiryEmailHref } from '../data/inquiries';
-import { assets } from '../data/assetManifest';
+import { serviceNames } from '../data/inquiries';
+import { formatPackagePrice, packageCategories } from '../data/packages';
 import '../styles/contact.css';
+import '../styles/project-dialog.css';
 
-const [titleStart, titleEnd] = inquiryCopy.title;
+const topics = [
+  { label: serviceNames.branding, icon: PenTool },
+  { label: serviceNames.website, icon: PanelsTopLeft },
+  { label: serviceNames.funnels, icon: Workflow },
+  { label: serviceNames.creative, icon: Shapes },
+  { label: 'GoForward Packages', icon: Boxes },
+  { label: 'I’m not sure yet', icon: CircleQuestionMark },
+];
+const timelines = ['As soon as possible', 'Within a month', 'Within 1–3 months', 'Flexible'];
+const budgets = ['Open to recommendations', 'Under $500', '$500–$1,500', '$1,500–$3,000', '$3,000–$5,000', '$5,000+'];
 ---
-
-<section class="inquiry-section" id="start-project" aria-labelledby="inquiry-title" data-inquiry-section data-contact-email={contact.email}>
-  <div class="inquiry-section__art" aria-hidden="true"></div>
-  <div class="inquiry-section__layout">
-    <div class="inquiry-section__intro">
-      <SectionEyebrow tone="blue">Start a project</SectionEyebrow>
-      <h2 id="inquiry-title">{titleStart}<br /> {titleEnd}</h2>
-      <p class="inquiry-section__description">{inquiryCopy.description}</p>
+<section class="inquiry-section" id="start-project" aria-labelledby="inquiry-title">
+  <div class="inquiry-section__intro">
+    <h2 id="inquiry-title">Let’s talk about your project.</h2>
+    <p class="inquiry-section__description">Tell us a little about your business and what you’re planning. <span>We’ll help you find the right starting point.</span></p>
+    <a class="action-button action-button--secondary" href="#start-project" aria-haspopup="dialog" aria-controls="project-dialog">
+      Find my next step <ArrowRight size={20} aria-hidden="true" />
+    </a>
+    <p class="inquiry-section__email">Prefer email? <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+  </div>
+</section>
+<dialog id="project-dialog" aria-labelledby="project-title">
+  <header class="project-header">
+    <div class="project-progress">
+      <span id="step-label"></span>
+      <progress max="4" value="1" aria-label="Inquiry progress"></progress>
     </div>
-
-    <div class="inquiry-card">
-      <h3 id="inquiry-form-title" tabindex="-1">Inquiry Form</h3>
-      <form class="inquiry-form" method="post" action={contact.formEndpoint} aria-labelledby="inquiry-form-title" data-inquiry-form data-endpoint={contact.formEndpoint ?? ''}>
-        <div class="inquiry-field inquiry-field--half">
-          <label for="inquiry-name">Your Name <span class="inquiry-field__required" aria-hidden="true">*</span></label>
-          <input id="inquiry-name" name="name" type="text" placeholder="John Doe" autocomplete="name" required maxlength="100" aria-describedby="inquiry-name-error" />
-          <FieldError id="inquiry-name-error" field="name" />
+    <button type="button" data-close aria-label="Close inquiry"><X size={20} /></button>
+    <h2 id="project-title" tabindex="-1" class="type-h3"></h2>
+  </header>
+  <form data-endpoint={contact.formEndpoint} novalidate>
+    <div class="project-body">
+      <div class="selected-package" hidden aria-live="polite">
+        <CircleCheck size={24} aria-hidden="true" />
+        <div>
+          <span data-category></span>
+          <strong data-offer></strong>
         </div>
-        <div class="inquiry-field inquiry-field--half">
-          <label for="inquiry-email">Email Address <span class="inquiry-field__required" aria-hidden="true">*</span></label>
-          <input id="inquiry-email" name="email" type="email" placeholder="johndoe@email.com" autocomplete="email" required maxlength="254" aria-describedby="inquiry-email-error" />
-          <FieldError id="inquiry-email-error" field="email" />
+        <span data-price></span>
+      </div>
+      <fieldset data-step="What can we help you with?" aria-labelledby="project-title">
+        <p class="project-hint">Choose one or more services, or explore a GoForward package.</p>
+        <div class="topic-grid">
+          {topics.map(({ label, icon: Icon }) => (
+            <label class="project-choice">
+              <input type="checkbox" name="topic" value={label} />
+              <Icon class="topic-icon" size={22} aria-hidden="true" />
+              <span>{label}</span>
+              <span class="choice-mark"><Check size={14} aria-hidden="true" /></span>
+            </label>
+          ))}
         </div>
-        <div class="inquiry-field">
-          <label for="inquiry-business">Business Name <span class="inquiry-field__optional">(Optional)</span></label>
-          <input id="inquiry-business" name="business_name" type="text" placeholder="John Doe's Business" autocomplete="organization" maxlength="150" aria-describedby="inquiry-business-error" />
-          <FieldError id="inquiry-business-error" field="business_name" />
+        <div class="project-field" data-packages hidden>
+          <span id="package-label">GoForward package</span>
+          <span class="project-control">
+            <Layers size={18} aria-hidden="true" />
+            <select name="package_id" aria-labelledby="package-label" data-change-label="Change package">
+              <option value="">Help me choose</option>
+              {packageCategories.map(group => (
+                <optgroup label={group.label} data-areas={group.inquiryAreas.join(' ')}>
+                  {group.packages.map(p => <option value={p.id}>{p.name} · From {formatPackagePrice(p.priceUsd)} USD</option>)}
+                </optgroup>
+              ))}
+            </select>
+            <ChevronDown size={18} aria-hidden="true" />
+          </span>
         </div>
-        <fieldset class="inquiry-field inquiry-field--choices" id="inquiry-type" data-inquiry-choices aria-describedby="inquiry-type-error">
-          <legend>What can we help you with? <span class="inquiry-field__required" aria-hidden="true">*</span></legend>
-          <div class="inquiry-choices">
-            {inquiryTypes.map((type) => (
-              <label class="inquiry-choice" for={`inquiry-type-${type.value}`}>
-                <input id={`inquiry-type-${type.value}`} name="inquiry_type" type="radio" value={type.value} required aria-describedby="inquiry-type-error" />
-                <span class="inquiry-choice__surface">
-                  <span class="inquiry-choice__mark" aria-hidden="true"><Check size={14} stroke-width={1.75} aria-hidden="true" focusable="false" /></span>
-                  <span>{type.label}</span>
-                </span>
+        <button type="button" data-services hidden>Choose individual services instead</button>
+      </fieldset>
+      <fieldset data-step="Tell us about your project" aria-labelledby="project-title" hidden>
+        <label><span>What does your business do? <span class="inquiry-field__required" aria-hidden="true">*</span></span>
+          <input name="business_description" required maxlength="350" placeholder="Describe your product or service" />
+        </label>
+        <label><span>What are you hoping to achieve? <span class="inquiry-field__required" aria-hidden="true">*</span></span>
+          <textarea name="goal" rows="3" required maxlength="1800" placeholder="Share your goals or what you’d like to improve"></textarea>
+        </label>
+        <label><span>Existing website <small>(optional)</small></span>
+          <span class="project-control"><Globe size={18} aria-hidden="true" /><input name="site" inputmode="url" maxlength="250" placeholder="yourwebsite.com" /></span>
+        </label>
+        <div class="project-pair">
+          {['Branding', 'Website'].map(area => (
+            <div class="project-field" data-follow={area} hidden>
+              <span id={area + "-label"}>{area} project</span>
+              <span class="project-control">
+                <select name={area} aria-labelledby={area + "-label"}>
+                  <option>Open to recommendations</option>
+                  <option>Starting from scratch</option>
+                  <option>Refreshing an existing {area === 'Website' ? 'website' : 'brand'}</option>
+                </select>
+                <ChevronDown size={18} aria-hidden="true" />
+              </span>
+            </div>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset data-step="What are you planning for?" aria-labelledby="project-title" hidden>
+        <div class="project-field" data-budget>
+          <span id="budget-label">Estimated budget (USD)</span>
+          <span class="project-control">
+            <select name="budget" aria-labelledby="budget-label">{budgets.map(budget => <option>{budget}</option>)}</select>
+            <ChevronDown size={18} aria-hidden="true" />
+          </span>
+        </div>
+        <div role="radiogroup" aria-labelledby="timeline-title">
+          <div id="timeline-title"><CalendarDays size={18} aria-hidden="true" />Preferred timeline</div>
+          <div class="topic-grid">
+            {timelines.map(time => (
+              <label class="project-choice">
+                <input type="radio" name="timeline" value={time} checked={time === 'Flexible'} />
+                <span class="choice-mark"></span>{time}
               </label>
             ))}
           </div>
-          <FieldError id="inquiry-type-error" field="inquiry_type" />
-        </fieldset>
-        <div class="inquiry-field">
-          <label for="inquiry-message">Tell us more <span class="inquiry-field__required" aria-hidden="true">*</span></label>
-          <textarea id="inquiry-message" name="message" rows="5" placeholder={inquiryCopy.messagePlaceholder} required maxlength="5000" aria-describedby="inquiry-message-error"></textarea>
-          <FieldError id="inquiry-message-error" field="message" />
         </div>
-        <div class="inquiry-form__trap" aria-hidden="true">
-          <label for="inquiry-website">Leave this field empty</label>
-          <input id="inquiry-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+      </fieldset>
+      <fieldset data-step="Review and send" aria-labelledby="project-title" hidden>
+        <p class="project-hint" data-request-hint hidden>We’ll confirm your request by email. Add a note if there’s something specific you’d like to see.</p>
+        <div data-review>
+          <details>
+            <summary>
+              <span>Project details</span><ChevronDown size={18} aria-hidden="true" />
+              <span data-selection></span>
+            </summary>
+            <dl data-summary></dl>
+          </details>
+          <button type="button" data-edit aria-label="Edit project details"><Pencil size={16} />Edit</button>
         </div>
-        {contact.usesResend && <div class="inquiry-field">
-          <div class="cf-turnstile" data-sitekey={contact.turnstileSiteKey} data-action="inquiry" data-theme="light" data-size="compact" data-appearance="interaction-only"></div>
-          <noscript>Please enable JavaScript to submit this form, or use the email link below.</noscript>
-        </div>}
-        <button class="action-button inquiry-form__submit form-submit" type="submit" disabled={!contact.formEndpoint} aria-describedby={!contact.formEndpoint ? 'inquiry-email-help' : undefined}>
-          <SubmitButtonContent label="Send Inquiry" arrowAsset={assets.heroCircleArrow} />
-        </button>
-        <p class="inquiry-form__status" tabindex="-1" data-inquiry-status hidden></p>
-      </form>
-      <p class="inquiry-form__privacy">{inquiryCopy.privacy}{contact.privacyPolicyUrl && <> See our <a href={contact.privacyPolicyUrl}>Privacy Policy</a> for more information.</>}</p>
-      <p class="inquiry-email-alternative type-helper" id="inquiry-email-help">{contact.formEndpoint ? 'Or email ' : 'Email '}<a href={inquiryEmailHref(contact.email)} data-inquiry-email>{contact.email}</a>.</p>
+        <div class="project-pair">
+          <label><span>Full name <span class="inquiry-field__required" aria-hidden="true">*</span></span>
+            <span class="project-control"><UserRound size={18} aria-hidden="true" /><input name="name" required autocomplete="name" maxlength="100" placeholder="John Doe" /></span>
+          </label>
+          <label><span>Email address <span class="inquiry-field__required" aria-hidden="true">*</span></span>
+            <span class="project-control"><Mail size={18} aria-hidden="true" /><input type="email" name="email" required autocomplete="email" maxlength="254" placeholder="john@example.com" /></span>
+          </label>
+        </div>
+        <label data-business><span>Business name <small>(optional)</small></span>
+          <span class="project-control"><BriefcaseBusiness size={18} aria-hidden="true" /><input name="business_name" autocomplete="organization" maxlength="150" placeholder="Your business name" /></span>
+        </label>
+        <label><span>Additional notes <small>(optional)</small></span>
+          <textarea name="notes" rows="2" maxlength="900" placeholder="Anything else you’d like us to know?"></textarea>
+        </label>
+        <div class="inquiry-form__trap" aria-hidden="true"><input aria-label="Leave empty" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+        {contact.usesResend && <div class="cf-turnstile" data-sitekey={contact.turnstileSiteKey} data-action="inquiry" data-appearance="interaction-only" data-size="compact"></div>}
+        <small>We’ll use your details to respond to your inquiry. <a href={contact.privacyPolicyUrl} target="_blank" rel="noopener">Privacy Policy</a></small>
+      </fieldset>
     </div>
+    <p role="alert" data-error></p>
+    <footer>
+      <button type="button" data-back><ArrowLeft size={18} />Back</button>
+      <button type="submit" class="action-button action-button--primary">
+        <span data-action-label>Continue</span>
+        <span class="project-arrow"><ArrowRight size={18} /><LoaderCircle size={18} /></span>
+      </button>
+      <small class="project-email">
+        <span data-email-prompt>Prefer email?</span> <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </small>
+    </footer>
+  </form>
+  <dialog class="project-picker" aria-labelledby="picker-title">
+    <header>
+      <h3 id="picker-title"></h3>
+      <button type="button" data-dismiss aria-label="Close options"><X size={18} /></button>
+    </header>
+    <div class="picker-options"></div>
+  </dialog>
+  <div data-success hidden>
+    <p><CircleCheck size={22} />We’ll follow up by email.</p>
   </div>
-</section>
-
+</dialog>
 {contact.usesResend && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
-
-<script>
-  import { initInquiryForm } from '../scripts/inquiry-form';
-  import { initInquiryNavigation } from '../scripts/inquiry-navigation';
-  document.querySelectorAll<HTMLElement>('[data-inquiry-section]').forEach(initInquiryNavigation);
-  document.querySelectorAll<HTMLFormElement>('[data-inquiry-form]').forEach(initInquiryForm);
-</script>
+<script src="../scripts/project-dialog.ts"></script>

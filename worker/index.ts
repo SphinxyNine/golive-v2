@@ -1,14 +1,21 @@
-import { inquiryTypes } from '../src/data/inquiries.ts';
+import { serviceNames } from '../src/data/inquiries.ts';
 import { inquiryFieldError } from '../src/lib/inquiry-submission.ts';
+import { formatPackagePrice, packageCategories } from '../src/data/packages.ts';
+import { inquiryEmails, type InquiryLinks } from './emails.ts';
 
-interface Env {
+interface Env extends InquiryLinks {
+  INQUIRIES?: {
+    prepare(sql: string): {
+      bind(...values: (string | null)[]): {
+        run(): Promise<{ meta: { changes: number } }>;
+      };
+    };
+  };
   ASSETS: { fetch(request: Request): Promise<Response> };
   RESEND_API_KEY?: string;
   TURNSTILE_SECRET_KEY?: string;
 }
 
-const inbox = 'hello@golivedigital.co';
-const sender = `GoLive Digital Solutions <${inbox}>`;
 const allowedHosts = new Set(['golivedigital.co', 'golive-v2.zyrnfausto.workers.dev']);
 const fields = ['name', 'email', 'business_name', 'inquiry_type', 'message'] as const;
 const maxBodyBytes = 32768;
@@ -48,7 +55,7 @@ export async function handleInquiry(request: Request, env: Env, fetcher: typeof 
   if (url.protocol !== 'https:' || !allowedHosts.has(url.hostname) || request.headers.get('Origin') !== url.origin) {
     return json({ code: 'forbidden' }, 403);
   }
-  if (!env.RESEND_API_KEY || !env.TURNSTILE_SECRET_KEY) return json({ code: 'unavailable' }, 503);
+  if (!env.TURNSTILE_SECRET_KEY || (!env.RESEND_API_KEY && !env.INQUIRIES)) return json({ code: 'unavailable' }, 503);
   if (Number(request.headers.get('Content-Length')) > maxBodyBytes) return json({ code: 'too_large' }, 413);
   if (!/^(multipart\/form-data|application\/x-www-form-urlencoded)(;|$)/i.test(request.headers.get('Content-Type') ?? '')) {
     return json({ code: 'unsupported_type' }, 415);
@@ -73,6 +80,16 @@ export async function handleInquiry(request: Request, env: Env, fetcher: typeof 
     }
     return [];
   });
+  const packageId = String(data.get('package_id') || '');
+  const category = packageCategories.find(group => group.packages.some(item => item.id === packageId));
+  const offer = category?.packages.find(item => item.id === packageId);
+  if (packageId && (!offer || values.inquiry_type !== 'goforward-package')) {
+    errors.push({ field: 'inquiry_type', message: 'Please choose an available package.' });
+  }
+  const plan = category && offer ? { category: category.label, name: offer.name, price: formatPackagePrice(offer.priceUsd) + ' USD' } : undefined;
+  const requested = String(data.get('services') || '').split(', ');
+  const services = values.inquiry_type === 'individual-service'
+    ? Object.values(serviceNames).filter(name => requested.includes(name)).join(', ') : '';
   if (errors.length) return json({ errors }, 422);
   const submissionId = String(data.get('submission_id') ?? '');
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(submissionId)) {
@@ -92,32 +109,45 @@ export async function handleInquiry(request: Request, env: Env, fetcher: typeof 
       return json({ code: 'challenge_failed' }, 400);
     }
 
-    const type = inquiryTypes.find(item => item.value === values.inquiry_type)!;
-    const emails: { from: string; to: string[]; reply_to: string; subject: string; text: string; html?: string }[] = [{
-      from: sender, to: [inbox], reply_to: values.email,
-      subject: `New GoLive inquiry: ${type.label}`,
-      text: `Name: ${values.name}\nEmail: ${values.email}\nBusiness: ${values.business_name || 'Not provided'}\nInquiry type: ${type.label}\n\n${values.message}`,
-    }];
-    if (values.inquiry_type === 'goforward-package') {
-      emails.push({
-        from: sender, to: [values.email], reply_to: inbox,
-        subject: 'We received your GoForward inquiry',
-        text: `Hi there,\n\nThanks for your interest in GoForward. We've received your inquiry and will review your project details to help you choose the right package.\n\nOur team will contact you with the next steps. If you have anything to add, reply to this email.\n\nGoLive Digital Solutions\n${inbox}`,
-        html: `<html lang="en"><body style="margin:0;padding:24px;background:#f6f8fb;font-family:Arial,sans-serif;color:#262626"><main style="max-width:560px;margin:auto;background:#fff;padding:32px;border-radius:20px"><p style="font-weight:bold;color:#0092fd">GoLive Digital Solutions</p><h1 style="font-size:26px;line-height:1.3">We received your GoForward inquiry</h1><p style="line-height:1.6">Hi there,</p><p style="line-height:1.6">Thanks for your interest in GoForward. We've received your inquiry and will review your project details to help you choose the right package.</p><p style="line-height:1.6">Our team will contact you with the next steps. If you have anything to add, reply to this email.</p><p style="line-height:1.6">GoLive Digital Solutions<br><a href="mailto:${inbox}" style="color:#005898">${inbox}</a></p></main></body></html>`,
-      });
-    }
     // Bind the retry key to validated content. Challenge tokens can change on retry.
-    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(values)));
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify({ ...values, packageId, services })));
     const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+    const id = `inquiry-${submissionId}-${hash}`;
+    const db = env.INQUIRIES;
+    if (db) {
+      const saved = await db.prepare(`INSERT INTO inquiries
+        (id, name, email, business_name, inquiry_type, package_id, services, message)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET email_status = 'pending' WHERE email_status != 'accepted'`)
+        .bind(id, values.name, values.email, values.business_name, values.inquiry_type, packageId || null, services || null, values.message).run();
+      // Only a previously accepted submission leaves the row unchanged.
+      if (saved.meta.changes === 0) return json({ ok: true });
+    }
+
+    if (!env.RESEND_API_KEY) return json({ code: 'unavailable' }, 503);
+    const emails = inquiryEmails(values, env, services, plan);
     const response = await fetcher('https://api.resend.com/emails/batch', {
       method: 'POST', signal: AbortSignal.timeout(10000),
-      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `inquiry-${submissionId}-${hash}` },
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': id },
       body: JSON.stringify(emails),
     });
-    if (!response.ok) return json({ code: 'delivery_failed' }, response.status === 429 ? 429 : 502);
+    // An interrupted request has an unknown outcome. Leave it pending for reconciliation.
+    if (!response.ok) {
+      await db?.prepare("UPDATE inquiries SET email_status = 'failed' WHERE id = ? AND email_status != 'accepted'").bind(id).run();
+      return json({ code: 'delivery_failed' }, response.status === 429 ? 429 : 502);
+    }
     const sent = await response.json() as { data?: { id?: string }[] };
-    if (!Array.isArray(sent.data) || sent.data.length !== emails.length || sent.data.some(email => !email.id)) {
+    if (!Array.isArray(sent.data) || sent.data.length !== emails.length || sent.data.some(email => !email?.id)) {
       return json({ code: 'delivery_failed' }, 502);
+    }
+    if (db) {
+      try {
+        await db.prepare("UPDATE inquiries SET email_status = 'accepted', notification_id = ?, confirmation_id = ? WHERE id = ?")
+          .bind(sent.data[0].id!, sent.data[1].id!, id).run();
+      } catch {
+        // Resend already accepted both emails. Don't prompt a duplicate submission.
+        console.warn('Inquiry email status update failed');
+      }
     }
     return json({ ok: true });
   } catch {

@@ -2,11 +2,19 @@ export const inquiryTypes = [
   { value: 'individual-service', label: 'Individual Service' },
   { value: 'goforward-package', label: 'GoForward Package' },
   { value: 'custom-project', label: 'Custom Project' },
+  { value: "catalogue-request", label: "Catalogue Request" },
   { value: 'portfolio-request', label: 'Portfolio Request' },
   { value: 'not-sure-yet', label: 'Not Sure Yet' },
 ] as const;
 
 export type InquiryType = typeof inquiryTypes[number]['value'];
+
+export const serviceNames = {
+  branding: 'Branding & Visual Identity',
+  website: 'Website Design & Development',
+  funnels: 'Funnels & Digital Systems',
+  creative: 'Creative Design',
+} as const;
 
 export function inquiryEmailHref(email: string, type?: string) {
   const inquiry = inquiryTypes.find((item) => item.value === type);

@@ -185,7 +185,7 @@ main[data-home-motion] { container-type: inline-size; }
 .work-request p { margin: var(--space-24) 0 var(--space-28); color: var(--text); }
 .work-request .action-button { max-width: 100%; padding-inline: var(--space-28); text-align: center; white-space: normal; }
 .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); }
-.ways-row__graphic::before, .inquiry-section__art::before {
+.ways-row__graphic::before {
   /* Original SVG layer positions from Figma 33785:1021. */
   aspect-ratio: 523 / 506;
   background-color: var(--blue-500);

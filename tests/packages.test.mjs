@@ -9,33 +9,31 @@ const config = packageCategories.map((category) => ({
   defaultPackageId: category.packages.find((offer) => offer.recommended).id,
 }));
 
-test('all eleven offers use the approved USD prices and complete scoped details', () => {
-  const expected = {
-    'launch-start': 1500,
-    'launch-build': 2700,
-    'launch-complete': 4700,
-    'branding-essentials': 750,
-    'branding-identity': 1100,
-    'branding-system': 1700,
-    'websites-landing': 850,
-    'websites-launch': 1800,
-    'websites-lead-capture': 1600,
-    'websites-lead-generation': 2900,
-    'websites-digital-launch': 5000,
-  };
+test('each category has the three original USD catalogue tiers in price order', () => {
+  const expected = [
+    [['Start', 1499], ['Build', 2999], ['Complete', 5499]],
+    [['Brand Essentials', 399], ['Brand Identity', 599], ['Brand System', 999]],
+    [['Web Essentials', 799], ['Business Website', 1699], ['Connected Website', 3299]],
+  ];
+  assert.deepEqual(packageCategories.map((category) =>
+    category.packages.map((offer) => [offer.name, offer.priceUsd])), expected);
   const offers = packageCategories.flatMap((category) => category.packages);
-  assert.deepEqual(Object.fromEntries(offers.map((offer) => [offer.id, offer.priceUsd])), expected);
-  assert.equal(new Set(offers.map((offer) => offer.id)).size, 11);
-  const recommendations = { launch: 'launch-build', branding: 'branding-identity', websites: 'websites-lead-generation' };
+  assert.equal(new Set(offers.map((offer) => offer.id)).size, 9);
   for (const category of packageCategories) {
-    assert.deepEqual(category.packages.filter((offer) => offer.recommended).map((offer) => offer.id), [recommendations[category.id]]);
+    assert.deepEqual(category.packages.filter((offer) => offer.recommended), [category.packages[1]]);
     for (const offer of category.packages) {
-      assert.ok(offer.summary && offer.keyInclusions.length && offer.details.length && offer.exclusions.length);
-      assert.ok(Number.isSafeInteger(offer.priceUsd) && offer.priceUsd > 0);
-      assert.equal(offer.provisional, category.id === 'branding');
+      assert.ok(offer.summary && offer.timeline && offer.details.length);
+      assert.equal(offer.keyInclusions.length, 3);
     }
   }
-  assert.equal(packageCategories.find((category) => category.id === 'branding').reviewStatus, 'pending-partner-review');
+});
+
+test('package categories request only the relevant inquiry follow-ups', () => {
+  assert.deepEqual(Object.fromEntries(packageCategories.map(group => [group.id, group.inquiryAreas])), {
+    launch: ['Branding', 'Website'],
+    branding: ['Branding'],
+    websites: ['Website'],
+  });
 });
 
 test('USD formatting includes the symbol and thousands separators', () => {
@@ -45,26 +43,21 @@ test('USD formatting includes the symbol and thousands separators', () => {
   assert.equal(formatPackagePrice(1234.5), '$1,235');
 });
 
-test('technical starting scopes retain workbook caps and Complete keeps its CRM exclusion', () => {
-  const offers = Object.fromEntries(packageCategories.flatMap((category) => category.packages).map((offer) => [offer.id, offer]));
-  for (const id of ['websites-lead-capture', 'websites-lead-generation', 'websites-digital-launch']) {
-    const details = offers[id].details.join(' ');
-    assert.match(details, /one CRM pipeline with up to 8 stages/i);
-    assert.match(details, /up to 5 actions and 1 conditional branch/i);
-  }
-  const generation = offers['websites-lead-generation'].details.join(' ');
-  const digital = offers['websites-digital-launch'].details.join(' ');
-  for (const details of [generation, digital]) {
-    assert.match(details, /up to 8 defined events/);
-    assert.match(details, /one reporting dashboard with up to 10 widgets/i);
-  }
-  assert.match(generation, /90-minute handover/);
-  assert.match(digital, /up to 5 standard pages/);
-  assert.match(digital, /funnel with up to 3 steps/);
-  assert.match(digital, /up to 3 basic workflows/i);
-  assert.match(digital, /one standard integration/i);
-  assert.doesNotMatch(digital, /standard workflows/);
-  assert.match(offers['launch-complete'].exclusions.join(' '), /CRM configuration, workflow automation/);
+test('catalogue scope keeps the launch materials, basic CRM, and website tiers distinct', () => {
+  const offers = Object.fromEntries(packageCategories.flatMap((category) =>
+    category.packages).map((offer) => [offer.id, offer.details.join(' ')]));
+  assert.match(offers['launch-start'], /2 Standard Launch Materials/);
+  assert.match(offers['launch-complete'], /up to 8 core pages and 3 standard forms/);
+  assert.match(offers['launch-complete'], /Basic CRM pipeline setup.*1 standard workflow automation/);
+  assert.match(offers['launch-complete'], /4 Launch Materials, including up to 2 Extended Applications/);
+  assert.match(offers['branding-identity'], /2 Standard Brand Applications/);
+  assert.match(offers['branding-system'], /2 Extended Brand Applications/);
+  assert.match(offers['websites-essentials'], /up to 3 website pages/);
+  assert.match(offers['websites-essentials'], /7 calendar days of post-launch support/);
+  assert.match(offers['websites-business'], /up to 6 pages and 2 standard forms/);
+  assert.match(offers['websites-connected'], /up to 8 pages and 3 standard forms/);
+  assert.match(offers['websites-connected'], /1 standard workflow automation.*1 standard supported integration/);
+  assert.match(offers['websites-connected'], /14 calendar days of post-launch support/);
 });
 
 test('each category starts with its recommended offer selected and details collapsed', () => {
@@ -73,7 +66,7 @@ test('each category starts with its recommended offer selected and details colla
   assert.deepEqual(state.selections, {
     launch: { packageId: 'launch-build', expanded: false },
     branding: { packageId: 'branding-identity', expanded: false },
-    websites: { packageId: 'websites-lead-generation', expanded: false },
+    websites: { packageId: 'websites-business', expanded: false },
   });
 });
 
@@ -81,11 +74,11 @@ test('every card can open, toggle closed, and reopen without replacing another c
   let state = createSelectorState(config);
   for (const category of config) {
     for (const packageId of category.packageIds) {
-      state = reduceSelectorState(state, { type: 'package', categoryId: category.id, packageId, mode: 'open' }, config);
+      state = reduceSelectorState(state, { type: 'package', categoryId: category.id, packageId, mode: 'toggle' }, config);
       assert.deepEqual(state.selections[category.id], { packageId, expanded: true });
       state = reduceSelectorState(state, { type: 'package', categoryId: category.id, packageId, mode: 'toggle' }, config);
       assert.deepEqual(state.selections[category.id], { packageId, expanded: false });
-      state = reduceSelectorState(state, { type: 'package', categoryId: category.id, packageId, mode: 'open' }, config);
+      state = reduceSelectorState(state, { type: 'package', categoryId: category.id, packageId, mode: 'toggle' }, config);
       assert.equal(state.selections[category.id].expanded, true);
     }
   }
@@ -93,11 +86,11 @@ test('every card can open, toggle closed, and reopen without replacing another c
 
 test('category switches preserve the last selected offer and its collapsed state', () => {
   let state = createSelectorState(config);
-  state = reduceSelectorState(state, { type: 'package', categoryId: 'launch', packageId: 'launch-start', mode: 'open' }, config);
+  state = reduceSelectorState(state, { type: 'package', categoryId: 'launch', packageId: 'launch-start', mode: 'toggle' }, config);
   state = reduceSelectorState(state, { type: 'package', categoryId: 'launch', packageId: 'launch-start', mode: 'collapse' }, config);
   state = reduceSelectorState(state, { type: 'category', categoryId: 'branding' }, config);
   assert.deepEqual(state.selections.branding, { packageId: 'branding-identity', expanded: false });
-  state = reduceSelectorState(state, { type: 'package', categoryId: 'branding', packageId: 'branding-system', mode: 'open' }, config);
+  state = reduceSelectorState(state, { type: 'package', categoryId: 'branding', packageId: 'branding-system', mode: 'toggle' }, config);
   state = reduceSelectorState(state, { type: 'category', categoryId: 'launch' }, config);
   assert.deepEqual(state.selections.launch, { packageId: 'launch-start', expanded: false });
   state = reduceSelectorState(state, { type: 'category', categoryId: 'branding' }, config);

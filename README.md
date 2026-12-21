@@ -21,26 +21,43 @@ npm run preview
 
 Connect the `golive-v2` Worker to this repository with `main` as the production branch. Use the repository root, `npm run build` as the build command, and `npx wrangler deploy` as the deploy command. The Worker serves the files Astro generates in `dist`.
 
-In Cloudflare Email Routing, verify that `hello@golivedigital.co` forwards to the intended Gmail inbox. Set Formspree's email notification recipient to that address and add its HTTPS form endpoint as the Worker’s build variable `PUBLIC_INQUIRY_FORM_ENDPOINT`. Restrict submissions to `golivedigital.co` and rebuild.
+### Inquiry launch checklist
 
-Test the site and form first at `preview.golivedigital.co`. Confirm the test appears in Formspree and Gmail, and that Reply addresses the test submitter. Attach `golivedigital.co` after these checks. Preserve the mail DNS records during the website cutover.
+Every verified submission to `/api/inquiry` sends two separate messages through Resend. The notification goes to `hello@golivedigital.co` and replies to the visitor. The visitor's confirmation replies to GoLive. Both use the verified GoLive address. The six templates live in `worker/emails.ts`. A Formspree endpoint bypasses this entire Worker workflow, including D1.
 
-### Resend inquiry delivery and GoForward confirmations
+1. Keep the nine starting prices in `src/data/packages.ts` aligned with the international catalogue. The website and package confirmations use those prices.
+2. In the production Worker’s **Settings → Variables and Secrets**, check the existing **Secret** entries `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY`. Keep these out of Git, build variables and browser code. Verify Resend is authorized to send from `golivedigital.co` and that the hello inbox reaches Gmail.
+3. Under **Settings → Builds**, use `PUBLIC_INQUIRY_FORM_ENDPOINT=/api/inquiry` and the Managed widget's public `PUBLIC_TURNSTILE_SITE_KEY`. Both the widget and Worker must allow the production hostname. The current Worker allows `golivedigital.co` and `golive-v2.zyrnfausto.workers.dev`.
+4. Leave both resource URLs commented out for email-only requests. Visitors receive an acknowledgment. Look for **Follow-up needed** in the hello inbox and reply directly to the visitor. GoLive proposes call times by email if needed. When a resource is ready, test its public link signed out, enable `[vars]` and the corresponding `CATALOGUE_URL` or `PORTFOLIO_URL` in `wrangler.toml`, then redeploy. Each link works independently.
+5. Enable D1 below before deploying if you want a saved copy of each inquiry. Review access and remove records when no longer needed for follow-up.
+6. Run `npm run check`, `npm test`, `npm run build` and `npx wrangler deploy --dry-run` using Node 22.13+ or a current Node LTS. Tests use a local SQLite database and mock Turnstile and Resend. Astro dev alone does not run the Worker.
+7. Deploy through the connected production branch. Test with an email address you control. Start with **Ask about Build**, confirm category, name and price in both emails and check Reply in both inboxes. Test individual service, custom project, undecided, catalogue and portfolio paths. Expect a resource button only for a request with a configured link. Compare [Resend delivery events](https://resend.com/emails) with both inboxes and D1 records if enabled. If delivery breaks, restore the previous working Worker version and check saved leads before resending.
 
-The optional `/api/inquiry` Worker route sends one notification to `hello@golivedigital.co` for every valid inquiry. Only `goforward-package` adds a separate branded confirmation to the visitor. Both emails use `GoLive Digital Solutions <hello@golivedigital.co>` from the verified root domain. Internal notifications reply to the visitor; confirmations reply to the business inbox. The existing Formspree endpoint remains supported until the build variable is changed.
+### Save leads in Cloudflare D1
 
-1. Verify `golivedigital.co` in Resend and save a sending-only key as the Worker runtime secret `RESEND_API_KEY`.
-2. In Cloudflare account → Turnstile, create a Managed widget for `golivedigital.co` and `golive-v2.zyrnfausto.workers.dev`. Leave pre-clearance off. Save its secret as the Worker runtime secret `TURNSTILE_SECRET_KEY`. Save its public site key under Builds → production build variables as `PUBLIC_TURNSTILE_SITE_KEY`.
-3. Deploy the Worker code with the current Formspree build endpoint first. Secrets belong in Settings → Variables and Secrets, not Builds. `wrangler.toml` serves static assets normally and routes `/api/*` through `worker/index.ts`.
-4. After the code and both runtime secrets are available, save the current Formspree endpoint for rollback. Change the production build variable `PUBLIC_INQUIRY_FORM_ENDPOINT` to `/api/inquiry` and rebuild. This enables the Turnstile widget and updates the privacy provider disclosure. A Resend build without the public site key fails rather than publishing an unusable form.
-5. Submit a clearly labeled GoForward test with an inbox you control. Confirm one internal notification and one client confirmation arrive. Check Reply on each points to the correct address. Test another inquiry type and confirm it produces only the internal notification. Resend acceptance is not proof of inbox delivery; check both inboxes and Resend's delivery events.
-6. If the live test fails, restore the saved Formspree endpoint and rebuild. Do not delete the existing Formspree form during the switch.
+From the project root, use the same Cloudflare account as the production Worker. If the database already exists, reuse its ID and skip creation.
 
-The Worker validates lengths, email syntax, categories, same-origin requests, and the Turnstile hostname/action before sending. It rejects file uploads, duplicate fields, and bodies above 32 KiB, and silently discards the existing honeypot. API keys, tokens, and inquiry bodies are not logged. Failed sends preserve form values. Same-page retries retain a submission UUID and content-bound Resend idempotency key (Resend retains keys for 24 hours); editing the payload or refreshing the page starts a new submission. There is no local submission database or background retry queue. Do not claim an automatic reply was delivered until verified in the recipient inbox.
+```sh
+npx wrangler d1 create golive-inquiries
+```
 
-For a different deployment hostname, add it to both the Turnstile widget and the server allowlist in `worker/index.ts`. `astro dev` serves the static site only; test the API through Wrangler with the required secrets, or mocked tests. Never use production secrets with third-party debugging tools, and never put them in `PUBLIC_` variables or commit `.dev.vars`.
+Uncomment the `[[d1_databases]]` block in `wrangler.toml` and paste the returned UUID into `database_id`. Keep the binding named `INQUIRIES`. Apply the [migration](https://developers.cloudflare.com/d1/reference/migrations/) **before** deploying the binding.
 
-Run `npm run check`, `npm test`, `npm run build`, and `npx wrangler deploy --dry-run` before rollout. Automated tests stub both Turnstile and Resend and send no real emails. References: [Resend batch API](https://resend.com/docs/api-reference/emails/send-batch-emails), [Turnstile verification](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/), [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
+```sh
+npx wrangler d1 migrations apply golive-inquiries --remote
+```
+
+Without the binding, the Worker runs email-only. With the binding, it saves verified leads before contacting Resend. A database insert failure stops sending and keeps the form available for retry. The same submission and unchanged details reuse one database row and one Resend idempotency key. A page refresh or edited submission can create a new lead.
+
+In Cloudflare, open **D1 → golive-inquiries → Console** to review recent records. The message contains project answers and notes.
+
+```sql
+SELECT created_at, name, email, business_name, inquiry_type, package_id,
+       services, message, email_status, notification_id, confirmation_id
+FROM inquiries ORDER BY created_at DESC LIMIT 25;
+```
+
+`accepted` means Resend accepted the batch. Check delivery separately. Review `failed` and `pending` records manually against Resend before contacting the client. Pending includes interrupted requests with an unknown outcome. There is no automatic retry queue.
 
 ## Link destinations
 
@@ -120,19 +137,15 @@ Three-state verification: all 36 regression checks pass, including nine Ways con
 
 ## Package pricing and controls
 
-Edit `src/data/packages.ts` to update numeric USD amounts, category copy, inclusions, and exclusions. The shared `PackagePrice.astro` component formats the same USD amount on each card and expanded panel. The five technical rates follow the November 2026 pricing workbook. Bundle and branding rates are GoLive proposals. Branding retains its partner-review status.
+The nine offers in `src/data/packages.ts` follow the [original International Catalogue](https://www.figma.com/design/xffApx0DaAxBNJ1Yv1yLcA/GoLive-Digital-Solutions-%7C-Master-File?node-id=33924-1292). The shared `PackagePrice.astro` component formats the same USD amount on each card and expanded panel.
 
-Basic workflows are capped at five actions and one conditional branch each, and CRM pipelines at eight stages. Lead Generation and Digital Launch dashboards are capped at ten widgets. Digital Launch includes up to five website pages plus three funnel steps, three basic workflows, one standard integration, and eight tracking events. Brand + Website Complete retains its existing scope and excludes CRM configuration and automation.
-
-All package details start collapsed. Explore opens a package, and the category tabs remember which panel the visitor opened or collapsed. Detail panels follow the selected card's row on larger screens and the selected card on mobile. Each panel pairs “Ask about [package name]” with “Collapse details,” linking to the project inquiry form with GoForward Package selected.
-
-Build, Brand Identity, and Lead Generation System retain their recommended styling in their respective tabs. Explore buttons start white and fill on hover, crossfading the circular arrow assets using the shared state transition. Keyboard focus remains visible and reduced motion is respected.
+Each category shows three packages with one recommendation. A single details button opens and closes each package. The tabs remember the last selection in their category, and details follow the selected card on mobile and its row on larger screens. The detail panel includes the estimated timeline and links to the inquiry form with GoForward Package selected.
 
 Run `npm run test:packages` for pricing, selection-state, keyboard-navigation, and responsive-placement regression checks (Node 22.6+). Native focus appearance and visual comparisons still require browser review.
 
 ## Catalogue requests
 
-The GoForward banner keeps its original Figma artwork and directs visitors to the project inquiry form. “Request the catalogue” selects Portfolio Request and sets the fallback email subject while preserving any existing inquiry draft. Catalogue requests use the main inquiry workflow.
+“Request the catalogue” and “Request our portfolio” open the short contact form. They send separate inquiry types, `catalogue-request` and `portfolio-request`, so each receives its own resource link or follow-up message.
 
 Verified source artwork geometry (coordinates are relative to the banner):
 
@@ -169,21 +182,9 @@ Run `npm test` for the notification store/controller, the inquiry form controlle
 
 Edit `src/data/faqs.ts` for the eight numbered FAQ questions and answers, `src/data/inquiries.ts` for inquiry copy/types, and `src/data/contact.ts` for the business email. FAQ items use native keyboard-accessible disclosures; the first starts open and the others can be opened independently.
 
-The homepage ends with FAQs → Start a project → footer. The separate closing CTA banner is removed; the inquiry section is the closing action. The header, individual-service, custom-project, portfolio, and FAQ actions all lead to `#start-project`. Package Explore actions continue to open package details. There is one compact email alternative in the inquiry card and one email link in the footer; no large “Prefer email?” block or separate email-action panel is rendered.
+The closing CTA opens the guided inquiry in `InquirySection.astro`. The four steps collect services or a GoForward package, project goals, budget and timing, then contact details. `src/scripts/project-dialog.ts` prepares the submission and preserves entries on failure. The Worker resolves the selected package from the catalogue ID and uses only approved service labels in client emails.
 
-`InquirySection.astro` always renders the complete “Your Inquiry” form: name, email, optional business name, all five inquiry types, and message. Inquiry types use native, required radio inputs in a fieldset, styled as single-select pills and generated from `src/data/inquiries.ts`. The group has one associated inline error; Tab, arrow keys, and Space retain native behavior. With no endpoint, Send Inquiry is disabled and points to a single compact helper: “Online inquiries are being set up. Email hello@golivedigital.co.” Configuring the endpoint enables submission and changes that helper to “Or email hello@golivedigital.co.” Submission failures refer to the existing email option rather than repeat the address. The privacy statement and policy link remain visible. No requests are attempted when the endpoint is missing.
-
-The inquiry introduction uses white text on solid GoLive blue `#0092FD`. The original Figma artwork stays behind the right-hand form column and anchors to the form’s bottom-right edge on stacked layouts. Its white card uses 30 px corners, a subtle border, Shadow 1, and 40/32/24 px desktop/tablet/mobile padding. Name and email share a row above 1100 px; other fields span the card, and all fields stack below that width. Field groups have 20 px gaps and labels have 8 px clearance. Entries retain 16 px text, light `#F6F8FB` surfaces, 12 px corners, 52 px minimum heights, and no individual shadows. The message remains at least 160 px high. Pills wrap naturally and become full width at 480 px and below; dark-blue selected pills include a checked indicator. The full-width, 56 px submit action uses dark blue `#005898` when enabled. Scope is local to inquiries; FAQ rules, shared notifications, catalogue styling, routes, data values, and request formats are unchanged.
-
-The FAQ and inquiry left introductions use native CSS sticky positioning in the two-column layout, above 900 px and with at least 640 px of viewport height. They sit below the navbar using its height + sticky offset + 24 px clearance (currently 120 px total). Each introduction stops at its own section boundary. `align-self: start` prevents the inquiry introduction from stretching to the form height, which would leave no distance for sticky movement. Stacked layouts and short viewports retain normal document flow. No scroll script or animation is added.
-
-`src/scripts/inquiry-navigation.ts` initializes independently of form submission. Specific shortcuts check the matching radio and update the central email link's subject whether the endpoint is configured or not, using `inquiryEmailHref` from the inquiry data module. Subjects use “Project inquiry — Individual Service” and the equivalent supplied inquiry labels. Generic or invalid shortcuts clear every radio and reset the subject to a fresh “Project inquiry” without clearing name, email, business name, or message. The controller focuses the existing inquiry-panel heading without suppressing native anchor scrolling, modified clicks, or sticky-header clearance. Context remains unchanged while a form is sending; manual type changes and confirmed-success resets keep the alternative email subject synchronized. Validation treats the radio group as one field in document order and does not show an empty-group error while focus moves between its options. Submission captures exactly one `inquiry_type` before disabling the group, preserves failed selections, and clears them only after acceptance.
-
-To enable sending, create a Formspree form with the business inbox as its recipient, complete its setup, and set its actual HTTPS submission endpoint in `PUBLIC_INQUIRY_FORM_ENDPOINT`. The endpoint is public, not an API secret. The form submits via native `fetch` with inline sending/success/error feedback and uses Formspree's `_gotcha` honeypot field. Enable the provider's spam filtering as appropriate for the deployed domain. Never put private API keys in `PUBLIC_` variables.
-
-The inquiry section and footer link to the included `/privacy/` page by default. Set `PUBLIC_PRIVACY_POLICY_URL` only to override that destination with another published HTTPS policy URL. Endpoint setup remains separate; the compact email alternative remains usable until submission is enabled.
-
-`npm run test:inquiry` runs submission and navigation checks: required fields, missing configuration, duplicate requests, accepted submissions, provider validation, rate limiting, network failures, contextual subjects in both modes, generic resets, manual selection, successful reset, busy forms, modified clicks, heading focus, and repeated initialization. Requests are mocked. `npm test` runs all regression suites.
+### Historical checks for the previous form
 
 Modern-inquiry verification on November 13, 2026: all 79 regression checks pass, including radio-group required validation, movement within the group without premature errors, selected-pill provider-error focus, all five serialized values, shortcut selection/reset, duplicate-request prevention, disabled choices while sending, and preservation/reset after failure/success. Astro diagnostics report 57 files with no errors, warnings, or hints. Both a temporary configured build using `https://example.invalid/inquiry` and the normal unconfigured build generate all three routes with 285 resolving local references, unique IDs, valid label/ARIA targets, five required radios, and exactly two homepage email links. Normal `dist/` retains the real unconfigured state and contains no test endpoint. Submission endpoints, payload field names/values, package data, catalogue styling/controller, footer styles, and dependencies are unchanged.
 

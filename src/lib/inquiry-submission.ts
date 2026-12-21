@@ -37,7 +37,7 @@ export function createInquirySender(endpoint: string | undefined, fetcher: typeo
     const message = "We couldn't send your inquiry. Please try again or use the email option below.";
     try {
       if (endpoint === '/api/inquiry') {
-        const payload = JSON.stringify(['name', 'email', 'business_name', 'inquiry_type', 'message'].map(field => data.get(field)));
+        const payload = JSON.stringify(['name', 'email', 'business_name', 'inquiry_type', 'package_id', 'services', 'message'].map(field => data.get(field)));
         if (payload !== lastPayload || !submissionId) submissionId = crypto.randomUUID();
         lastPayload = payload;
         data.set('submission_id', submissionId);

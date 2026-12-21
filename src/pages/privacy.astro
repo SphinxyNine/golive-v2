@@ -8,13 +8,13 @@ const formProvider = contact.usesResend ? 'Cloudflare and Resend'
   : 'our form submission provider';
 ---
 
-<LegalLayout title="Privacy Policy" description="How GoLive Digital Solutions handles information shared through its website, inquiries, and client projects." lastUpdated={contact.usesResend ? '2026-12-17' : '2026-12-10'}>
+<LegalLayout title="Privacy Policy" description="How GoLive Digital Solutions handles information shared through its website, inquiries, and client projects." lastUpdated="2026-12-19">
   <h2>Our approach</h2>
   <p>GoLive Digital Solutions is responsible for the personal information it collects to operate this website and manage inquiries and client relationships. You can contact us about this information using the email address below.</p>
 
   <h2>Information we collect</h2>
   <ul>
-    <li>When you submit an inquiry, we receive your name, email address, inquiry type, message, and business name if you provide it. Catalogue and portfolio requests use this same inquiry process.</li>
+    <li>When you submit an inquiry, we receive your name, email address, inquiry type, message, and business name if you provide it. For project inquiries, we also receive details you share about services, packages, goals, budget, website and timeline. Catalogue and portfolio requests use this same inquiry process.</li>
     <li>When you contact us by email or work with us, we receive the contact details, correspondence, project files, and other information you choose to share. Client engagements also generate proposals, invoices, and project records.</li>
     <li>Our website host may record technical data such as IP addresses and request logs to operate, secure, and troubleshoot the site.</li>
   </ul>
@@ -22,7 +22,7 @@ const formProvider = contact.usesResend ? 'Cloudflare and Resend'
   <h2>Why we use it</h2>
   <p>We use inquiry details to reply, send requested materials, and prepare a quote when you ask for one. If you become a client, we use the relevant information to deliver the agreed work, manage billing, and meet contractual and legal obligations. We may also use information as necessary to secure the site, resolve service issues, and keep business records.</p>
   <p>Requesting a catalogue does not subscribe you to marketing emails. We do not sell personal information.</p>
-  {contact.usesResend && <p>We send an automatic acknowledgment for GoForward package inquiries. Cloudflare Turnstile checks technical browser and network information to protect the form from automated abuse.</p>}
+  {contact.usesResend && <p>We send a confirmation to the email address you enter. We may store your inquiry and email submission status in Cloudflare so we can follow up if a message fails. Cloudflare Turnstile checks technical browser and network information to protect the form from automated abuse.</p>}
 
   <h2>Who may receive it</h2>
   <p>We use service providers for website hosting, email, and the tools needed to deliver client projects. They receive information relevant to their role.{contact.formEndpoint && ` When you submit the online form, ${formProvider} receives your inquiry and sends it to our business email address.`} We may also disclose information when required by law.</p>

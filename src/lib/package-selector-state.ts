@@ -9,7 +9,7 @@ export interface SelectorState {
 }
 export type SelectorAction =
   | { type: 'category'; categoryId: string }
-  | { type: 'package'; categoryId: string; packageId: string; mode: 'open' | 'toggle' | 'collapse' };
+  | { type: 'package'; categoryId: string; packageId: string; mode: 'toggle' | 'collapse' };
 
 export function createSelectorState(categories: readonly SelectorCategory[]): SelectorState {
   return {
@@ -25,7 +25,7 @@ export function reduceSelectorState(state: SelectorState, action: SelectorAction
   if (!category.packageIds.includes(action.packageId)) return state;
   const current = state.selections[category.id];
   const alreadyOpen = current?.packageId === action.packageId && current.expanded;
-  const expanded = action.mode === 'open' || (action.mode === 'toggle' && !alreadyOpen);
+  const expanded = action.mode === 'toggle' && !alreadyOpen;
   return { ...state, selections: { ...state.selections, [category.id]: { packageId: action.packageId, expanded } } };
 }
 

@@ -63,16 +63,16 @@ export function initPackageSelector(root: HTMLElement) {
     const selection = state.selections[category.dataset.packageCategory!];
     if (!selection) return;
     placePanel(category);
-    category.querySelectorAll<HTMLButtonElement>('[data-package-open], [data-package-toggle], [data-package-collapse]').forEach((button) => {
-      const id = button.dataset.packageOpen ?? button.dataset.packageToggle ?? button.dataset.packageCollapse;
+    category.querySelectorAll<HTMLButtonElement>('[data-package-toggle], [data-package-collapse]').forEach((button) => {
+      const id = button.dataset.packageToggle ?? button.dataset.packageCollapse;
       const expanded = id === selection.packageId && selection.expanded;
       button.setAttribute('aria-expanded', String(expanded));
       if (button.dataset.packageToggle) {
         const name = category.querySelector<HTMLElement>('[data-package-card="' + id + '"] h4')?.textContent ?? '';
-        button.setAttribute('aria-label', (expanded ? 'Hide' : 'View') + ' full plan details for ' + name);
+        button.setAttribute('aria-label', (expanded ? 'Hide' : 'View') + ' details for ' + name);
         const label = button.querySelector<HTMLElement>('[data-toggle-label]');
         const icon = button.querySelector<HTMLImageElement>('[data-toggle-icon]');
-        if (label) label.textContent = expanded ? 'Hide full plan details' : 'View full plan details';
+        if (label) label.textContent = expanded ? 'Hide details' : 'View details';
         const src = expanded ? icon?.dataset.openSrc : icon?.dataset.closedSrc;
         if (icon && src) icon.src = src;
       }
@@ -122,12 +122,12 @@ export function initPackageSelector(root: HTMLElement) {
 
   root.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
-    const button = event.target.closest<HTMLButtonElement>('[data-package-open], [data-package-toggle], [data-package-collapse]');
+    const button = event.target.closest<HTMLButtonElement>('[data-package-toggle], [data-package-collapse]');
     const category = button?.closest<HTMLElement>('[data-package-category]');
     if (!button || !category) return;
-    const id = button.dataset.packageOpen ?? button.dataset.packageToggle ?? button.dataset.packageCollapse;
+    const id = button.dataset.packageToggle ?? button.dataset.packageCollapse;
     if (!id) return;
-    const mode = button.dataset.packageOpen ? 'open' : button.dataset.packageToggle ? 'toggle' : 'collapse';
+    const mode = button.dataset.packageToggle ? 'toggle' : 'collapse';
     state = reduceSelectorState(state, { type: 'package', categoryId: category.dataset.packageCategory!, packageId: id, mode }, config);
     renderCategory(category, true);
     if (state.selections[category.dataset.packageCategory!].expanded) {

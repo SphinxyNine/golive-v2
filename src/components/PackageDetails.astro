@@ -12,8 +12,8 @@ const { offer, expanded } = Astro.props;
       <header class="package-full-details__header"><h4 id={`${offer.id}-full-title`}>{offer.name}</h4><PackagePrice offer={offer} variant="details" /></header>
       <div class="package-full-details__body">
         <div class="package-full-details__content">
-          <p>{offer.summary}</p>
-          <div class="package-full-details__inclusions"><h5>Everything included</h5><ul>{offer.details.map((item) => <li><img src={assets.packageExpand} width="16" height="16" alt="" loading="lazy" /><span>{item}</span></li>)}</ul></div>
+          <p><strong>Estimated timeline</strong><br />{offer.timeline} after onboarding</p>
+          <div class="package-full-details__inclusions"><h5>What’s included</h5><ul>{offer.details.map((item) => <li><img src={assets.packageExpand} width="16" height="16" alt="" loading="lazy" /><span>{item}</span></li>)}</ul></div>
         </div>
       </div>
       <div class="package-full-details__actions">

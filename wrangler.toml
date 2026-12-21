@@ -7,3 +7,14 @@ workers_dev = true
 directory = "./dist"
 binding = "ASSETS"
 run_worker_first = ["/api/*"]
+
+# Optional public links for automatic replies. Uncomment with approved URLs.
+# [vars]
+# CATALOGUE_URL = ""
+# PORTFOLIO_URL = ""
+
+# After creating the database, set its ID and apply migrations before deploying.
+# [[d1_databases]]
+# binding = "INQUIRIES"
+# database_name = "golive-inquiries"
+# database_id = ""
