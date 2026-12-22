@@ -89,6 +89,15 @@ body:has(#project-dialog[open]) #liv-dialog::backdrop { background: transparent;
       span { display: inline; }
     }
     &:has([data-go][hidden]) [data-liv-home] { flex: 1; }
+    &:has(.liv-primary:not([hidden])) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 8px;
+      padding-inline: 20px;
+      :is([data-liv-back], .liv-primary) { min-height: 48px; padding: 8px 6px; gap: 6px; }
+      small { grid-column: 1 / -1; }
+    }
     small { flex-basis: 100%; text-align: center; }
   }
   small, [role=alert] { font: var(--font-helper); color: var(--muted-700); }
@@ -236,6 +245,7 @@ body:has(#project-dialog[open]) #liv-dialog::backdrop { background: transparent;
   }
   #liv-dialog #liv-form { padding: 12px; }
   #liv-dialog .liv-thread, #liv-dialog header { padding: 14px 16px; }
+  #liv-dialog footer:has(.liv-primary:not([hidden])) { padding-inline: 16px; }
   #liv-dialog [data-screen] > :is(button, a) { gap: 8px; padding-inline: 16px; }
   #liv-dialog footer [data-go] { gap: 7px; padding-inline: 10px; }
 }
