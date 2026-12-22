@@ -30,8 +30,8 @@ function inquiry() {
 }
 
 test('all supplied inquiry types and eight FAQ questions are available', () => {
-  assert.deepEqual(inquiryTypes.map((item) => item.label), ['Individual Service', 'GoForward Package', 'Custom Project', 'Catalogue Request', 'Portfolio Request', 'Not Sure Yet']);
-  assert.equal(new Set(inquiryTypes.map((item) => item.value)).size, 6);
+  assert.deepEqual(inquiryTypes.map((item) => item.label), ['Individual Service', 'GoForward Package', 'Custom Project', 'Catalogue Request', 'Portfolio Request', 'Not Sure Yet', 'Question for GoLive']);
+  assert.equal(new Set(inquiryTypes.map((item) => item.value)).size, 7);
   assert.equal(faqs.length, 8);
   assert.ok(faqs.every((faq) => faq.question && faq.answer));
 });

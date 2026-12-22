@@ -53,7 +53,7 @@
 .type-body-2, .service-card p, .ways-row p, .work-request p,
 .why-feature__clip p,
 .package-category-intro > p, .package-card__summary, .package-inclusions li,
-.package-full-details__content > p, .package-full-details__inclusions li,
+.package-full-details__inclusions li,
 .catalogue-callout p, .faq-item__answer p,
 .inquiry-field :is(input:not([type="radio"]), textarea), .inquiry-form__status,
 .site-footer__company > p, .site-footer__nav a,

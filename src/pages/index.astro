@@ -10,6 +10,8 @@ import WorkCard from '../components/WorkCard.astro';
 import { workProjects } from '../data/workProjects';
 import FaqSection from '../components/FaqSection.astro';
 import InquirySection from '../components/InquirySection.astro';
+import { contact } from '../data/contact';
+import LivAssistant from '../components/LivAssistant.astro';
 import WhySection from '../components/WhySection.astro';
 import ServicesSection from '../components/ServicesSection.astro';
 import '../styles/home-motion.css';
@@ -41,7 +43,7 @@ import '../styles/home-motion.css';
         <section class="ways-section" aria-labelledby="ways-title">
           <SectionIntro headingId="ways-title" eyebrow="Ways to work with us" title="Find the right setup for your project." description={'You can hire us for a specific service, choose a GoForward package, or request a custom quote based on your\u00a0requirements.'} dark stacked />
           <div class="ways-list" data-ways-list>
-            <article class="ways-row ways-row--feature" data-ways-row="individual-service" data-ways-state="neutral">
+            <article class="ways-row" data-ways-row="individual-service" data-ways-state="neutral">
               <div class="ways-row__content">
                 <div class="ways-row__graphic" aria-hidden="true"><img src={assets.waysGraphic} alt="" width="209.324" height="199.951" /></div>
                 <div class="ways-row__copy">
@@ -105,6 +107,8 @@ import '../styles/home-motion.css';
       <InquirySection />
     </div>
   </main>
+  <LivAssistant />
+  {contact.usesResend && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 </SiteLayout>
 
 <script>

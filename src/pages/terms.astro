@@ -3,25 +3,41 @@ import LegalLayout from '../layouts/LegalLayout.astro';
 import { contact } from '../data/contact';
 ---
 
-<LegalLayout title="Terms & Conditions" description="Terms for using the GoLive Digital Solutions website, requesting quotes, and engaging us for client projects." lastUpdated="2026-12-10">
-  <h2>Using this website</h2>
-  <p>By using this website, you agree to use it lawfully and not attempt to disrupt, misuse, copy, or gain unauthorized access to the website or its systems.</p>
+<LegalLayout title="Terms & Conditions" description="Terms for using GoLive Digital Solutions, asking Liv questions, requesting materials and arranging a project." lastUpdated="2026-12-22">
+  <h2>What you can do on this site</h2>
+  <p>GoLive Digital Solutions (“GoLive”, “we”) provides information about our creative, website and digital services. You can compare GoForward packages, ask Liv a question, request materials or tell us about a project. These terms cover your use of the website. Our <a href={contact.privacyPolicyUrl}>Privacy Policy</a> explains how we handle personal information.</p>
+  <p>Choosing a package, requesting a catalogue or submitting a form does not place an order, take payment, reserve a start date or create a client engagement. You can ask us questions before deciding whether to proceed.</p>
 
-  <h2>Website information</h2>
-  <p>This website describes our services and lets you send an inquiry or request materials. Sending a request does not place an order, take payment, or create a client relationship.</p>
+  <h2>Liv, requests and email replies</h2>
+  <p>Liv is an automated guide that uses prepared answers and package information. It can misunderstand a question. For advice specific to your project, choose “Leave a message” and submit the form, or email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+  <p>Use an email address you control and check the details before sending. If you represent a business, make sure you have permission to share its information. Keep passwords, financial details, confidential client records and sensitive personal data out of chat and inquiry forms.</p>
+  <p>A confirmation email acknowledges a request. It does not confirm a final quote or booking. We may send a catalogue or portfolio link automatically or follow up by email. If a call would help, our team will suggest times for you to confirm. If a reply or link does not arrive, check your spam folder or contact us.</p>
 
-  <h2>Starting prices and quotes</h2>
-  <p>Published package prices are introductory starting rates in US dollars for the listed starting scope. Your written quote confirms the project price, billing currency, and deliverables. Hosting, subscriptions, paid licenses, and additional work are quoted separately unless included in your quote.</p>
+  <h2>Prices, scope and timing</h2>
+  <p>GoForward prices are introductory starting rates in US dollars for the scope shown. A written quote identifies the proposed deliverables, exclusions, billing currency, applicable taxes, payment schedule and any deposit. Domains, hosting, software subscriptions, licenses and other outside costs are separate unless expressly included.</p>
+  <p>Tell us about any deadline before committing. We confirm availability and project dates in writing. Timing depends on the agreed scope, access to materials, feedback and approvals. If a delay affects delivery, we will discuss a revised schedule with you.</p>
 
-  <h2>Project engagements</h2>
-  <p>Each project is governed by a signed agreement and its accepted quote and scope of work. These documents set the timeline, payment schedule, revision limits, ownership, handover, and any included post-launch support. The signed project terms govern the engagement, subject to applicable law.</p>
+  <h2>Working together</h2>
+  <p>For paid work, review the project agreement, quote and statement of work before signing. They set the terms for the engagement, subject to applicable law. If a project term differs from general website guidance, the agreed project term governs that project, without limiting rights you have by law.</p>
+  <ul>
+    <li><strong>Revisions and extra work.</strong> Your scope sets out included review rounds. We ask for written approval of changes to scope, fees or dates before carrying out additional work.</li>
+    <li><strong>Payments, cancellations and refunds.</strong> The project documents set payment dates and explain how pauses, cancellations, work already completed, outside costs and any refunds are handled. Contact us in writing if you need to change or cancel a project. Any mandatory cancellation or refund rights still apply.</li>
+    <li><strong>Delivery and support.</strong> The agreed scope identifies handover items, account responsibilities, acceptance criteria and any post-launch support. Ongoing maintenance and new features may require a separate quote.</li>
+  </ul>
+  <p>We cannot guarantee a particular search ranking, level of traffic, number of inquiries or sales result. This does not limit our responsibility for the services we agree to deliver.</p>
 
-  <h2>Intellectual property</h2>
-  <p>Unless stated otherwise, this website, its branding, written content, graphics, and original presentation are owned by or licensed to GoLive Digital Solutions. They may not be reproduced or commercially used without written permission.</p>
+  <h2>Ownership and permission to use materials</h2>
+  <p>GoLive or the relevant rights holders own the website content, branding, catalogue and portfolio materials. You may view, download and share materials with your team to evaluate our services. Please get permission before republishing, reselling or reusing them in your own work, except where the law permits it. Client names, trademarks and portfolio examples remain subject to their owners’ rights.</p>
+  <p>You retain your rights in materials you provide. Only send content and personal information you have authority to share for the requested use. Project documents specify which rights transfer or are licensed, when that happens, and whether editable files are included. Third-party licenses continue to apply. We ask for written permission before featuring client work in our portfolio.</p>
 
-  <h2>Third-party services</h2>
-  <p>This website may mention or link to third-party platforms and services. Their availability, content, security, pricing, and terms are controlled by their respective providers, not GoLive Digital Solutions.</p>
+  <h2>Responsible use and outside services</h2>
+  <p>Use the site lawfully. Do not impersonate others, send spam, upload malicious content, bypass security checks, interfere with the site or try to access other people’s information. We may block abusive requests to protect visitors and the service.</p>
+  <p>Outside platforms and linked resources may have their own terms, fees and privacy practices. Availability can change. If a website description, automated reply or download appears incorrect, contact us so we can investigate and clarify it.</p>
 
-  <h2>Contact</h2>
-  <p>For questions about these terms, email <a href={`mailto:${contact.email}?subject=Terms%20and%20conditions`}>{contact.email}</a>.</p>
+  <h2>Questions, complaints and your rights</h2>
+  <p>Email <a href={`mailto:${contact.email}?subject=Service%20concern`}>{contact.email}</a> with a description of the issue, any relevant project or inquiry reference and the outcome you are seeking. We will review the concern and respond by email. Please omit payment credentials and sensitive documents.</p>
+  <p>Nothing in these terms excludes responsibility that cannot legally be excluded, takes away mandatory consumer protections or prevents you from using remedies available under applicable law, including contacting a competent authority.</p>
+
+  <h2>Updates</h2>
+  <p>We will date changes to these website terms above. Updating this page does not change a signed project agreement. Changes to an existing project follow that agreement’s approval process.</p>
 </LegalLayout>

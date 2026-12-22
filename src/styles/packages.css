@@ -153,8 +153,6 @@
 .package-full-details__header { min-height: 140px; padding: var(--space-28); border-radius: var(--radius-8); background: color-mix(in srgb, var(--blue-100) 60%, white); }
 .package-full-details__header h4 { margin: 0; }
 .package-full-details__body { padding: var(--space-40) var(--space-28) 0; }
-.package-full-details__content { display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--space-80); }
-.package-full-details__content > p { max-width: 320px; margin: 0; color: var(--text); }
 .package-full-details__inclusions ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16) var(--space-32); }
 .package-full-details__actions { display: flex; flex-wrap: wrap; gap: var(--space-12); margin: var(--space-40) 0 var(--space-20); }
 .package-full-details__actions .action-button { min-width: 260px; min-height: 56px; max-width: 100%; white-space: normal; box-shadow: none; --icon-rotation: -90deg; }
@@ -241,7 +239,6 @@
   .package-pricing { padding: var(--space-24) var(--space-20); }
   .package-inclusions { padding-inline: var(--space-16); }
   .package-detail-toggle { margin-inline: var(--space-16); }
-  .package-full-details__content { grid-template-columns: .8fr 1.5fr; gap: var(--space-36); }
   .catalogue-callout { --catalogue-padding-x: var(--space-40); --catalogue-padding-y: var(--space-40); gap: var(--space-32); }
   .catalogue-callout h3 { font-size: 36px; line-height: 40px; }
   .catalogue-callout__copy > p { font-size: 18px; line-height: 26px; }
@@ -261,8 +258,6 @@
   .package-full-details { padding: var(--space-12); }
   .package-full-details__header { min-height: 116px; padding: var(--space-22); }
   .package-full-details__body { padding: var(--space-28) 14px 0; }
-  .package-full-details__content { grid-template-columns: 1fr; gap: var(--space-28); }
-  .package-full-details__content > p { max-width: none; }
   .package-full-details__inclusions ul { grid-template-columns: 1fr; }
   .package-full-details__actions { margin: var(--space-28) 0 var(--space-12); }
   .package-full-details__actions .action-button { min-width: 0; width: 100%; }

@@ -1,0 +1,155 @@
+---
+import ArrowLeft from '@phosphor-icons/core/regular/arrow-left.svg';
+import ArrowRight from '@phosphor-icons/core/regular/arrow-right.svg';
+import ArrowUp from '@phosphor-icons/core/regular/arrow-up.svg';
+import ArrowUpRight from '@phosphor-icons/core/regular/arrow-up-right.svg';
+import ArrowsClockwise from '@phosphor-icons/core/regular/arrows-clockwise.svg';
+import BookOpenText from '@phosphor-icons/core/duotone/book-open-text-duotone.svg';
+import CaretRight from '@phosphor-icons/core/regular/caret-right.svg';
+import Chats from '@phosphor-icons/core/duotone/chats-duotone.svg';
+import Check from '@phosphor-icons/core/regular/check.svg';
+import Package from '@phosphor-icons/core/duotone/package-duotone.svg';
+import Envelope from '@phosphor-icons/core/duotone/envelope-duotone.svg';
+import ImagesSquare from '@phosphor-icons/core/duotone/images-square-duotone.svg';
+import House from '@phosphor-icons/core/regular/house.svg';
+import Question from '@phosphor-icons/core/duotone/question-duotone.svg';
+import RocketLaunch from '@phosphor-icons/core/duotone/rocket-launch-duotone.svg';
+import Tag from '@phosphor-icons/core/duotone/tag-duotone.svg';
+import X from '@phosphor-icons/core/regular/x.svg';
+import { contact } from '../data/contact';
+import { serviceNames } from '../data/inquiries';
+import LivMascot from './LivMascot.astro';
+import InquiryProtection from './InquiryProtection.astro';
+import { formatPackagePrice, packageCategories } from '../data/packages';
+import '../styles/liv.css';
+
+const needs: Record<string, string> = {
+  'launch-start': 'A visual identity and a one-page site',
+  'launch-build': 'Brand guidelines and a site with up to 5 pages',
+  'launch-complete': 'A full brand system, website and lead funnel',
+  'branding-essentials': 'A logo, colors and type to get started',
+  'branding-identity': 'Brand guidelines, graphics and applications',
+  'branding-system': 'A full system with brand voice and layout rules',
+  'websites-essentials': 'Up to 3 pages and an inquiry form',
+  'websites-business': 'Up to 6 pages and an integration',
+  'websites-connected': 'A website with a funnel and automation',
+};
+const price = (amount: number) => 'From ' + formatPackagePrice(amount) + ' USD';
+---
+<button id="liv-launcher" aria-label="Ask Liv, GoLive’s digital assistant" aria-haspopup="dialog" aria-controls="liv-dialog" hidden>
+  <LivMascot />
+  <span>Ask Liv</span>
+</button>
+
+<dialog id="liv-dialog" aria-labelledby="liv-title">
+  <header>
+    <LivMascot />
+    <div>
+      <h2 id="liv-title">Liv</h2>
+      <p>GoLive’s digital assistant</p>
+    </div>
+    <button aria-label="Close Liv" data-liv-close><X /></button>
+  </header>
+  <div class="liv-thread">
+    <div class="liv-history"></div>
+    <div data-screen="home">
+      <p class="liv-bubble" tabindex="-1" autofocus>Hi, I’m Liv! I can help you find a package, check prices or get in touch with our team.</p>
+      <button data-go="choose"><Package />Help me choose a package<CaretRight /></button>
+      <button data-go="prices"><Tag />Explore pricing<CaretRight /></button>
+      <button data-go="contact" data-inquiry-type="catalogue-request"><BookOpenText />Get the catalogue<CaretRight /></button>
+      <button data-go="work"><ImagesSquare />See our work<CaretRight /></button>
+      <button data-go="questions"><Question />Common questions<CaretRight /></button>
+      <a href="#start-project" aria-haspopup="dialog"><RocketLaunch />Start a project<ArrowUpRight /></a>
+    </div>
+    {['choose', 'prices'].map(mode => (
+      <div data-screen={mode} hidden>
+        <p class="liv-bubble" tabindex="-1">{mode === 'choose' ? 'What do you need help with?' : 'Which packages would you like to compare? These are starting prices in USD.'}</p>
+        {packageCategories.map(category => (
+          <button data-go={mode + '-' + category.id} data-reply={category.label}>{category.label}
+            {mode === 'prices' && <small>{price(category.packages[0].priceUsd)}</small>}<CaretRight />
+          </button>
+        ))}
+        <button data-go="custom" data-services={serviceNames.funnels}>Funnels or digital systems<CaretRight /></button>
+        <button data-go="contact" data-inquiry-type="question">I’m not sure yet. Ask the team<Envelope /></button>
+      </div>
+    ))}
+    {packageCategories.map(category => (
+      <>
+        <div data-screen={'choose-' + category.id} hidden>
+          <p class="liv-bubble" tabindex="-1">Which option sounds closest to your project?</p>
+          {category.packages.map(offer => <button data-go={offer.id}>{needs[offer.id]}<CaretRight /></button>)}
+          <button data-go="custom" data-services={category.inquiryAreas.map(area => area === 'Branding' ? serviceNames.branding : serviceNames.website).join(', ')}>I need a different combination<CaretRight /></button>
+        </div>
+        <div data-screen={'prices-' + category.id} hidden>
+          <p class="liv-bubble" tabindex="-1">Here are our {category.label} packages. Pick one to see what’s included.</p>
+          {category.packages.map(offer => <button data-go={offer.id} data-reply={offer.name}>{offer.name}<small>{price(offer.priceUsd)}</small><CaretRight /></button>)}
+          <button data-go="contact" data-inquiry-type="catalogue-request"><BookOpenText />Get the catalogue<CaretRight /></button>
+        </div>
+        {category.packages.map(offer => (
+          <div data-screen={offer.id} hidden>
+            <p class="liv-bubble" tabindex="-1">Take a look at {offer.name}. {offer.summary}</p>
+            <article>
+              <small>{category.label} · GoForward</small>
+              <h3>{offer.name}</h3>
+              <p>{price(offer.priceUsd)}</p>
+              <ul>{offer.keyInclusions.map(item => <li><Check width="17" height="17" />{item}</li>)}</ul>
+              <button class="liv-primary" data-go="contact" data-inquiry-type="goforward-package" data-package-id={offer.id} data-selection={category.label + " · " + offer.name + " · " + price(offer.priceUsd)}>Ask about {offer.name}<ArrowRight /></button>
+            </article>
+            <button data-go={'prices-' + category.id}>Compare {category.label} packages<CaretRight /></button>
+          </div>
+        ))}
+      </>
+    ))}
+    <div data-screen="custom" hidden>
+      <p class="liv-bubble" tabindex="-1">We can put together a custom quote based on what you need.</p>
+      <button data-go="contact" data-inquiry-type="custom-project"><RocketLaunch />Discuss a custom project<CaretRight /></button>
+    </div>
+    <div data-screen="work" hidden>
+      <p class="liv-bubble" tabindex="-1">You can browse our selected work here or request samples relevant to your project by email.</p>
+      <a href="#work"><ImagesSquare />Browse selected work<ArrowRight /></a>
+      <button data-go="contact" data-inquiry-type="portfolio-request"><Envelope />Request portfolio samples<CaretRight /></button>
+    </div>
+    <div data-screen="questions" hidden>
+      <p class="liv-bubble" tabindex="-1"></p>
+      <div class="liv-typing" role="status" aria-label="Liv is typing" tabindex="-1" hidden>
+        <span></span><span></span><span></span>
+      </div>
+      <div class="liv-suggestions">
+        <small>Suggested questions</small>
+        <button data-more aria-label="Show more questions"><ArrowsClockwise />More</button>
+      </div>
+      {[0, 1, 2].map(() => (
+        <button data-ask><span></span><CaretRight /></button>
+      ))}
+      <form id="liv-ask">
+        <input aria-label="Ask Liv a question" placeholder="Type a question…" maxlength="300" autocomplete="off" enterkeyhint="send" required />
+        <button type="submit" aria-label="Ask Liv" disabled><ArrowUp /></button>
+      </form>
+    </div>
+    <div data-screen="contact" hidden>
+      <p class="liv-bubble" tabindex="-1"></p>
+      <form id="liv-form" data-endpoint={contact.formEndpoint} aria-labelledby="liv-subject">
+        <h3 id="liv-subject"></h3>
+        <label class="inquiry-field">Full name<input name="name" required autocomplete="name" maxlength="100" placeholder="Your name" /></label>
+        <label class="inquiry-field">Email address<input name="email" type="email" required autocomplete="email" maxlength="254" placeholder="you@example.com" /></label>
+        <label class="inquiry-field" data-message><span></span><textarea name="message" rows="3" maxlength="900"></textarea></label>
+        <InquiryProtection />
+        <small>We’ll use your details to reply by email. <a href={contact.privacyPolicyUrl} target="_blank" rel="noopener">Privacy Policy</a></small>
+        <p role="alert"></p>
+      </form>
+    </div>
+    <div data-screen="sent" data-success hidden>
+      <p class="liv-bubble" tabindex="-1"></p>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <footer>
+    <button data-liv-back aria-label="Go back" hidden><ArrowLeft /><span>Back</span></button>
+    <button data-liv-home aria-label="Main menu" hidden><House /><span>Main menu</span></button>
+    <button data-go="contact" data-inquiry-type="question"><Chats />Leave a message</button>
+    <button class="liv-primary" type="submit" form="liv-form" hidden><span></span><ArrowRight /></button>
+    <small hidden>{contact.formEndpoint ? 'Prefer email?' : 'To inquire, email'} <a href={'mailto:' + contact.email}>{contact.email}</a></small>
+  </footer>
+</dialog>
+
+<script src="../scripts/liv.ts"></script>

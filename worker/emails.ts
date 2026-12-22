@@ -49,7 +49,12 @@ function confirmation(type: InquiryType, url: string | undefined, services: stri
       ]);
     case 'custom-project':
       return email('We received your custom project inquiry', [
-        'Thanks for sharing your plans. We’ll review your priorities and timeline, then get in touch to discuss the scope of your project.', reply,
+        services ? `Thanks for sharing your plans for ${services}.` : 'Thanks for sharing your plans.',
+        'We’ll get in touch to discuss your priorities, timeline and project scope.', reply,
+      ]);
+    case 'question':
+      return email('We received your question', [
+        'Thanks for getting in touch. Our team will review your message and reply by email.', reply,
       ]);
     case 'not-sure-yet':
       return email('Let’s find the right starting point', [
@@ -57,7 +62,7 @@ function confirmation(type: InquiryType, url: string | undefined, services: stri
       ]);
     case 'catalogue-request': {
       return email(url ? 'Your GoForward catalogue' : 'We received your catalogue request', [
-        url ? 'Use the catalogue to compare packages, starting prices and timelines.'
+        url ? 'Use the catalogue to compare starting prices, what’s included and available add-ons.'
           : 'Thanks for your interest in GoForward. We’ll follow up by email to help you compare packages and add-ons.',
         'If you’re deciding between packages, reply and tell us what you have in mind.',
       ], 'View catalogue', url);
@@ -87,6 +92,7 @@ export function inquiryEmails(
     ...(followUp ? ['The confirmation includes no download link. Reply to this email to follow up with the visitor.'] : []),
     `Name: ${values.name}\nEmail: ${values.email}\nBusiness: ${values.business_name || 'Not provided'}`,
     plan ? `Category: ${plan.category}\nPackage: ${plan.name}\nStarting price: ${plan.price}` : `Inquiry type: ${type.label}`,
+    ...(type.value === 'custom-project' && services ? [`Services: ${services}`] : []),
     details,
   ]);
   return [

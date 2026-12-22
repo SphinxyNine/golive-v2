@@ -275,14 +275,6 @@ body:has(#project-dialog[open]) { overflow: hidden; }
   [data-success] { padding: 0 var(--inset) 32px; }
   [data-success] p { display: flex; gap: 8px; align-items: center; }
   [data-success] svg { color: var(--blue-500); }
-  [data-success] canvas {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
 
   @media (hover: hover) {
     .project-choice:hover { border-color: var(--blue-500); }
@@ -383,3 +375,12 @@ body:has(#project-dialog[open]) { overflow: hidden; }
 @keyframes project-step-in { from { opacity: .3; transform: translateY(5px); } }
 @keyframes project-spin { to { transform: rotate(1turn); } }
 @keyframes project-pulse { 50% { transform: scale(1.1); } }
+
+:is(#project-dialog, #liv-dialog) [data-success] canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

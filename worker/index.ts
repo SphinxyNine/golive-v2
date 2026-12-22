@@ -88,7 +88,7 @@ export async function handleInquiry(request: Request, env: Env, fetcher: typeof 
   }
   const plan = category && offer ? { category: category.label, name: offer.name, price: formatPackagePrice(offer.priceUsd) + ' USD' } : undefined;
   const requested = String(data.get('services') || '').split(', ');
-  const services = values.inquiry_type === 'individual-service'
+  const services = values.inquiry_type === 'individual-service' || values.inquiry_type === 'custom-project'
     ? Object.values(serviceNames).filter(name => requested.includes(name)).join(', ') : '';
   if (errors.length) return json({ errors }, 422);
   const submissionId = String(data.get('submission_id') ?? '');

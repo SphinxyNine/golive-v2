@@ -50,7 +50,7 @@ test('GoForward receives an internal notification and a separate branded confirm
   assert.doesNotMatch(confirmation.text, /Test project|untrusted/);
 });
 
-test('all six routes send two branded emails and omit unconfigured buttons', async () => {
+test('all inquiry routes send two branded emails and omit unconfigured buttons', async () => {
   const subjects = new Set();
   for (const type of inquiryTypes) {
     const p = provider();
@@ -70,9 +70,14 @@ test('all six routes send two branded emails and omit unconfigured buttons', asy
       assert.match(client.text, /follow up by email/);
       assert.doesNotMatch(client.text, /View catalogue|Explore our work|download/i);
     }
+    if (type.value === 'question') {
+      assert.match(team.subject, /Question for GoLive/);
+      assert.equal(client.subject, 'We received your question');
+      assert.match(client.text, /reply by email/);
+    }
     subjects.add(client.subject);
   }
-  assert.equal(subjects.size, 6);
+  assert.equal(subjects.size, inquiryTypes.length);
 });
 
 test('missing secrets, foreign origins, invalid methods, and unsupported bodies fail closed', async () => {
@@ -166,6 +171,21 @@ test('package category and starting price come from the catalogue, with no repea
   assert.match(team.text, /Goal: refresh/);
   assert.match(client.text, /Branding · Brand Identity · From \$599 USD/);
   assert.doesNotMatch(client.html, /fake|refresh/);
+});
+
+test('Liv custom projects carry only approved services into both emails', async () => {
+  const p = provider();
+  const response = await handleInquiry(request({
+    inquiry_type: 'custom-project', services: 'Funnels & Digital Systems, untrusted', message: 'Automate lead routing',
+  }), env, p.fetch);
+  assert.equal(response.status, 200);
+  const [team, visitor] = p.emails[0];
+  for (const email of [team, visitor]) {
+    assert.match(email.text, /Funnels & Digital Systems/);
+    assert.doesNotMatch(email.text, /untrusted/);
+  }
+  assert.match(team.text, /Automate lead routing/);
+  assert.doesNotMatch(visitor.text, /Automate lead routing/);
 });
 
 test('each button links only to its configured destination and service labels are allowlisted', async () => {

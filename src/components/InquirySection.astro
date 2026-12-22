@@ -4,6 +4,7 @@ import {
   CircleCheck, CircleQuestionMark, Globe, Layers, Mail, PanelsTopLeft, PenTool, Pencil,
   Shapes, UserRound, Workflow, X, LoaderCircle
 } from '@lucide/astro';
+import InquiryProtection from './InquiryProtection.astro';
 import { contact } from '../data/contact';
 import { serviceNames } from '../data/inquiries';
 import { formatPackagePrice, packageCategories } from '../data/packages';
@@ -151,8 +152,7 @@ const budgets = ['Open to recommendations', 'Under $500', '$500–$1,500', '$1,5
         <label><span>Additional notes <small>(optional)</small></span>
           <textarea name="notes" rows="2" maxlength="900" placeholder="Anything else you’d like us to know?"></textarea>
         </label>
-        <div class="inquiry-form__trap" aria-hidden="true"><input aria-label="Leave empty" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
-        {contact.usesResend && <div class="cf-turnstile" data-sitekey={contact.turnstileSiteKey} data-action="inquiry" data-appearance="interaction-only" data-size="compact"></div>}
+        <InquiryProtection />
         <small>We’ll use your details to respond to your inquiry. <a href={contact.privacyPolicyUrl} target="_blank" rel="noopener">Privacy Policy</a></small>
       </fieldset>
     </div>
@@ -180,5 +180,4 @@ const budgets = ['Open to recommendations', 'Under $500', '$500–$1,500', '$1,5
     <canvas aria-hidden="true"></canvas>
   </div>
 </dialog>
-{contact.usesResend && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script src="../scripts/project-dialog.ts"></script>

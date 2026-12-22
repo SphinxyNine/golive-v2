@@ -5,6 +5,7 @@ export const inquiryTypes = [
   { value: "catalogue-request", label: "Catalogue Request" },
   { value: 'portfolio-request', label: 'Portfolio Request' },
   { value: 'not-sure-yet', label: 'Not Sure Yet' },
+  { value: 'question', label: 'Question for GoLive' },
 ] as const;
 
 export type InquiryType = typeof inquiryTypes[number]['value'];

@@ -1,3 +1,4 @@
+import { celebrateInquiry } from './celebrate-inquiry';
 import { initProjectPicker } from './project-picker';
 import { createInquirySender } from '../lib/inquiry-submission';
 import { inquiryEndpoint } from '../lib/public-url';
@@ -27,34 +28,9 @@ let step = 0;
 let context = '';
 let busy = false;
 let opener: HTMLElement | null = null;
-const short = () => ['catalogue-request','portfolio-request'].includes(context);
+const short = () => context.endsWith('-request');
 const requestTitle = () => context === 'catalogue-request' ? 'Request the catalogue' : 'Request our portfolio';
 const submitLabel = () => short() ? 'Send request' : 'Send inquiry';
-
-async function celebrateInquiry() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const { default: confetti } = await import('canvas-confetti');
-  if (!dialog.open || find('[data-success]').hidden) return;
-
-  const canvas = dialog.querySelector('canvas')!;
-  const burst = confetti.create(canvas, { resize: true });
-  dialog.addEventListener('close', () => burst.reset(), { once: true });
-  const bounds = dialog.getBoundingClientRect();
-  const compact = canvas.clientWidth <= 620;
-  const x = (bounds.left + 8) / canvas.clientWidth;
-  const y = Math.min(bounds.bottom / canvas.clientHeight, 0.62);
-  const options = {
-    colors: ['#0092fd', '#66befe', '#005898', '#27d7bd', '#ffbf47', '#ff6484'],
-    particleCount: compact ? 26 : 42,
-    spread: 74,
-    startVelocity: compact ? 28 : 36,
-    ticks: 100,
-    scalar: 0.85,
-  };
-  const angle = compact ? 65 : 92;
-  burst({ ...options, angle, origin: { x, y } });
-  burst({ ...options, angle: 180 - angle, origin: { x: 1 - x, y } });
-}
 
 function projectDetails() {
   const rows = [
@@ -124,7 +100,7 @@ function render(focus = true) {
   find('[data-request-hint]').hidden = !short();
   find('[data-business]').hidden = short();
   if (step === 3 && !short() && focus) showReview();
-  find('[data-back]').hidden = short() || step === 0;
+  find('[data-back]').hidden = (short() || step === 0) && !opener?.closest('#liv-dialog');
   progress.hidden = short();
   progress.value = step + 1;
   find('#step-label').textContent = short() ? 'Get in touch' : 'Step ' + (step + 1) + ' of 4';
@@ -177,6 +153,7 @@ function openInquiry(link: HTMLElement) {
   const next = link.dataset.inquiryType || '';
   const id = link.closest<HTMLElement>('[data-package-details]')?.dataset.packageDetails;
   if (next !== context && (short() || next.endsWith('-request'))) {
+    find('[name=notes]').removeAttribute('aria-invalid');
     noteDrafts.set(short() ? context : 'project', field('notes').value);
     field('notes').value = noteDrafts.get(next.endsWith('-request') ? next : 'project') ?? '';
   }
@@ -208,8 +185,16 @@ document.addEventListener('click', event => {
 });
 dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));
 dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
-find('[data-close]').onclick = () => { if (!busy) dialog.close(); };
-find('[data-back]').onclick = () => { step--; render(); };
+find('[data-close]').onclick = () => {
+  if (busy) return;
+  dialog.close();
+  opener?.closest<HTMLDialogElement>('#liv-dialog')?.close();
+};
+find('[data-back]').onclick = () => {
+  if (short() || step === 0) return dialog.close();
+  step--;
+  render();
+};
 find('[data-edit]').onclick = () => { step = 0; render(); };
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -267,7 +252,7 @@ form.addEventListener('submit', async event => {
     find('#project-title').textContent = `We’ve received your ${received}.`;
     find('[data-success]').hidden = false;
     find('#project-title').focus();
-    void celebrateInquiry().catch(() => { /* The confirmation works without animation. */ });
+    void celebrateInquiry(dialog).catch(() => { /* The confirmation works without animation. */ });
   } else {
     actionLabel.textContent = submitLabel();
     error.textContent = result.status === 'error' ? Object.values(result.fieldErrors)[0] || result.message : 'Please email us using the link below.';

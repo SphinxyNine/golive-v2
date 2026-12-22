@@ -10,11 +10,9 @@ const { offer, expanded } = Astro.props;
   <div class="package-expansion__clip">
     <article class="package-full-details">
       <header class="package-full-details__header"><h4 id={`${offer.id}-full-title`}>{offer.name}</h4><PackagePrice offer={offer} variant="details" /></header>
-      <div class="package-full-details__body">
-        <div class="package-full-details__content">
-          <p><strong>Estimated timeline</strong><br />{offer.timeline} after onboarding</p>
-          <div class="package-full-details__inclusions"><h5>What’s included</h5><ul>{offer.details.map((item) => <li><img src={assets.packageExpand} width="16" height="16" alt="" loading="lazy" /><span>{item}</span></li>)}</ul></div>
-        </div>
+      <div class="package-full-details__body package-full-details__inclusions">
+        <h5>What’s included</h5>
+        <ul>{offer.details.map((item) => <li><img src={assets.packageExpand} width="16" height="16" alt="" loading="lazy" /><span>{item}</span></li>)}</ul>
       </div>
       <div class="package-full-details__actions">
         <ActionButton label={`Ask about ${offer.name}`} href="#start-project" inquiryType="goforward-package" variant="primary" arrow arrowAsset={assets.packageCircleAlt} />

@@ -2,37 +2,69 @@
 import LegalLayout from '../layouts/LegalLayout.astro';
 import { contact } from '../data/contact';
 
-const formProvider = contact.usesResend ? 'Cloudflare and Resend'
-  : contact.formEndpoint && new URL(contact.formEndpoint).hostname === 'formspree.io'
-  ? 'Formspree'
-  : 'our form submission provider';
+const externalFormHost = contact.formEndpoint && !contact.usesResend
+  ? new URL(contact.formEndpoint).hostname
+  : undefined;
 ---
 
-<LegalLayout title="Privacy Policy" description="How GoLive Digital Solutions handles information shared through its website, inquiries, and client projects." lastUpdated="2026-12-19">
-  <h2>Our approach</h2>
-  <p>GoLive Digital Solutions is responsible for the personal information it collects to operate this website and manage inquiries and client relationships. You can contact us about this information using the email address below.</p>
+<LegalLayout title="Privacy Policy" description="How GoLive Digital Solutions handles website visits, Liv chats, project inquiries, catalogue requests and client information." lastUpdated="2026-12-22">
+  <h2>Who handles your information</h2>
+  <p>GoLive Digital Solutions (“GoLive”, “we”) decides how to use personal information for this website, inquiries and our own client records. For questions or privacy requests, email <a href={`mailto:${contact.email}?subject=Privacy%20request`}>{contact.email}</a>.</p>
+  <p>If we manage a form, website or customer system for a client, that client generally decides how its customers’ data is used. We handle that data under the client’s instructions and our agreement. For requests about a client’s service, contact that business or tell us which service you used so we can help direct your request.</p>
 
-  <h2>Information we collect</h2>
+  <h2>What happens when you use Liv</h2>
+  <p>Liv is an automated guide. It matches typed questions to prepared answers and uses your selections to suggest GoForward packages. This happens in your browser. The chat does not send your conversation to a live agent or an external AI service.</p>
+  <p>When you choose to leave a message, Liv may copy an unanswered question into the form. You can edit it before sending. The form sends the fields you submit and relevant package or service selections. It does not attach the full chat history. Liv’s suggestions do not determine your eligibility, price or project approval.</p>
+  <p>Chat history and form drafts can remain visible if you close and reopen a panel on the same page. Reload the page before leaving a shared device. Your browser may separately remember information through autofill.</p>
+
+  <h2>What we receive from you</h2>
   <ul>
-    <li>When you submit an inquiry, we receive your name, email address, inquiry type, message, and business name if you provide it. For project inquiries, we also receive details you share about services, packages, goals, budget, website and timeline. Catalogue and portfolio requests use this same inquiry process.</li>
-    <li>When you contact us by email or work with us, we receive the contact details, correspondence, project files, and other information you choose to share. Client engagements also generate proposals, invoices, and project records.</li>
-    <li>Our website host may record technical data such as IP addresses and request logs to operate, secure, and troubleshoot the site.</li>
+    <li><strong>Inquiries and requests.</strong> We receive your name, email, request type and any message, business name or notes you submit. Requests can include a catalogue, portfolio samples or a reply from our team.</li>
+    <li><strong>Project details.</strong> Your answers may include your website, business activities, goals, selected services or package, existing materials, budget and preferred timing.</li>
+    <li><strong>Email and client work.</strong> We receive correspondence, contact details, files and instructions you share. For projects, we also create quotes, agreements, approval records and invoices.</li>
   </ul>
+  <p>You can browse without submitting a form. Required fields help us identify and answer your request. If you leave them blank, the form cannot be sent. You can email us instead. Please leave out passwords, payment card details, identity documents, sensitive personal information and customer lists.</p>
 
-  <h2>Why we use it</h2>
-  <p>We use inquiry details to reply, send requested materials, and prepare a quote when you ask for one. If you become a client, we use the relevant information to deliver the agreed work, manage billing, and meet contractual and legal obligations. We may also use information as necessary to secure the site, resolve service issues, and keep business records.</p>
-  <p>Requesting a catalogue does not subscribe you to marketing emails. We do not sell personal information.</p>
-  {contact.usesResend && <p>We send a confirmation to the email address you enter. We may store your inquiry and email submission status in Cloudflare so we can follow up if a message fails. Cloudflare Turnstile checks technical browser and network information to protect the form from automated abuse.</p>}
+  <h2>Why we use your information</h2>
+  <ul>
+    <li>We use your details to answer questions, deliver requested materials, prepare quotes at your request and carry out agreed services. Where applicable, the basis is taking steps you request before a contract or performing our contract with you.</li>
+    <li>For general requests, business contacts, fraud prevention, troubleshooting and handling complaints, we rely on our legitimate interests in responding to people and protecting our services where necessary and where your rights do not override those interests.</li>
+    <li>We keep records required for tax, accounting and other legal obligations. Where we rely on consent, we explain the specific use and you can withdraw consent for future processing.</li>
+  </ul>
+  <p>We do not sell personal information. A message or download request does not sign you up for newsletters or advertising.</p>
 
-  <h2>Who may receive it</h2>
-  <p>We use service providers for website hosting, email, and the tools needed to deliver client projects. They receive information relevant to their role.{contact.formEndpoint && ` When you submit the online form, ${formProvider} receives your inquiry and sends it to our business email address.`} We may also disclose information when required by law.</p>
+  <h2>Cookies, browser storage and security</h2>
+  <p>Cloudflare helps serve and protect the site. Requests for pages, files or images can disclose your IP address, browser details, requested address and access time. Cloudflare may use security cookies or browser storage depending on the protection applied. See <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">Cloudflare’s cookie information</a>.</p>
+  {contact.usesResend && (
+    <p>Cloudflare Turnstile can run when the homepage loads, before you submit a form. It checks browser and network signals to distinguish people from automated traffic and may use local storage. Our server verifies a challenge token and, when available, your IP address. A failed check can block submission. You can retry or email us. Cloudflare also uses signals to improve bot detection, as described in its <a href="https://developers.cloudflare.com/turnstile/reference/turnstile-privacy-addendum/">Turnstile privacy notice</a>.</p>
+  )}
+  <p>We do not currently use advertising pixels or analytics cookies on this site. You can clear or block cookies and site data in your browser. Blocking security features may prevent the forms from working.</p>
 
-  <h2>How long we keep it</h2>
-  <p>We keep inquiry information for as long as needed to respond and handle related follow-up. For paid projects, retention depends on the time needed to complete the work and handover, resolve disputes, and meet accounting or other legal obligations. We use these purposes to determine when records can be removed.</p>
+  <h2>Who receives your information</h2>
+  {contact.usesResend && (
+    <>
+      <p>Cloudflare processes form submissions. We use a submission identifier to recognize retries. Where Cloudflare D1 storage is enabled, a verified request can be saved with its timestamp, contact details, selections, message, email status and message identifiers. A record can exist even if the email fails.</p>
+      <p><a href="https://resend.com/legal/privacy-policy">Resend</a> processes the email addresses and message contents to send our team the inquiry and send you a separate automatic reply. The reply may include package details or a requested link. Our email provider also processes and stores correspondence. Loading an email image or opening a link may make a request to the server hosting it.</p>
+    </>
+  )}
+  {externalFormHost && (
+    <p>Online forms send your submitted details to {externalFormHost === 'formspree.io'
+      ? <a href="https://formspree.io/legal/privacy-policy/">Formspree</a>
+      : externalFormHost} to process the request and notify our team. Our email provider processes and stores correspondence.</p>
+  )}
+  {!contact.formEndpoint && <p>Online submission is disabled. If you email us, our email provider processes and stores your correspondence.</p>}
+  <p>Team members and providers supporting our work may access relevant information for their roles. We may also share information with advisers or authorities when needed to handle a claim or comply with law.</p>
+  <p>Hosting, email and project providers may process information outside your country. We remain responsible for information we control. You can ask us which providers, locations and transfer safeguards apply to your request or project.</p>
 
-  <h2>Your privacy rights</h2>
-  <p>You can ask to access or correct your information, object to its use, request erasure or blocking, or request portability where applicable. You may also file a complaint with the Philippines’ National Privacy Commission. <a href="https://privacy.gov.ph/file-a-complaint-2/">See the Commission’s complaint process</a>.</p>
+  <h2>How long we keep information</h2>
+  <p>We have no fixed deletion schedule yet for inquiries that do not become projects. We need inquiry records while responding, preparing a quote or following up. Copies may remain in our inbox and, where enabled, our inquiry database after discussions end. You can ask us to review or delete them.</p>
+  <p>For client work, the relevant periods depend on delivery, handover, agreed support, applicable tax and accounting requirements and any outstanding claims. Providers may retain security logs and backup copies on separate schedules. You can ask which retention requirements apply to a specific record.</p>
 
-  <h2>Contact</h2>
-  <p>For privacy questions or requests, email <a href={`mailto:${contact.email}?subject=Privacy%20request`}>{contact.email}</a>.</p>
+  <h2>Your rights and how to reach us</h2>
+  <p>Depending on the law that applies, you can ask how we use your information, request access or a portable copy, correct errors, object to processing or request restriction, blocking or deletion. You may also withdraw consent where it applies, complain to a regulator or seek compensation where the law allows.</p>
+  <p>Email <a href={`mailto:${contact.email}?subject=Privacy%20request`}>{contact.email}</a> with your request and enough information to locate the record, such as the email address you used and an approximate date. We may need to verify your identity. If we must keep a record or cannot fulfill a request, we will explain why where permitted.</p>
+  <p>You may contact the <a href="https://privacy.gov.ph/file-a-complaint-2/">Philippine National Privacy Commission</a> or the data protection authority with jurisdiction over your concern.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>We will update the date above when this policy changes and provide additional notice or seek consent where required. See our <a href="/terms/">Terms &amp; Conditions</a> for project and website terms.</p>
 </LegalLayout>

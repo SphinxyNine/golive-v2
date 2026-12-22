@@ -1,0 +1,5 @@
+---
+import { contact } from '../data/contact';
+---
+<div class="inquiry-form__trap" aria-hidden="true"><input aria-label="Leave empty" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+{contact.usesResend && <div class="cf-turnstile" data-sitekey={contact.turnstileSiteKey} data-action="inquiry" data-appearance="interaction-only" data-size="compact"></div>}

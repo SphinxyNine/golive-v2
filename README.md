@@ -23,7 +23,7 @@ Connect the `golive-v2` Worker to this repository with `main` as the production 
 
 ### Inquiry launch checklist
 
-Every verified submission to `/api/inquiry` sends two separate messages through Resend. The notification goes to `hello@golivedigital.co` and replies to the visitor. The visitor's confirmation replies to GoLive. Both use the verified GoLive address. The six templates live in `worker/emails.ts`. A Formspree endpoint bypasses this entire Worker workflow, including D1.
+Every verified submission to `/api/inquiry` sends two separate messages through Resend. The notification goes to `hello@golivedigital.co` and replies to the visitor. The visitor's confirmation replies to GoLive. Both use the verified GoLive address. The confirmation templates live in `worker/emails.ts`. A Formspree endpoint bypasses this entire Worker workflow, including D1.
 
 1. Keep the nine starting prices in `src/data/packages.ts` aligned with the international catalogue. The website and package confirmations use those prices.
 2. In the production Worker’s **Settings → Variables and Secrets**, check the existing **Secret** entries `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY`. Keep these out of Git, build variables and browser code. Verify Resend is authorized to send from `golivedigital.co` and that the hello inbox reaches Gmail.
@@ -139,11 +139,13 @@ Three-state verification: all 36 regression checks pass, including nine Ways con
 
 The nine offers in `src/data/packages.ts` follow the [original International Catalogue](https://www.figma.com/design/xffApx0DaAxBNJ1Yv1yLcA/GoLive-Digital-Solutions-%7C-Master-File?node-id=33924-1292). The shared `PackagePrice.astro` component formats the same USD amount on each card and expanded panel.
 
-Each category shows three packages with one recommendation. A single details button opens and closes each package. The tabs remember the last selection in their category, and details follow the selected card on mobile and its row on larger screens. The detail panel includes the estimated timeline and links to the inquiry form with GoForward Package selected.
+Each category shows three packages with one recommendation. A single details button opens and closes each package. The tabs remember the last selection in their category, and details follow the selected card on mobile and its row on larger screens. The detail panel lists inclusions and opens the inquiry form with the selected package. Keep the week estimates in `src/data/packages.ts` for internal planning. The form asks about the client’s preferred timeline, and the quote confirms the schedule.
 
 Run `npm run test:packages` for pricing, selection-state, keyboard-navigation, and responsive-placement regression checks (Node 22.6+). Native focus appearance and visual comparisons still require browser review.
 
 ## Catalogue requests
+
+The homepage assistant Liv uses local quick replies, the GoForward package data and site FAQs. Within Liv, package questions, custom projects, messages and resource requests use an inline form. Only “Start a project” opens the full guided inquiry. The Worker resolves package IDs and filters selected services before building both emails. Liv keeps choices and unsent drafts in page memory only.
 
 “Request the catalogue” and “Request our portfolio” open the short contact form. They send separate inquiry types, `catalogue-request` and `portfolio-request`, so each receives its own resource link or follow-up message.
 
