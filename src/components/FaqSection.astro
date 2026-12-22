@@ -1,6 +1,7 @@
 ---
 import { Minus, Plus } from '@lucide/astro';
-import ActionButton from './ActionButton.astro';
+import Chats from '@phosphor-icons/core/duotone/chats-duotone.svg';
+import ArrowUpRight from '@phosphor-icons/core/regular/arrow-up-right.svg';
 import SectionEyebrow from './SectionEyebrow.astro';
 import { faqs } from '../data/faqs';
 import '../styles/contact.css';
@@ -11,7 +12,11 @@ import '../styles/contact.css';
     <SectionEyebrow tone="blue">FAQs</SectionEyebrow>
     <h2 id="faq-title">A few things you may<br /> be wondering.</h2>
     <p>Clear answers about scope, timelines, collaboration, and what happens before we start.</p>
-    <ActionButton label="Start a conversation" href="#start-project" variant="primary" arrow />
+    <button id="faq-ask-liv" class="action-button action-button--secondary" type="button" aria-haspopup="dialog" aria-controls="liv-dialog" hidden>
+      <Chats aria-hidden="true" />
+      <span>Still have questions? Ask Liv</span>
+      <ArrowUpRight aria-hidden="true" />
+    </button>
   </div>
   <div class="faq-list">
     {faqs.map((faq, index) => (

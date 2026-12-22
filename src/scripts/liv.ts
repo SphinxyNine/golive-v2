@@ -6,6 +6,7 @@ import { celebrateInquiry } from './celebrate-inquiry';
 
 const liv = document.querySelector<HTMLDialogElement>('#liv-dialog')!;
 const launch = document.querySelector<HTMLButtonElement>('#liv-launcher')!;
+const faqLaunch = document.querySelector<HTMLButtonElement>('#faq-ask-liv')!;
 const find = <T extends HTMLElement = HTMLElement>(selector: string) => liv.querySelector<T>(selector)!;
 const thread = find('.liv-thread');
 const transcript = find('.liv-history');
@@ -41,8 +42,9 @@ let busy = false;
 let draftKey = '';
 
 function remember(button: HTMLButtonElement, reply = button.dataset.reply ?? button.textContent!) {
-  const prompt = current.querySelector('.liv-bubble')!.textContent!;
-  trail.push({ screen: current, button, prompt, reply });
+  const screen = button.closest<HTMLElement>('[data-screen]') ?? current;
+  const prompt = screen.querySelector('.liv-bubble')!.textContent!;
+  trail.push({ screen, button, prompt, reply });
 }
 
 function listQuestions(next = false) {
@@ -168,11 +170,18 @@ function show(screen: HTMLElement, restore?: HTMLButtonElement) {
   if (restore) target.scrollIntoView({ block: 'nearest' });
 }
 
-launch.hidden = false;
-launch.onclick = () => {
-  launch.focus({ preventScroll: true });
-  liv.showModal();
-};
+for (const trigger of [launch, faqLaunch]) {
+  trigger.hidden = false;
+  trigger.onclick = () => {
+    trigger.focus({ preventScroll: true });
+    liv.showModal();
+    if (trigger === faqLaunch && current !== questions) {
+      trail.length = 0;
+      remember(find<HTMLButtonElement>('[data-go=questions]'));
+      show(questions);
+    }
+  };
+}
 liv.oncancel = event => { if (busy) event.preventDefault(); };
 find('[data-liv-close]').onclick = () => { if (!busy) liv.close(); };
 back.onclick = () => {
