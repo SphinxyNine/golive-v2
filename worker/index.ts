@@ -121,7 +121,7 @@ export async function handleInquiry(request: Request, env: Env, fetcher: typeof 
         ON CONFLICT(id) DO UPDATE SET email_status = 'pending' WHERE email_status != 'accepted'`)
         .bind(id, values.name, values.email, values.business_name, values.inquiry_type, packageId || null, services || null, values.message).run();
       // Only a previously accepted submission leaves the row unchanged.
-      if (saved.meta.changes === 0) return json({ ok: true });
+      if (saved.meta.changes === 0) return json({ ok: true, duplicate: true });
     }
 
     if (!env.RESEND_API_KEY) return json({ code: 'unavailable' }, 503);
@@ -142,8 +142,9 @@ export async function handleInquiry(request: Request, env: Env, fetcher: typeof 
     }
     if (db) {
       try {
-        await db.prepare("UPDATE inquiries SET email_status = 'accepted', notification_id = ?, confirmation_id = ? WHERE id = ?")
+        const accepted = await db.prepare("UPDATE inquiries SET email_status = 'accepted', notification_id = ?, confirmation_id = ? WHERE id = ? AND email_status != 'accepted'")
           .bind(sent.data[0].id!, sent.data[1].id!, id).run();
+        if (accepted.meta.changes === 0) return json({ ok: true, duplicate: true });
       } catch {
         // Resend already accepted both emails. Don't prompt a duplicate submission.
         console.warn('Inquiry email status update failed');

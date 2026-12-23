@@ -85,7 +85,7 @@
 }
 .type-helper, .inquiry-field__error,
 .inquiry-form__privacy, .site-footer__bottom > p,
-.site-footer__legal a, .legal-document__header > p:not(.section-eyebrow) {
+.site-footer__legal :is(a, button), .legal-document__header > p:not(.section-eyebrow) {
   font: var(--font-helper);
   letter-spacing: 0;
 }

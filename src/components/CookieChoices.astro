@@ -1,0 +1,121 @@
+---
+import { Cookie } from '@lucide/astro';
+---
+<aside id="cookie-choices" aria-labelledby="cookie-heading" hidden>
+  <h2 id="cookie-heading"><Cookie size={22} aria-hidden="true" /> Cookie preferences</h2>
+  <p>Essential cookies help protect our forms. With your permission, we use Google Analytics to see which services people explore. You can change your choice in the footer. <a href="/privacy/#cookies">Privacy Policy</a></p>
+  <div>
+    <button type="button" id="analytics-reject">Essentials only</button>
+    <button type="button" id="analytics-accept">Accept analytics</button>
+  </div>
+</aside>
+
+<script>
+  import { setAnalytics, track } from '../lib/analytics';
+
+  const key = 'golive-analytics';
+  const banner = document.getElementById('cookie-choices')!;
+  const settings = document.getElementById('cookie-settings')!;
+  const accept = document.getElementById('analytics-accept')!;
+  const reject = document.getElementById('analytics-reject')!;
+  let choice: string | null;
+  const packages = document.getElementById('packages');
+  let observer = 'IntersectionObserver' in window && packages ? new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting) && choice === 'yes') {
+      track('view_packages');
+      observer?.disconnect();
+      observer = null;
+    }
+  }) : null;
+
+  function applyChoice() {
+    setAnalytics(choice === 'yes');
+    if (packages && choice === 'yes') observer?.observe(packages);
+  }
+
+  function show(open: boolean) {
+    banner.hidden = !open;
+    settings.setAttribute('aria-expanded', String(open));
+    settings.setAttribute('aria-label', choice === null ? 'Cookie settings' : 'Cookie settings, analytics ' + (choice === 'yes' ? 'on' : 'off'));
+  }
+  function restore() {
+    try { choice = localStorage.getItem(key); } catch { choice = null; }
+    show(choice !== 'yes' && choice !== 'no');
+    applyChoice();
+  }
+  function save(value: string) {
+    const returnFocus = choice !== null;
+    choice = value;
+    try { localStorage.setItem(key, value); } catch { /* Use this page's choice only. */ }
+    show(false);
+    if (returnFocus) settings.focus({ preventScroll: true });
+    applyChoice();
+  }
+  settings.hidden = false;
+  settings.onclick = () => {
+    show(true);
+    (choice === 'yes' ? accept : reject).focus({ preventScroll: true });
+  };
+  banner.onkeydown = event => {
+    if (event.key === 'Escape') {
+      show(false);
+      if (choice !== null) settings.focus({ preventScroll: true });
+    }
+  };
+  reject.onclick = () => save('no');
+  accept.onclick = () => save('yes');
+  new ResizeObserver(() => {
+    document.body.style.setProperty('--cookie-height', banner.offsetHeight + 'px');
+  }).observe(banner);
+  window.addEventListener('storage', e => { if (e.key === key || e.key === null) restore(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) restore(); });
+  restore();
+
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a');
+    if (link?.protocol === 'mailto:') track('email_click');
+    if (link?.hash === '#work' || event.target.closest('[data-inquiry-type="portfolio-request"], [data-go="work"]')) track('portfolio_click');
+  });
+</script>
+
+<style>
+  #cookie-choices {
+    position: fixed;
+    z-index: 26;
+    left: 20px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    width: min(388px, 100% - 40px);
+    max-height: 80dvh;
+    overflow: auto;
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid var(--blue-100);
+    border-radius: var(--radius-16);
+    box-shadow: var(--shadow-floating);
+  }
+  h2 { display: flex; align-items: center; gap: 8px; margin: 0; font: var(--font-body-1-emphasis); }
+  h2 :global(svg) { color: var(--blue-500); }
+  p { margin: 8px 0 16px; font: var(--font-helper); color: var(--muted-700); }
+  a { color: var(--blue-700); text-underline-offset: 3px; }
+  div { display: flex; gap: 10px; }
+  button {
+    flex: 1;
+    min-height: 44px;
+    cursor: pointer;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-action);
+    color: var(--blue-700);
+    background: var(--white);
+    font: var(--font-action);
+  }
+  #analytics-accept { background: var(--color-action); color: var(--white); }
+  @media (hover: hover) {
+    button:hover { background: var(--blue-100); }
+    #analytics-accept:hover { background: var(--color-action-hover); border-color: var(--color-action-hover); }
+  }
+  @media (max-width: 600px) {
+    #cookie-choices { left: 12px; width: calc(100% - 24px); padding: 16px; bottom: max(12px, env(safe-area-inset-bottom)); }
+    :global(body:has(#cookie-choices:not([hidden])) #liv-launcher) { bottom: calc(var(--cookie-height) + 24px + env(safe-area-inset-bottom)); }
+  }
+</style>

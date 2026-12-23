@@ -2,6 +2,7 @@ import {
   createSelectorState, reduceSelectorState, getPackageColumns, getPackageRowEnd, getNextTabIndex,
   type SelectorCategory,
 } from '../lib/package-selector-state';
+import { track } from '../lib/analytics';
 
 export function initPackageSelector(root: HTMLElement) {
   if (root.dataset.selectorReady) return;
@@ -131,6 +132,7 @@ export function initPackageSelector(root: HTMLElement) {
     state = reduceSelectorState(state, { type: 'package', categoryId: category.dataset.packageCategory!, packageId: id, mode }, config);
     renderCategory(category, true);
     if (state.selections[category.dataset.packageCategory!].expanded) {
+      track('select_package', id);
       const panel = category.querySelector<HTMLElement>('[data-package-details="' + id + '"]');
       requestAnimationFrame(() => {
         if (!panel || panel.hidden || panel.inert) return;

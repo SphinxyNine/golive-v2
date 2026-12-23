@@ -1,5 +1,6 @@
 import { emailFieldError, type FieldValidity } from './form-validation.ts';
 import { inquiryTypes } from '../data/inquiries.ts';
+import { track } from './analytics.ts';
 
 export type InquiryResult =
   | { status: 'success' }
@@ -23,6 +24,21 @@ export function inquiryFieldError(name: string, value: string, validity: FieldVa
   return '';
 }
 
+// Deduplicate identical confirmations across the two forms for this page only.
+const confirmed = new Set<string>();
+
+export function conversionFor(type: FormDataEntryValue | null) {
+  switch (type) {
+    case 'catalogue-request': return 'catalogue_request';
+    case 'portfolio-request': return 'portfolio_request';
+    case 'question': return 'liv_message_sent';
+    case 'individual-service':
+    case 'goforward-package':
+    case 'custom-project':
+    case 'not-sure-yet': return 'generate_lead';
+  }
+}
+
 /** One sender per form prevents duplicate requests. No inquiry is stored locally. */
 export function createInquirySender(endpoint: string | undefined, fetcher: typeof fetch = fetch) {
   let busy = false;
@@ -36,8 +52,8 @@ export function createInquirySender(endpoint: string | undefined, fetcher: typeo
     const timeout = setTimeout(() => controller.abort(), 20000);
     const message = "We couldn't send your inquiry. Please try again or use the email option below.";
     try {
+      const payload = JSON.stringify(['name', 'email', 'business_name', 'inquiry_type', 'package_id', 'services', 'message'].map(field => String(data.get(field) ?? '').trim()));
       if (endpoint === '/api/inquiry') {
-        const payload = JSON.stringify(['name', 'email', 'business_name', 'inquiry_type', 'package_id', 'services', 'message'].map(field => data.get(field)));
         if (payload !== lastPayload || !submissionId) submissionId = crypto.randomUUID();
         lastPayload = payload;
         data.set('submission_id', submissionId);
@@ -48,6 +64,18 @@ export function createInquirySender(endpoint: string | undefined, fetcher: typeo
       const body = await response.json().catch(() => null);
       if (response.ok && (endpoint !== '/api/inquiry' || body?.ok === true)) {
         submissionId = '';
+        lastPayload = '';
+        const event = conversionFor(data.get('inquiry_type'));
+        if (event && !data.get('_gotcha') && !body?.duplicate && body?.ok === true) {
+          try {
+            const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
+            const key = new Uint8Array(digest).join('.');
+            if (!confirmed.has(key)) {
+              confirmed.add(key);
+              track(event);
+            }
+          } catch { /* Measurement must never turn a delivered inquiry into a failed one. */ }
+        }
         return { status: 'success' };
       }
       const fieldErrors: Record<string, string> = {};

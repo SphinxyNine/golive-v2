@@ -7,7 +7,7 @@ const externalFormHost = contact.formEndpoint && !contact.usesResend
   : undefined;
 ---
 
-<LegalLayout title="Privacy Policy" description="Learn how GoLive Digital Solutions uses information from project inquiries, Liv messages and catalogue requests, and how to exercise your privacy rights." lastUpdated="2026-12-22">
+<LegalLayout title="Privacy Policy" description="Learn how GoLive Digital Solutions uses information from project inquiries, Liv messages and catalogue requests, and how to exercise your privacy rights." lastUpdated="2026-12-23">
   <h2>Who handles your information</h2>
   <p>GoLive Digital Solutions (“GoLive”, “we”) decides how to use personal information for this website, inquiries and our own client records. For questions or privacy requests, email <a href={`mailto:${contact.email}?subject=Privacy%20request`}>{contact.email}</a>.</p>
   <p>If we manage a form, website or customer system for a client, that client generally decides how its customers’ data is used. We handle that data under the client’s instructions and our agreement. For requests about a client’s service, contact that business or tell us which service you used so we can help direct your request.</p>
@@ -33,12 +33,14 @@ const externalFormHost = contact.formEndpoint && !contact.usesResend
   </ul>
   <p>We do not sell personal information. A message or download request does not sign you up for newsletters or advertising.</p>
 
-  <h2>Cookies, browser storage and security</h2>
+  <h2 id="cookies">Cookies, browser storage and security</h2>
   <p>Cloudflare helps serve and protect the site. Requests for pages, files or images can disclose your IP address, browser details, requested address and access time. Cloudflare may use security cookies or browser storage depending on the protection applied. See <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">Cloudflare’s cookie information</a>.</p>
   {contact.usesResend && (
     <p>Cloudflare Turnstile can run when the homepage loads, before you submit a form. It checks browser and network signals to distinguish people from automated traffic and may use local storage. Our server verifies a challenge token and, when available, your IP address. A failed check can block submission. You can retry or email us. Cloudflare also uses signals to improve bot detection, as described in its <a href="https://developers.cloudflare.com/turnstile/reference/turnstile-privacy-addendum/">Turnstile privacy notice</a>.</p>
   )}
-  <p>We do not currently use advertising pixels or analytics cookies on this site. You can clear or block cookies and site data in your browser. Blocking security features may prevent the forms from working.</p>
+  <p><strong>Optional analytics.</strong> If you choose <strong>Accept analytics</strong>, we load Google Analytics through Google Tag Manager. We use it to understand which pages and packages people view, how they use Liv and how often they contact us or request materials. With <strong>Essentials only</strong>, analytics stays off and you can still use our forms and services.</p>
+  <p>Google receives the page address without query strings or fragments, referring site, device and browser information, cookie identifiers and interaction events. Google processes your IP address to estimate general location. Our events exclude your name, email, messages, chat text and other form answers. We disable advertising features. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from partner sites</a>.</p>
+  <p>Analytics cookies (<code>_ga</code> and <code>_ga_VFQZX78XFW</code>) distinguish visits and sessions. They can last up to two years from your latest visit. We remember your choice in this browser’s local storage until you change it or clear site data. To withdraw consent, open <strong>Cookie settings</strong> in the footer and select <strong>Essentials only</strong>. This stops future measurement and clears these analytics cookies. It does not erase previously collected data.</p>
 
   <h2>Who receives your information</h2>
   {contact.usesResend && (

@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BrandLogo from '../components/BrandLogo.astro';
 import Notifications from '../components/Notifications.astro';
+import CookieChoices from '../components/CookieChoices.astro';
 import { contact } from '../data/contact';
 
 interface Props {
@@ -83,6 +84,7 @@ const schema = {
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
+    <CookieChoices />
     {headerVariant === 'legal' ? (
       <header class="legal-site-header">
         <a class="legal-site-header__brand" href="/" aria-label="GoLive Digital Solutions home"><BrandLogo /></a>

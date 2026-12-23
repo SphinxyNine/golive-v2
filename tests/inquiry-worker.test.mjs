@@ -249,7 +249,9 @@ test('D1 saves before sending and a retry recovers the same lead without resendi
   assert.doesNotMatch(JSON.stringify(rows()), /test-token|test-secret|test-key/);
   const retry = provider();
   for (const token of ['second', 'third']) {
-    assert.equal((await handleInquiry(request({ ...data, 'cf-turnstile-response': token }), config, retry.fetch)).status, 200);
+    const result = await handleInquiry(request({ ...data, 'cf-turnstile-response': token }), config, retry.fetch);
+    assert.equal(result.status, 200);
+    assert.deepEqual(await result.json(), token === 'second' ? { ok: true } : { ok: true, duplicate: true });
   }
   assert.deepEqual(retry.keys, failed.keys);
   assert.equal(rows().length, 1);

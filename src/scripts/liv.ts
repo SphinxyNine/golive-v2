@@ -3,6 +3,7 @@ import { matchQuestion, suggestions } from '../data/liv-questions';
 import { createInquirySender } from '../lib/inquiry-submission';
 import { inquiryEndpoint } from '../lib/public-url';
 import { celebrateInquiry } from './celebrate-inquiry';
+import { track } from '../lib/analytics';
 
 const liv = document.querySelector<HTMLDialogElement>('#liv-dialog')!;
 const launch = document.querySelector<HTMLButtonElement>('#liv-launcher')!;
@@ -175,6 +176,7 @@ for (const trigger of [launch, faqLaunch]) {
   trigger.onclick = () => {
     trigger.focus({ preventScroll: true });
     liv.showModal();
+    track('liv_open');
     if (trigger === faqLaunch && current !== questions) {
       trail.length = 0;
       remember(find<HTMLButtonElement>('[data-go=questions]'));

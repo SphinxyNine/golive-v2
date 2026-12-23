@@ -1,11 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createInquirySender, inquiryFieldError } from '../src/lib/inquiry-submission.ts';
+import { conversionFor, createInquirySender, inquiryFieldError } from '../src/lib/inquiry-submission.ts';
 import { inquiryTypes } from '../src/data/inquiries.ts';
 import { faqs } from '../src/data/faqs.ts';
 
 // All senders use an injected fetch stub. These tests never send an inquiry.
 const endpoint = 'https://formspree.io/f/test-only';
+
+test('each known inquiry has one conversion and private or unknown values are never event names', () => {
+  assert.deepEqual(inquiryTypes.map(({ value }) => conversionFor(value)), [
+    'generate_lead', 'generate_lead', 'generate_lead', 'catalogue_request',
+    'portfolio_request', 'generate_lead', 'liv_message_sent',
+  ]);
+  assert.equal(conversionFor('visitor@example.com'), undefined);
+  assert.equal(conversionFor(null), undefined);
+});
 
 test('Resend retries retain submission identity across fresh challenge tokens and reject non-JSON success', async () => {
   const ids = [];

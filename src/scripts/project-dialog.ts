@@ -1,4 +1,5 @@
 import { celebrateInquiry } from './celebrate-inquiry';
+import { track } from '../lib/analytics';
 import { initProjectPicker } from './project-picker';
 import { createInquirySender } from '../lib/inquiry-submission';
 import { inquiryEndpoint } from '../lib/public-url';
@@ -176,6 +177,7 @@ function openInquiry(link: HTMLElement) {
   form.hidden = false;
   find('[data-success]').hidden = true;
   dialog.showModal();
+  if (!short()) track('inquiry_start');
   render();
 }
 document.addEventListener('click', event => {
