@@ -17,6 +17,9 @@ import { packageCategories } from '../data/packages';
       {packageCategories.map((category, index) => (
         <button id={'tab-' + category.id} type="button" role="tab" data-package-tab={category.id} aria-selected={index === 0} aria-controls={'packages-' + category.id} tabindex={index === 0 ? 0 : -1}>{category.label}</button>
       ))}
+      <div class="package-tabs__pill" aria-hidden="true">
+        {packageCategories.map(category => <span>{category.label}</span>)}
+      </div>
     </div>
     {packageCategories.map((category, index) => (
       <section class="package-category" id={'packages-' + category.id} role="tabpanel" data-package-category={category.id} data-default-package={category.packages.find((offer) => offer.recommended)?.id} aria-labelledby={'tab-' + category.id} hidden={index !== 0} tabindex="0">

@@ -20,56 +20,60 @@
   background: color-mix(in srgb, var(--blue-100) 56%, var(--white));
   box-shadow: var(--shadow-2);
 }
-.package-tabs > button {
+.package-tabs > button, .package-tabs__pill > span {
+  display: grid;
+  place-items: center;
   min-width: 0;
   min-height: var(--control-height);
   padding: var(--space-8) clamp(var(--space-8), 2.5vw, var(--space-16));
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.package-tabs > button {
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--blue-700);
-  overflow-wrap: anywhere;
   cursor: pointer;
-  transition: box-shadow var(--duration-control) var(--ease-disclosure);
 }
 .package-tabs > button[aria-selected="true"] { background: var(--color-action); color: var(--white); }
 .package-tabs > button:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 1px; }
-.package-tabs > button[aria-selected="false"]:focus-visible { background: var(--white); box-shadow: inset 0 0 0 1px var(--blue-500); }
 @media (hover: hover) and (pointer: fine) {
-  .package-tabs > button[aria-selected="false"]:hover { background: var(--white); box-shadow: inset 0 0 0 1px var(--blue-500); }
-  .package-tabs > button[aria-selected="true"]:hover { box-shadow: inset 0 0 0 2px var(--blue-500); }
+  .package-tabs > button[aria-selected="false"]:hover { background: rgb(255 255 255 / 63%); }
 }
-@supports selector(:has(*)) {
-  .package-tabs {
-    /* Match the 1.4:1:1 grid within the track's padding box. */
-    --tab-long-share: 1.4;
-    --tab-short-width: calc((100% - 2 * var(--tab-inset) - 2 * var(--tab-gap)) / (var(--tab-long-share) + 2));
-    --tab-long-width: calc(var(--tab-short-width) * var(--tab-long-share));
-    --tab-second-start: calc(var(--tab-inset) + var(--tab-long-width) + var(--tab-gap));
-  }
-  .package-tabs:has(> button:not(:first-child)[aria-selected="true"]) {
-    --tab-selected-width: var(--tab-short-width);
-    --tab-selected-start: var(--tab-second-start);
-  }
-  .package-tabs:has(> button:nth-child(3)[aria-selected="true"]) {
-    --tab-selected-start: calc(var(--tab-second-start) + var(--tab-short-width) + var(--tab-gap));
-  }
-  .package-tabs::before {
-    content: '';
+.package-tabs__pill { display: none; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .package-tabs > button { transition: background-color var(--duration-control) ease-out; }
+  .package-tabs > button[aria-selected="true"] { background: transparent; color: var(--blue-700); }
+  /* Clip the fill and white labels together so they move as a single pill. */
+  .package-tabs__pill {
+    --short: calc((100% - 2 * var(--tab-gap)) / 3.4);
+    --long: calc(1.4 * var(--short));
+    --left: 0%;
+    --right: calc(100% - var(--long));
     position: absolute;
-    inset-block: var(--tab-inset);
-    inset-inline-start: var(--tab-selected-start, var(--tab-inset));
-    inline-size: var(--tab-selected-width, var(--tab-long-width));
-    border-radius: var(--radius-pill);
-    outline: 1px solid var(--blue-500);
+    inset: var(--tab-inset);
+    display: grid;
+    grid-template-columns: inherit;
+    gap: inherit;
+    font: var(--font-navigation);
+    color: var(--white);
+    background: var(--color-action);
     pointer-events: none;
-    transition: inset-inline-start var(--duration-disclosure) var(--ease-disclosure), inline-size var(--duration-disclosure) var(--ease-disclosure);
+    clip-path: inset(0 var(--right) 0 var(--left) round var(--radius-pill));
+    transition: clip-path 300ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .package-tabs > button:nth-child(2)[aria-selected="true"] ~ .package-tabs__pill {
+    --left: calc(var(--long) + var(--tab-gap));
+    --right: calc(var(--short) + var(--tab-gap));
+  }
+  .package-tabs > button:nth-child(3)[aria-selected="true"] ~ .package-tabs__pill {
+    --left: calc(100% - var(--short));
+    --right: 0%;
   }
 }
 .package-tabs > button[aria-selected="false"]:active { background: var(--blue-100); }
-.package-tabs > button[aria-selected="true"]:active { background: var(--color-action-pressed); }
 @media (forced-colors: active) {
-  .package-tabs::before { display: none; }
   .package-tabs > button[aria-selected="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
   .package-tabs > button:focus-visible { outline-color: Highlight; }
 }

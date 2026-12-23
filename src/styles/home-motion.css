@@ -125,12 +125,13 @@
     position: relative;
     isolation: isolate;
     pointer-events: auto;
+    /* Let the next panel slide over padding before it reaches the last row. */
+    padding-block-end: clamp(var(--space-110), 20svh, var(--space-section));
   }
   [data-section-stack] [data-stack-slot] > section:not(:has(:focus-visible)) {
     position: sticky;
     top: var(--stack-pin-top, 0px);
   }
-  [data-section-stack] .services { padding-block-end: var(--space-72); }
   [data-section-stack] .about-packages-group { z-index: 0; }
   [data-section-stack] .about-packages-group::after {
     /* Continue the package background behind the FAQ's curved corners. */
