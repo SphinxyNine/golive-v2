@@ -2,6 +2,7 @@
 import BrandLogo from './BrandLogo.astro';
 import ExpandingLink from './ExpandingLink.astro';
 
+const home = Astro.url.pathname === '/' ? '' : '/';
 const links = [
   { href: '#services', label: 'Services' },
   { href: '#work', label: 'Our work' },
@@ -11,7 +12,7 @@ const links = [
 ---
 
 <header class="site-header">
-  <a class="brand" href="#top" aria-label="GoLive Digital Solutions home">
+  <a class="brand" href={home || '#top'} aria-label="GoLive Digital Solutions home">
     <BrandLogo />
   </a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation">
@@ -20,7 +21,7 @@ const links = [
   <nav class="site-navigation" id="site-navigation" aria-label="Main navigation">
     <div class="site-navigation__links">
       {links.map(({ href, label }) => (
-        <a href={href}>
+        <a href={home + href}>
           <span class="header-label">
             <span class="header-label__text">{label}</span>
             <span class="header-label__copy" aria-hidden="true">{label}</span>
@@ -28,7 +29,7 @@ const links = [
         </a>
       ))}
     </div>
-    <ExpandingLink class="header-cta" href="#start-project" label="Start a project" />
+    <ExpandingLink class="header-cta" href={home + '#start-project'} label="Start a project" />
   </nav>
 </header>
 

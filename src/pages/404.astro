@@ -1,0 +1,55 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ActionButton from '../components/ActionButton.astro';
+import LivMascot from '../components/LivMascot.astro';
+---
+
+<SiteLayout
+  title="404 · Page not found | GoLive Digital Solutions"
+  description="We couldn’t find that page. Return to GoLive or explore our GoForward packages."
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <main id="main-content">
+    <div class="code" aria-hidden="true">4<LivMascot />4</div>
+    <h1 class="type-h1">We couldn’t find that page.</h1>
+    <p class="hero__description">The link may be broken or the page may have moved.</p>
+    <div class="hero__actions">
+      <ActionButton label="Back to home" href="/" variant="primary" arrow />
+      <ActionButton label="View GoForward packages" href="/#packages" />
+    </div>
+  </main>
+</SiteLayout>
+
+<style>
+  main {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    min-height: 78svh;
+    padding: min(6svh, var(--space-64)) var(--page-gutter) min(10svh, var(--space-96));
+    text-align: center;
+    background: linear-gradient(transparent, var(--blue-100) 160%);
+  }
+  .code {
+    display: flex;
+    align-items: center;
+    gap: .045em;
+    color: var(--blue-500);
+    font: var(--weight-bold) min(40vw, 14rem)/1 var(--font-family);
+  }
+  .code :global(svg) { width: .72em; height: .72em; }
+  h1 { margin: var(--space-24) 0 0; text-wrap: balance; }
+  p { text-wrap: balance; }
+  .hero__actions { width: 100%; align-items: center; }
+  .hero__actions :global(.action-button--primary) {
+    --icon-rotation: 90deg;
+    --color-action: color-mix(in srgb, var(--blue-500) 46%, var(--blue-700));
+    flex-direction: row-reverse;
+    padding-inline: 14px var(--space-28);
+  }
+  .hero__actions :global(.action-button--secondary) {
+    padding-inline: var(--space-20);
+    white-space: normal;
+    color: var(--blue-700);
+  }
+</style>

@@ -12,3 +12,28 @@
   <path class="liv-star" d="M42 5Q43.5 12.5 51 14Q43.5 15.5 42 23Q40.5 15.5 33 14Q40.5 12.5 42 5Z"
     fill="white" stroke="var(--blue-500)" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke" />
 </svg>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .liv-mascot {
+      --liv-loop: 5.6s ease-in-out infinite;
+      .liv-face, .liv-eyes, .liv-star { transform-box: fill-box; transform-origin: center; }
+      .liv-face { animation: liv-peek var(--liv-loop); transition: rotate .25s ease-out; }
+      .liv-eyes { animation: liv-blink var(--liv-loop); }
+      .liv-star { animation: liv-twinkle var(--liv-loop); transition: rotate .4s ease-out; }
+    }
+  }
+  @keyframes liv-peek {
+    0%, 24%, 100% { transform: translateY(0); }
+    11% { transform: translateY(-1.6px); }
+  }
+  @keyframes liv-blink {
+    0%, 58%, 62%, 100% { transform: scaleY(1); }
+    60% { transform: scaleY(.16); }
+  }
+  @keyframes liv-twinkle {
+    0%, 25%, 100% { transform: scale(1); }
+    7% { transform: scale(.74); }
+    15% { transform: scale(1.16); }
+  }
+</style>
