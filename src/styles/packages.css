@@ -33,7 +33,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--blue-700);
+  color: var(--color-action);
   cursor: pointer;
 }
 .package-tabs > button[aria-selected="true"] { background: var(--color-action); color: var(--white); }
@@ -44,7 +44,7 @@
 .package-tabs__pill { display: none; }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .package-tabs > button { transition: background-color var(--duration-control) ease-out; }
-  .package-tabs > button[aria-selected="true"] { background: transparent; color: var(--blue-700); }
+  .package-tabs > button[aria-selected="true"] { background: transparent; color: var(--color-action); }
   /* Clip the fill and white labels together so they move as a single pill. */
   .package-tabs__pill {
     --short: calc((100% - 2 * var(--tab-gap)) / 3.4);
