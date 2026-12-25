@@ -128,7 +128,7 @@
 .package-price--details .package-price__label { text-transform: none; }
 .package-price--details .package-price__currency { color: var(--blue-500); }
 .package-card__summary { margin: var(--space-16) 0 0; color: var(--text); }
-.package-card__badge { border-radius: var(--radius-pill); background: var(--white); padding: var(--space-4) var(--space-12); color: var(--blue-700); }
+.package-card__badge { border-radius: var(--radius-pill); background: var(--white); padding: var(--space-4) var(--space-12); color: var(--color-action); }
 .package-inclusions { padding: var(--space-24) var(--space-28); }
 .package-full-details h5 { margin: 0 0 var(--space-24); }
 .package-inclusions ul, .package-full-details__inclusions ul { display: grid; gap: var(--space-12); list-style: none; margin: 0; padding: 0; }
