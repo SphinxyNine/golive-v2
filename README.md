@@ -163,7 +163,7 @@ The `--catalogue-unit` length scales the source coordinates with the content con
 
 ### Shared notifications, icons, and validation
 
-The site remains Astro + TypeScript with native CSS. The project inquiry form submits to its configured public HTTPS endpoint using native `fetch`. Missing configuration disables sending. No React runtime, Sonner, React Hook Form, Zod, or shadcn integration is introduced. Existing validation and sender behavior are extended rather than replaced. There is no phone field to validate. The only new direct dependency is the official [`@lucide/astro`](https://lucide.dev/guide/astro/getting-started) package, which renders the small feedback icons as static SVGs. Original Figma artwork, logos, and circular arrow assets remain.
+The site remains Astro + TypeScript with native CSS. The project inquiry form submits to its configured public HTTPS endpoint using native `fetch`. Missing configuration disables sending. No React runtime, Sonner, React Hook Form, Zod, or shadcn integration is introduced. Existing validation and sender behavior are extended rather than replaced. There is no phone field to validate. Interface icons use static SVGs from [Phosphor](https://phosphoricons.com/). Keep branded artwork, logos and the Liv mascot separate.
 
 `SiteLayout.astro` mounts one `Notifications.astro` container on every route. Browser modules can import `notify` from `src/lib/notifications.ts`. Supported methods are `success`, `error`, `warning`, `info`, and `loading`, plus `show` and `dismiss`. Reuse an ID to replace a pending operation with its outcome:
 

@@ -1,4 +1,7 @@
 ---
+import Check from '@phosphor-icons/core/regular/check.svg';
+import Plus from '@phosphor-icons/core/regular/plus.svg';
+import Minus from '@phosphor-icons/core/regular/minus.svg';
 import { assets } from '../data/assetManifest';
 import type { PackageOffer } from '../data/packages';
 import PackagePrice from './PackagePrice.astro';
@@ -18,11 +21,12 @@ const regionId = `${offer.id}-details`;
       <p class="package-card__summary">{offer.summary}</p>
     </div>
     <div class="package-inclusions">
-      <ul>{offer.keyInclusions.map((item) => <li><img src={assets.packageExpand} width="16" height="16" alt="" loading="lazy" /><span>{item}</span></li>)}</ul>
+      <ul>{offer.keyInclusions.map((item) => <li><Check width="16" height="16" aria-hidden="true" /><span>{item}</span></li>)}</ul>
     </div>
     <button class="package-detail-toggle" type="button" data-package-toggle={offer.id} aria-expanded={expanded} aria-controls={regionId} aria-label={`${expanded ? 'Hide' : 'View'} details for ${offer.name}`}>
       <span data-toggle-label>{expanded ? 'Hide details' : 'View details'}</span>
-      <img data-toggle-icon src={expanded ? assets.packageExpandSmall : assets.packageExpandAlt} data-open-src={assets.packageExpandSmall} data-closed-src={assets.packageExpandAlt} width="16" height="16" alt="" />
+      <Plus class="package-plus" width="16" height="16" aria-hidden="true" />
+      <Minus class="package-minus" width="16" height="16" aria-hidden="true" />
     </button>
   </div>
 </article>

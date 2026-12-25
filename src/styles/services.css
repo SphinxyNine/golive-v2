@@ -102,7 +102,7 @@
   opacity: 0;
   transition: none;
 }
-.service-card__preview img { width: min(100%, 56px); height: auto; }
+.service-card__preview > svg { width: min(100%, 56px); height: auto; padding: 12px; border-radius: 50%; color: var(--neutral-800); background: var(--muted-300); }
 .service-card__select {
   position: absolute; z-index: 2; inset: 0; width: 100%; padding: 0;
   border: 0; border-radius: inherit; background: transparent; cursor: grab;

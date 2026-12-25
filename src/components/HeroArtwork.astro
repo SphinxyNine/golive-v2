@@ -1,4 +1,7 @@
 ---
+import CaretRight from '@phosphor-icons/core/regular/caret-right.svg';
+import ArrowCircleRight from '@phosphor-icons/core/fill/arrow-circle-right-fill.svg';
+import { serviceIcons } from '../data/serviceIcons';
 import { assets, mobileHeroAssets } from '../data/assetManifest';
 
 const mobileMedia = '(width < 600px)';
@@ -6,13 +9,13 @@ const mobileMedia = '(width < 600px)';
 // Coordinates use the 1340 px Figma artwork with 385 px subtracted from
 // the hero's Y positions to set the top of the composition to zero.
 const labels = [
-  { label: 'Branding', service: 'branding', icon: assets.iconFrame, x: 412.47, y: 91, width: 193.15,
-    mobile: { icon: mobileHeroAssets.brandingIcon, x: 227.13, y: 83.6, width: 112.26 } },
-  { label: 'Websites', service: 'websites', icon: assets.iconFrame1, x: 1086.66, y: 395, width: 196.29,
-    mobile: { icon: mobileHeroAssets.websitesIcon, x: 118.04, y: 315.6, width: 114.09 } },
-  { label: 'Digital systems', service: 'funnels-and-digital-systems', icon: assets.iconFrame2, x: 53.39, y: 538, width: 250.73,
-    mobile: { icon: mobileHeroAssets.digitalSystemsIcon, x: 268.86, y: 525.6, width: 145.73 } },
-];
+  { label: 'Branding', service: 'branding', x: 412.47, y: 91, width: 193.15,
+    mobile: { x: 227.13, y: 83.6, width: 112.26 } },
+  { label: 'Websites', service: 'websites', x: 1086.66, y: 395, width: 196.29,
+    mobile: { x: 118.04, y: 315.6, width: 114.09 } },
+  { label: 'Digital systems', service: 'funnels-and-digital-systems', x: 53.39, y: 538, width: 250.73,
+    mobile: { x: 268.86, y: 525.6, width: 145.73 } },
+] as const;
 
 const graphics = [
   { src: assets.heroGraphic1, x: -931.72, y: 75.05, mobile: { src: mobileHeroAssets.graphic1, x: -486, y: 134.57 } },
@@ -61,10 +64,7 @@ const logoPictures = [
         <div class="hero-piko__copy">
           <strong>Hi! I’m Piko,<br />your lovely helper.</strong>
           <span>What can I help you<br />with today?</span>
-          <span class="hero-piko__chat">Start chat <picture>
-            <source media={mobileMedia} srcset={mobileHeroAssets.tinyArrow} />
-            <img src={assets.tinyArrow} alt="" />
-          </picture></span>
+          <span class="hero-piko__chat">Start chat <ArrowCircleRight aria-hidden="true" /></span>
         </div>
       </div>
     </div>
@@ -94,22 +94,17 @@ const logoPictures = [
   </div>
 
   <div class="hero-artwork__labels">
-    {labels.map(({ label, service, icon, x, y, width, mobile }) => (
-      <a class="hero-label" href={`#service-${service}`} data-hero-service style={{
+    {labels.map(({ label, service, x, y, width, mobile }) => {
+      const Icon = serviceIcons[service];
+      return <a class="hero-label" href={`#service-${service}`} data-hero-service style={{
         '--x': x, '--y': y, '--label-width': width,
         '--mobile-x': mobile.x, '--mobile-y': mobile.y, '--mobile-width': mobile.width,
       }}>
-        <span class="hero-label__icon"><picture>
-          <source media={mobileMedia} srcset={mobile.icon} />
-          <img src={icon} alt="" width="24" height="24" />
-        </picture></span>
+        <span class="hero-label__icon"><Icon aria-hidden="true" /></span>
         <span>{label}</span>
-        <picture class="hero-label__chevron">
-          <source media={mobileMedia} srcset={mobileHeroAssets.chevron} />
-          <img src={assets.iconChevron} alt="" width="6.50377" height="11.5026" />
-        </picture>
-      </a>
-    ))}
+        <CaretRight class="hero-label__chevron" aria-hidden="true" />
+      </a>;
+    })}
   </div>
 </div>
 
@@ -165,7 +160,6 @@ const logoPictures = [
     max-width: none;
   }
   .hero-artwork__backdrop picture,
-  .hero-piko__chat picture,
   .hero-logo__glyph { display: contents; }
 
   .hero-mockup, .hero-piko {
@@ -292,7 +286,7 @@ const logoPictures = [
     font-size: calc(10 * var(--unit));
     font-weight: var(--weight-semibold);
   }
-  .hero-piko__chat img { width: calc(13 * var(--unit)); height: auto; }
+  .hero-piko__chat :global(svg) { width: calc(13 * var(--unit)); height: auto; }
 
   .hero-logos { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
   .hero-logo {
@@ -372,11 +366,11 @@ const logoPictures = [
     height: calc(36 * var(--unit));
     border-radius: calc(4 * var(--unit));
     background: var(--blue-100);
+    color: var(--blue-500);
     transition: background-color var(--duration-control) var(--ease-disclosure);
   }
-  .hero-label__icon img { width: calc(24 * var(--unit)); height: auto; }
-  .hero-label__chevron { width: calc(6.5 * var(--unit)); height: auto; margin-left: auto; }
-  .hero-label__chevron img { display: block; width: 100%; height: auto; }
+  .hero-label__icon :global(svg) { width: calc(24 * var(--unit)); height: auto; }
+  .hero-label__chevron { width: .8em; height: auto; color: var(--muted-300); margin-left: auto; margin-right: -.2em; flex: none; }
   .hero-label:focus-visible { color: var(--blue-700); --chevron-travel: 2px; }
   @media (hover: hover) and (pointer: fine) {
     .hero-label:hover { color: var(--blue-700); --chevron-travel: 2px; }
@@ -400,8 +394,7 @@ const logoPictures = [
       font-size: 14px;
     }
     .hero-label__icon { width: 28px; height: 28px; border-radius: 4px; }
-    .hero-label__icon img { width: 18px; }
-    .hero-label__chevron { width: 6px; }
+    .hero-label__icon :global(svg) { width: 18px; }
     .hero-label:nth-child(2) { left: auto; right: 4%; }
   }
 
@@ -515,7 +508,7 @@ const logoPictures = [
       border-radius: calc(2.161 * var(--unit));
       font-size: calc(5.1 * var(--unit));
     }
-    .hero-piko__chat img { width: calc(6.91547 * var(--unit)); }
+    .hero-piko__chat :global(svg) { width: calc(6.91547 * var(--unit)); }
 
     .hero-logo { --float-unit: 0.5px; }
     .hero-logo--adobe { --x: 299.67; --y: 38.92; --tile: 109.333; }
@@ -561,7 +554,6 @@ const logoPictures = [
       box-shadow: 0 calc(8.718 * var(--unit)) calc(11.624 * var(--unit)) rgb(0 0 0 / 10%);
     }
     .hero-label__icon { width: calc(20.924 * var(--unit)); height: calc(20.924 * var(--unit)); border-radius: calc(2.325 * var(--unit)); }
-    .hero-label__icon img { width: calc(13.9491 * var(--unit)); }
-    .hero-label__chevron { width: calc(3.78008 * var(--unit)); }
+    .hero-label__icon :global(svg) { width: calc(13.9491 * var(--unit)); }
   }
 </style>

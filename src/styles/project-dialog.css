@@ -26,9 +26,9 @@ body:has(#project-dialog[open]) { overflow: hidden; }
   small, .project-hint { font: var(--font-helper); color: var(--muted-700); }
   fieldset > small, .project-hint { text-wrap: pretty; }
   fieldset > small a { white-space: nowrap; }
-  a:not(.action-button) { color: var(--color-link); text-underline-offset: 3px; }
-  a:not(.action-button):hover { color: var(--blue-500); }
-  svg { flex: none; stroke-width: 1.8; transition: transform var(--transition), color var(--transition); }
+  a:not(.action-button) { color: var(--blue-500); text-underline-offset: 3px; }
+  a:not(.action-button):hover { text-decoration-thickness: 2px; }
+  svg { flex: none; transition: transform var(--transition), color var(--transition); }
   :where(button:not(.action-button)), summary {
     cursor: pointer;
     border: 0;
@@ -45,7 +45,7 @@ body:has(#project-dialog[open]) { overflow: hidden; }
     border-radius: var(--radius-pill);
     transition: color var(--transition), background-color var(--transition);
   }
-  :where(button:not(.action-button)):is(:hover,:focus-visible) { color: var(--blue-700); background: var(--highlight); }
+  :where(button:not(.action-button)):is(:hover,:focus-visible) { color: var(--blue-500); background: var(--highlight); }
   :where(button:not(.action-button)):active { background: var(--blue-100); }
 
   .project-header {
@@ -55,7 +55,7 @@ body:has(#project-dialog[open]) { overflow: hidden; }
     gap: 12px 24px;
     padding: 20px var(--inset) 22px;
   }
-  .project-progress { display: flex; align-items: center; gap: 16px; font: var(--font-action); color: var(--blue-700); }
+  .project-progress { display: flex; align-items: center; gap: 16px; font: var(--font-action); color: var(--blue-500); }
   progress {
     appearance: none;
     flex: 1;
@@ -102,7 +102,7 @@ body:has(#project-dialog[open]) { overflow: hidden; }
   .project-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .topic-icon, #timeline-title svg { color: var(--blue-500); }
   .project-choice:has(:focus-visible) { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
-  .project-choice:has(:checked) { border-color: var(--blue-500); background: var(--highlight); color: var(--blue-800); }
+  .project-choice:has(:checked) { border-color: var(--blue-500); background: var(--highlight); color: var(--blue-500); }
   .choice-mark {
     flex: none;
     display: grid;
@@ -116,7 +116,7 @@ body:has(#project-dialog[open]) { overflow: hidden; }
     background: white;
     transition: background var(--transition), border-color var(--transition);
   }
-  .choice-mark svg { transform: scale(0); stroke-width: 3; }
+  .choice-mark svg { transform: scale(0); }
   :checked ~ .choice-mark { background: var(--blue-500); border-color: var(--blue-500); }
   :checked ~ .choice-mark svg { transform: scale(1); }
   #timeline-title { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
@@ -190,7 +190,7 @@ body:has(#project-dialog[open]) { overflow: hidden; }
     scrollbar-width: thin;
     scrollbar-color: var(--blue-200) transparent;
   }
-  .picker-options h4 { margin: 8px 12px 2px; font: var(--font-action); color: var(--blue-700); }
+  .picker-options h4 { margin: 8px 12px 2px; font: var(--font-action); color: var(--blue-500); }
   .picker-options button {
     position: relative;
     display: grid;
@@ -206,18 +206,17 @@ body:has(#project-dialog[open]) { overflow: hidden; }
   }
   .picker-options button[aria-pressed=true] {
     background: var(--highlight);
-    color: var(--blue-800);
+    color: var(--blue-500);
     font-weight: var(--weight-medium);
   }
   .picker-options button[aria-pressed=true]::after {
     content: '';
     position: absolute;
     right: 16px;
-    width: 12px;
-    height: 6px;
-    border: solid var(--blue-500);
-    border-width: 0 0 2px 2px;
-    transform: translateY(-2px) rotate(-45deg);
+    width: 16px;
+    height: 16px;
+    background: var(--blue-500);
+    mask: url('@phosphor-icons/core/bold/check-bold.svg') center / contain no-repeat;
   }
   [data-review], .selected-package {
     position: relative;
@@ -235,21 +234,21 @@ body:has(#project-dialog[open]) { overflow: hidden; }
     border: 1px solid var(--color-action);
   }
   .selected-package svg { color: var(--color-action); }
-  [data-category] { color: var(--blue-700); font: var(--font-action); }
+  [data-category] { color: var(--blue-500); font: var(--font-action); }
   [data-offer] { display: block; font: var(--font-subtitle-1); }
-  [data-price] { margin-left: auto; color: var(--blue-800); white-space: nowrap; }
-  [data-services] { justify-self: center; padding-inline: 12px; color: var(--blue-700); }
+  [data-price] { margin-left: auto; color: var(--blue-500); white-space: nowrap; }
+  [data-services] { justify-self: center; padding-inline: 12px; color: var(--blue-500); }
   :where(#package-label[hidden]) + .project-control .picker-trigger {
     background: var(--white);
     border-color: var(--blue-200);
-    color: var(--blue-700);
+    color: var(--blue-500);
     font: var(--font-action);
   }
-  summary { display: grid; grid-template-columns: auto 1fr; padding-right: 68px; align-items: center; gap: 4px 6px; color: var(--blue-700); }
+  summary { display: grid; grid-template-columns: auto 1fr; padding-right: 68px; align-items: center; gap: 4px 6px; color: var(--blue-500); }
   summary::-webkit-details-marker { display: none; }
   details[open] summary svg { transform: rotate(180deg); }
   [data-selection] { grid-column: 1 / -1; color: var(--ink); font: var(--font-body-2-medium); }
-  [data-edit] { position: absolute; top: 4px; right: 8px; padding: 0 10px; color: var(--blue-700); }
+  [data-edit] { position: absolute; top: 4px; right: 8px; padding: 0 10px; color: var(--blue-500); }
   [data-edit]:hover svg { transform: rotate(-12deg); }
   dl { display: grid; grid-template-columns: 30% 1fr; gap: 8px 12px; padding-top: 14px; font: var(--font-helper); overflow-wrap: anywhere; }
   dt { color: var(--muted-700); }

@@ -1,5 +1,5 @@
 ---
-import { ArrowRight } from '@lucide/astro';
+import ArrowRight from '@phosphor-icons/core/regular/arrow-right.svg';
 
 interface Props {
   href: string;
@@ -14,7 +14,7 @@ const { href, label, class: className, 'aria-label': accessibleLabel } = Astro.p
 <a class:list={['expanding-link', 'type-action', className]} href={href} aria-label={accessibleLabel}>
   <span class="expanding-link__label">{label}</span>
   <span class="expanding-link__fill" aria-hidden="true">
-    <ArrowRight class="expanding-link__arrow" size={20} stroke-width={2.25} />
+    <ArrowRight class="expanding-link__arrow" width="20" height="20" />
     <span class="expanding-link__label">{label}</span>
   </span>
 </a>

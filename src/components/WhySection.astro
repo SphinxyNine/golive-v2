@@ -1,7 +1,7 @@
 ---
 import SectionEyebrow from './SectionEyebrow.astro';
 import { whyBenefits, type WhyBenefit } from '../data/whyBenefits';
-import { assets } from '../data/assetManifest';
+import CheckCircle from '@phosphor-icons/core/duotone/check-circle-duotone.svg';
 import '../styles/why.css';
 
 interface Props {
@@ -39,8 +39,7 @@ const photos = benefits.flatMap((benefit) => {
               <button class="why-feature__button" type="button" id={`${id}-${benefit.id}-trigger`} aria-controls={`${id}-${benefit.id}-description`} aria-expanded={index === 0} aria-disabled={index === 0 ? 'true' : undefined} data-why-trigger={benefit.id}>
                 <span>{benefit.title}</span>
                 <span class="why-feature__status" aria-hidden="true">
-                  <img class="why-feature__check why-feature__check--active" src={assets.whyArrow} width="32" height="32" alt="" />
-                  <img class="why-feature__check why-feature__check--inactive" src={assets.whyArrowAlt} width="32" height="32" alt="" />
+                  <CheckCircle class="why-feature__check" width="32" height="32" />
                 </span>
               </button>
             </h3>

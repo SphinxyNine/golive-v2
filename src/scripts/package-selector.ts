@@ -72,10 +72,7 @@ export function initPackageSelector(root: HTMLElement) {
         const name = category.querySelector<HTMLElement>('[data-package-card="' + id + '"] h4')?.textContent ?? '';
         button.setAttribute('aria-label', (expanded ? 'Hide' : 'View') + ' details for ' + name);
         const label = button.querySelector<HTMLElement>('[data-toggle-label]');
-        const icon = button.querySelector<HTMLImageElement>('[data-toggle-icon]');
         if (label) label.textContent = expanded ? 'Hide details' : 'View details';
-        const src = expanded ? icon?.dataset.openSrc : icon?.dataset.closedSrc;
-        if (icon && src) icon.src = src;
       }
     });
     category.querySelectorAll<HTMLElement>('[data-package-details]').forEach((panel) => {

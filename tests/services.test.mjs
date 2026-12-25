@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { services, serviceArtworkGeometry } from '../src/data/services.ts';
 import { initServicesSection } from '../src/scripts/services-section.ts';
 
-test('all four services retain exact local artwork, icons, order, copy, and source geometry', () => {
+test('all four services retain exact local artwork, order, copy, and source geometry', () => {
   assert.deepEqual(services.map(s => s.id), ['branding', 'websites', 'funnels-and-digital-systems', 'creative-design']);
   assert.deepEqual(services.map(s => s.illustrationNode), ['33980:116', '33980:393', '33980:428', '33980:463']);
   assert.deepEqual(serviceArtworkGeometry, { width: 840, height: 361, frameWidth: 768, frameHeight: 249, frameX: 36, frameY: 34.7826 });
@@ -15,13 +15,9 @@ test('all four services retain exact local artwork, icons, order, copy, and sour
     assert.ok(illustration.includes(`<g id="${peekId}">`));
     assert.equal(illustration.match(/data-service-peek\b/g)?.length, 1);
     assert.ok(illustration.includes(`<use href="#${peekId}"`));
-    for (const [src, width, height] of [[service.illustration, 840, 361], [service.icon, 56, 56]]) {
-      const file = new URL('../public' + src, import.meta.url);
-      assert.ok(statSync(file).size > 0);
-      const svg = readFileSync(file, 'utf8').match(/<svg[^>]+>/)?.[0];
-      assert.ok(svg.includes('width="' + width + '"'));
-      assert.ok(svg.includes('height="' + height + '"'));
-    }
+    const svg = illustration.match(/<svg[^>]+>/)?.[0];
+    assert.ok(svg.includes('width="840"'));
+    assert.ok(svg.includes('height="361"'));
   }
 });
 

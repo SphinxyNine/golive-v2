@@ -1,5 +1,6 @@
 ---
-import { Minus, Plus } from '@lucide/astro';
+import Minus from '@phosphor-icons/core/regular/minus.svg';
+import Plus from '@phosphor-icons/core/regular/plus.svg';
 import Chats from '@phosphor-icons/core/duotone/chats-duotone.svg';
 import ArrowUpRight from '@phosphor-icons/core/regular/arrow-up-right.svg';
 import SectionEyebrow from './SectionEyebrow.astro';
@@ -24,8 +25,8 @@ import '../styles/contact.css';
         <summary>
           <h3>{faq.question}</h3>
           <span class="faq-item__icon" aria-hidden="true">
-            <Plus class="faq-item__plus" size={18} stroke-width={2} />
-            <Minus class="faq-item__minus" size={18} stroke-width={2} />
+            <Plus class="faq-item__plus" width="18" height="18" />
+            <Minus class="faq-item__minus" width="18" height="18" />
           </span>
         </summary>
         <div class="faq-item__answer"><p>{faq.answer}</p></div>

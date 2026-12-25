@@ -1,4 +1,6 @@
 ---
+import List from '@phosphor-icons/core/regular/list.svg';
+import X from '@phosphor-icons/core/regular/x.svg';
 import BrandLogo from './BrandLogo.astro';
 import ExpandingLink from './ExpandingLink.astro';
 
@@ -16,7 +18,8 @@ const links = [
     <BrandLogo />
   </a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Open navigation">
-    <span></span><span></span>
+    <List width="28" height="28" aria-hidden="true" />
+    <X width="24" height="24" aria-hidden="true" />
   </button>
   <nav class="site-navigation" id="site-navigation" aria-label="Main navigation">
     <div class="site-navigation__links">

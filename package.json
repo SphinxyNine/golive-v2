@@ -14,7 +14,6 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
-    "@lucide/astro": "^1.72.0",
     "@phosphor-icons/core": "^2.1.1",
     "astro": "^5.0.0",
     "canvas-confetti": "^1.9.4"

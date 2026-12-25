@@ -1,5 +1,11 @@
 ---
-import { CircleCheck, CircleAlert, TriangleAlert, Info, LoaderCircle, X, Mail } from '@lucide/astro';
+import CheckCircle from '@phosphor-icons/core/regular/check-circle.svg';
+import WarningCircle from '@phosphor-icons/core/regular/warning-circle.svg';
+import Warning from '@phosphor-icons/core/regular/warning.svg';
+import Info from '@phosphor-icons/core/regular/info.svg';
+import SpinnerGap from '@phosphor-icons/core/regular/spinner-gap.svg';
+import X from '@phosphor-icons/core/regular/x.svg';
+import Envelope from '@phosphor-icons/core/regular/envelope.svg';
 
 interface Props {
   name: 'success' | 'error' | 'warning' | 'info' | 'loading' | 'close' | 'mail';
@@ -7,7 +13,7 @@ interface Props {
   class?: string;
 }
 const { name, size = 20, class: className } = Astro.props;
-const icons = { success: CircleCheck, error: CircleAlert, warning: TriangleAlert, info: Info, loading: LoaderCircle, close: X, mail: Mail };
+const icons = { success: CheckCircle, error: WarningCircle, warning: Warning, info: Info, loading: SpinnerGap, close: X, mail: Envelope };
 const Icon = icons[name];
 ---
-<Icon size={size} stroke-width={1.75} class={className} aria-hidden="true" focusable="false" />
+<Icon width={size} height={size} class={className} aria-hidden="true" focusable="false" />
